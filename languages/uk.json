@@ -173,8 +173,8 @@
 			"marginHorizontal": "Відступ по горизонталі",
 			"marginVertical": "Відступ по вертикалі",
 			"differentMarginInHorizontals": "Окремо для горизонтальних зображень",
-			"differentGapInDoublePages": "",
-			"doublePageGap": "",
+			"differentGapInDoublePages": "Інший проміжок у двосторінкових розгортках",
+			"doublePageGap": "Проміжок у двосторінковій розгортці",
 			"increaseHorizontalMargin": "Збільшити горизонтальний відступ",
 			"decreaseHorizontalMargin": "Зменшити горизонтальний відступ",
 			"doublePage": "Двосторінкова розгортка",
@@ -342,9 +342,9 @@
 		"general": "Загальні",
 		"reading": {
 			"main": "Параметри читання",
-			"usePercentageMargin": "",
+			"usePercentageMargin": "Використовувати відступи у відсотках",
 			"maxMargin": "Максимальний горизонтальний та вертикальний відступ",
-			"maxPercentageMargin": "",
+			"maxPercentageMargin": "Обмежити відступ цим відсотком від області перегляду",
 			"globalZoom": "Глобальне збільшення замість зображення за зображенням (вертикальне читання)",
 			"globalZoomSlide": "Глобальне збільшення замість зображення за зображенням (горизонтальне читання)",
 			"startWithPrevZoom": "Починати читання з попереднім рівнем збільшення",
@@ -431,7 +431,7 @@
 			"showFullPathOpened": "Показувати повний шлях при відкритті файлу або каталогу",
 			"showLibraryPath": "Показувати «Бібліотеку», «Обране», мітки тощо в шляху заголовка",
 			"showFileExtension": "Показувати розширення файлів у списку файлів",
-			"switchToNewTab": "",
+			"switchToNewTab": "Одразу переходити на нову вкладку після її відкриття",
 			"openFilesInNewTab": "Відкривати файли в новій вкладці (застосовується лише до файлів, відкритих поза програмою OpenComic)",
 			"openFilesInNewWindow": "Відкривати файли в новому вікні (застосовується лише до файлів, відкритих поза програмою OpenComic)",
 			"recentlyOpenedItems": "Кількість елементів для збереження у списку нещодавно відкритих",
@@ -532,9 +532,9 @@
 				"goTo8": "Перейти до вкладки 8",
 				"goTo9": "Перейти до вкладки 9",
 				"goToLast": "Остання вкладка",
-				"new": "",
-				"close": "",
-				"reopenClosed": ""
+				"new": "Відкрити нову вкладку",
+				"close": "Закрити поточну вкладку",
+				"reopenClosed": "Відновити закриту вкладку"
 			}
 		},
 		"tapZones": {
@@ -625,9 +625,9 @@
 			"toggleDevTools": "Інструменти для розробників"
 		},
 		"window": {
-			"main": "",
-			"newTab": "",
-			"newWindow": ""
+			"main": "Вікно",
+			"newTab": "Нова вкладка",
+			"newWindow": "Нове вікно"
 		},
 		"help": {
 			"main": "Довідка",
@@ -801,11 +801,11 @@
 	},
 	"about": {
 		"version": "Версія",
-		"translatedBy": "Переклад українською (з використанням ШІ):",
+		"translatedBy": "Переклад українською:",
 		"contributedBy": "За участі",
 		"translators": [
 			{
-				"name": "Maksym Nedvyha",
+				"name": "Maksym Nedvyha (з використанням ШІ)",
 				"url": "https://github.com/ImuS663"
 			}
 		]
