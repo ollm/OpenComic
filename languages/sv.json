@@ -342,7 +342,9 @@
 		"general": "Allmänt",
 		"reading": {
 			"main": "Läspreferenser",
+			"usePercentageMargin": "",
 			"maxMargin": "Maximal horisontell och vertikal marginal",
+			"maxPercentageMargin": "",
 			"globalZoom": "Behåll zoomnivån vid sidbyte (vertikal bläddring)",
 			"globalZoomSlide": "Behåll zoomnivån vid sidbyte (horisontell bläddring)",
 			"startWithPrevZoom": "",

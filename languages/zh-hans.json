@@ -342,7 +342,9 @@
 		"general": "常规设置",
 		"reading": {
 			"main": "阅读设置",
+			"usePercentageMargin": "",
 			"maxMargin": "最大水平和垂直边距",
+			"maxPercentageMargin": "",
 			"globalZoom": "全局缩放而不是逐个图片（垂直阅读）",
 			"globalZoomSlide": "全局缩放而不是逐个图片（幻灯片阅读）",
 			"startWithPrevZoom": "从之前的缩放级别开始阅读",

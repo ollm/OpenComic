@@ -342,7 +342,9 @@
 		"general": "Ogólne",
 		"reading": {
 			"main": "Preferencje czytania",
+			"usePercentageMargin": "",
 			"maxMargin": "Maksymalny margines poziomy i pionowy",
+			"maxPercentageMargin": "",
 			"globalZoom": "Globalne powiększenie zamiast obrazu po obrazie (czytanie pionowe)",
 			"globalZoomSlide": "Globalne powiększenie zamiast obrazu po obrazie (czytnik slajdów)",
 			"startWithPrevZoom": "",

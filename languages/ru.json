@@ -342,7 +342,9 @@
 		"general": "Основные",
 		"reading": {
 			"main": "Параметры чтения",
+			"usePercentageMargin": "",
 			"maxMargin": "Максимальные горизонтальные и вертикальные поля",
+			"maxPercentageMargin": "",
 			"globalZoom": "Глобальный масштаб вместо постраничного (вертикальное чтение)",
 			"globalZoomSlide": "Глобальный масштаб вместо постраничного (чтение с прокруткой)",
 			"startWithPrevZoom": "",

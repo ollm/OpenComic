@@ -493,8 +493,10 @@
 
 			<div class="menu-simple-separator-min"></div>
 
+			
+
 			<div class="simple-slider gamepad-item" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingMargin.left}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingMargin.left "0.1"}}</span>%{{else}}<span>{{_config.readingMargin.left}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -503,11 +505,15 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingMargin.left '>' '50'}}2{{else}}{{_config.readingMargin.left}}{{/compare}}" onrange="reading.changePagesView(10, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingMargin.left}}" onrange="reading.changePagesView(10, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 			<div class="simple-slider gamepad-item reading-margin-vertical{{#if _config.readingWebtoon}} disable-pointer{{/if}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)">
-				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingMargin.top}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingMargin.top "0.1"}}</span>%{{else}}<span>{{_config.readingMargin.top}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -516,7 +522,11 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingMargin.top '>' '50'}}2{{else}}{{_config.readingMargin.top}}{{/compare}}" onrange="reading.changePagesView(11, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingMargin.top}}" onrange="reading.changePagesView(11, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 
@@ -528,7 +538,7 @@
 				</div>
 			</div>
 			<div class="simple-slider reading-horizontals-margin gamepad-item{{#unless _config.readingHorizontalsMarginActive}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingHorizontalsMargin.left}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginHorizontal}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingHorizontalsMargin.left "0.1"}}</span>%{{else}}<span>{{_config.readingHorizontalsMargin.left}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -537,12 +547,16 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingHorizontalsMargin.left '>' '50'}}2{{else}}{{_config.readingHorizontalsMargin.left}}{{/compare}}" onrange="reading.changePagesView(14, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingHorizontalsMargin.left}}" onrange="reading.changePagesView(14, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 
 			<!--<div class="simple-slider reading-horizontals-margin gamepad-item{{#unless _config.readingHorizontalsMarginActive}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)">
-				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">remove_circle</i><span>{{_config.readingHorizontalsMargin.top}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.marginVertical}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">remove_circle</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingHorizontalsMargin.top "0.1"}}</span>%{{else}}<span>{{_config.readingHorizontalsMargin.top}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -551,7 +565,11 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingHorizontalsMargin.top '>' '50'}}2{{else}}{{_config.readingHorizontalsMargin.top}}{{/compare}}" onrange="reading.changePagesView(15, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingHorizontalsMargin.top}}" onrange="reading.changePagesView(15, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>-->
 
@@ -563,7 +581,7 @@
 				</div>
 			</div>
 			<div class="simple-slider reading-double-page-gap gamepad-item{{#unless _config.readingDoublePageGapActive}} disable-pointer{{else unless _config.readingDoublePage}} disable-pointer{{/unless}}" data-gamepad-left="events.rangeMoveStep(this, -1)" data-gamepad-right="events.rangeMoveStep(this, 1)" style="margin-top: 8px;">
-				<div class="simple-slider-text">{{language.reading.pages.doublePageGap}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="16">undo</i><span>{{_config.readingDoublePageGap}}</span>px</div></div>
+				<div class="simple-slider-text">{{language.reading.pages.doublePageGap}}<div><i class="material-icon slider-reset" onclick="events.resetRange(this)" data-default="{{#if _config.readingUsePercentageMargin}}2{{else}}16{{/if}}">undo</i>{{#if _config.readingUsePercentageMargin}}<span>{{normalizeNumber _config.readingDoublePageGap "0.1"}}</span>%{{else}}<span>{{_config.readingDoublePageGap}}</span>px{{/if}}</div></div>
 				<div class="range">
 					<div class="range-position">
 						<span class="range-line" style="width: 100%"></span>
@@ -572,7 +590,11 @@
 							<div class="range-point" position="100" style="left: 100%;"><div class="elevation-1"></div></div>
 						</div>
 					</div>
+					{{#if _config.readingUsePercentageMargin}}
+					<input type="range" max="50" min="0" step="0.1" value="{{#compare _config.readingDoublePageGap '>' '50'}}2{{else}}{{_config.readingDoublePageGap}}{{/compare}}" onrange="reading.changePagesView(25, \{{value}}, \{{toEnd}})">
+					{{else}}
 					<input type="range" max="{{config.readingMaxMargin}}" min="0" list="marginlist" value="{{_config.readingDoublePageGap}}" onrange="reading.changePagesView(25, \{{value}}, \{{toEnd}})">
+					{{/if}}
 				</div>
 			</div>
 

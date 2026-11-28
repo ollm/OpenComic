@@ -342,7 +342,9 @@
 		"general": "",
 		"reading": {
 			"main": "",
+			"usePercentageMargin": "",
 			"maxMargin": "",
+			"maxPercentageMargin": "",
 			"globalZoom": "",
 			"globalZoomSlide": "",
 			"startWithPrevZoom": "",

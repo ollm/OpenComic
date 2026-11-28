@@ -342,7 +342,9 @@
 		"general": "General",
 		"reading": {
 			"main": "Preferencias de lectura",
+			"usePercentageMargin": "Usar margen basado en porcentaje",
 			"maxMargin": "Margen horizontal y vertical máximo",
+			"maxPercentageMargin": "Limitar el margen a este porcentaje de la vista",
 			"globalZoom": "Zoom global en vez de imagen a imagen (Lectura vertical)",
 			"globalZoomSlide": "Zoom global en vez de imagen a imagen (Lectura horizontal)",
 			"startWithPrevZoom": "Empezar la lectura con el nivel de zoom anterior",

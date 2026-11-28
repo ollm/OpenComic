@@ -342,7 +342,9 @@
 		"general": "الإعدادات العامة",
 		"reading": {
 			"main": "إعدادات القراءة",
+			"usePercentageMargin": "",
 			"maxMargin": "الحد الأقصى للحواف الأفقية والعمودية",
+			"maxPercentageMargin": "",
 			"globalZoom": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة العمودي)",
 			"globalZoomSlide": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة الأفقي)",
 			"startWithPrevZoom": "",

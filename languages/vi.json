@@ -342,7 +342,9 @@
 		"general": "Chung",
 		"reading": {
 			"main": "Tùy chọn đọc",
+			"usePercentageMargin": "",
 			"maxMargin": "Lề dọc và ngang tối đa",
+			"maxPercentageMargin": "",
 			"globalZoom": "Thu phóng chung thay cho từng ảnh một (Trình đọc dọc)",
 			"globalZoomSlide": "Thu phóng chung thay cho từng ảnh một (Trình đọc ngang)",
 			"startWithPrevZoom": "",

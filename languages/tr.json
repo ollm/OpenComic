@@ -342,7 +342,9 @@
 		"general": "Genel",
 		"reading": {
 			"main": "Okuma tercihleri",
+			"usePercentageMargin": "",
 			"maxMargin": "Maksimum yatay ve dikey kenar boşluğu",
+			"maxPercentageMargin": "",
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
 			"globalZoomSlide": "Global yakınlaştırma (Slayt okuma modu)",
 			"startWithPrevZoom": "",

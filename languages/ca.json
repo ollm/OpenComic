@@ -342,7 +342,9 @@
 		"general": "General",
 		"reading": {
 			"main": "Preferències de lectura",
+			"usePercentageMargin": "Usar marge basat en percentatge",
 			"maxMargin": "Marge horitzontal i vertical màxim",
+			"maxPercentageMargin": "Limitar el marge a aquest percentatge de la vista",
 			"globalZoom": "Zoom global en comptes d'imatge a imatge (Lectura vertical)",
 			"globalZoomSlide": "Zoom global en comptes d'imatge a imatge (Lectura horitzontal)",
 			"startWithPrevZoom": "Començar la lectura amb el nivell de zoom anterior",

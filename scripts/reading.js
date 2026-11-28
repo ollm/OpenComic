@@ -3215,6 +3215,8 @@ function changePagesView(mode, value, save)
 			template.globalElement('.reading-double-page-gap').addClass('disable-pointer');
 
 		updateView();
+		render.resized(doublePage.active());
+
 		updateEbook(true);
 	}
 	else if(mode == 25) // Set double page gap value
@@ -4194,6 +4196,38 @@ function generateEbookPagesDelayed()
 	}, 300);
 }
 
+function clampMargin(viewSize, value, type = 'horizontal')
+{
+	if(config.readingUsePercentageMargin)
+	{
+		if(value > 50)
+			value = 2;
+
+		if(type === 'horizontal')
+			value = Math.round(viewSize.width * value / 100);
+		else
+			value = Math.round(viewSize.height * value / 100);
+	}
+	else
+	{
+		value = Math.round(value);
+
+		if(type === 'horizontal')
+		{
+			const maxHorizontal = Math.round(viewSize.width * config.readingMaxPercentageMargin / 100);
+			value = Math.min(value, maxHorizontal);
+		}
+		else
+		{
+			const maxVertical = Math.round(viewSize.height * config.readingMaxPercentageMargin / 100);
+			value = Math.min(value, maxVertical);
+		}
+	}
+
+	value = Math.max(value, 0);
+	return value;
+}
+
 function readingMargin(data = false)
 {
 	if(readingIsEbook && _config.readingEbook.integrated)
@@ -4209,13 +4243,24 @@ function readingMargin(data = false)
 	}
 	else
 	{
+		const viewSize = view.viewSize();
+
+		const marginConfig = _config.readingMargin;
+
+		const margin = data && data.margin !== undefined ? data.margin : marginConfig.margin;
+		const top = data && data.top !== undefined ? data.top : marginConfig.top;
+		const bottom = data && data.bottom !== undefined ? data.bottom : marginConfig.bottom;
+		const left = data && data.left !== undefined ? data.left : marginConfig.left;
+		const right = data && data.right !== undefined ? data.right : marginConfig.right;
+		const doublePageGap = data && data.doublePageGap !== undefined ? data.doublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : left);
+
 		return {
-			margin: data && data.margin !== undefined ? data.margin : _config.readingMargin.margin,
-			top: _config.readingWebtoon ? 0 : (data && data.top !== undefined ? data.top : _config.readingMargin.top),
-			bottom: _config.readingWebtoon ? 0 : (data && data.bottom !== undefined ? data.bottom : _config.readingMargin.bottom),
-			left: data && data.left !== undefined ? data.left : _config.readingMargin.left,
-			right: data && data.right !== undefined ? data.right : _config.readingMargin.right,
-			doublePageGap: data && data.doublePageGap !== undefined ? data.doublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : _config.readingMargin.left),
+			margin: clampMargin(viewSize, margin, 'horizontal'),
+			top: clampMargin(viewSize, _config.readingWebtoon ? 0 : top, 'vertical'),
+			bottom: clampMargin(viewSize, _config.readingWebtoon ? 0 : bottom, 'vertical'),
+			left: clampMargin(viewSize, left, 'horizontal'),
+			right: clampMargin(viewSize, right, 'horizontal'),
+			doublePageGap: clampMargin(viewSize, doublePageGap, 'horizontal'),
 		};
 	}
 }
@@ -4235,13 +4280,24 @@ function readingHorizontalsMargin(data = false)
 	}
 	else
 	{
+		const viewSize = view.viewSize();
+
+		const marginConfig = _config.readingHorizontalsMargin;
+
+		const margin = data && data.horizontalsMargin !== undefined ? data.horizontalsMargin : marginConfig.margin;
+		const top = data && data.horizontalsTop !== undefined ? data.horizontalsTop : marginConfig.top;
+		const bottom = data && data.horizontalsBottom !== undefined ? data.horizontalsBottom : marginConfig.bottom;
+		const left = data && data.horizontalsLeft !== undefined ? data.horizontalsLeft : marginConfig.left;
+		const right = data && data.horizontalsRight !== undefined ? data.horizontalsRight : marginConfig.right;
+		const doublePageGap = data && data.horizontalsDoublePageGap !== undefined ? data.horizontalsDoublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : left);
+
 		return {
-			margin: data && data.horizontalsMargin !== undefined ? data.horizontalsMargin : _config.readingHorizontalsMargin.margin,
-			top: _config.readingWebtoon ? 0 : (data && data.horizontalsTop !== undefined ? data.horizontalsTop : _config.readingHorizontalsMargin.top),
-			bottom: _config.readingWebtoon ? 0 : (data && data.horizontalsBottom !== undefined ? data.horizontalsBottom : _config.readingHorizontalsMargin.bottom),
-			left: data && data.horizontalsLeft !== undefined ? data.horizontalsLeft : _config.readingHorizontalsMargin.left,
-			right: data && data.horizontalsRight !== undefined ? data.horizontalsRight : _config.readingHorizontalsMargin.right,
-			doublePageGap: data && data.horizontalsDoublePageGap !== undefined ? data.horizontalsDoublePageGap : (_config.readingDoublePageGapActive ? _config.readingDoublePageGap : _config.readingHorizontalsMargin.left),
+			margin: clampMargin(viewSize, margin, 'horizontal'),
+			top: clampMargin(viewSize, _config.readingWebtoon ? 0 : top, 'vertical'),
+			bottom: clampMargin(viewSize, _config.readingWebtoon ? 0 : bottom, 'vertical'),
+			left: clampMargin(viewSize, left, 'horizontal'),
+			right: clampMargin(viewSize, right, 'horizontal'),
+			doublePageGap: clampMargin(viewSize, doublePageGap, 'horizontal'),
 		};
 	}
 }

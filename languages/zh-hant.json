@@ -342,7 +342,9 @@
 		"general": "一般",
 		"reading": {
 			"main": "閱覽偏好",
+			"usePercentageMargin": "",
 			"maxMargin": "最大水平和垂直邊距",
+			"maxPercentageMargin": "",
 			"globalZoom": "使用全域縮放，而非逐張圖片縮放（垂直閱覽）",
 			"globalZoomSlide": "使用全域縮放，而非逐張圖片縮放（滑動閱覽）",
 			"startWithPrevZoom": "",

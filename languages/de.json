@@ -342,7 +342,9 @@
 		"general": "Allgemein",
 		"reading": {
 			"main": "Lesepräferenzen",
+			"usePercentageMargin": "",
 			"maxMargin": "Maximaler horizontaler und vertikaler Rand",
+			"maxPercentageMargin": "",
 			"globalZoom": "Globaler Zoom statt Bild für Bild (Vertikales Lesen)",
 			"globalZoomSlide": "Globaler Zoom statt Bild für Bild (Slide-Lesen)",
 			"startWithPrevZoom": "",

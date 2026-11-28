@@ -1632,6 +1632,12 @@ function set(key, value, save = true)
 			dom.queryAll('.settings-check-prereleases, .settings-check-nightly-releases').class(!value, 'disable-pointer');
 
 			break;
+
+		case 'readingUsePercentageMargin':
+
+			dom.queryAll('.settings-max-margin, .settings-max-percentage-margin').class(!!value, 'disable-pointer');
+
+			break;
 	}
 
 	if(save)

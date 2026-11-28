@@ -342,7 +342,9 @@
 		"general": "ทั่วไป",
 		"reading": {
 			"main": "กำหนดค่าการอ่าน",
+			"usePercentageMargin": "",
 			"maxMargin": "ขยายระยะขอบแนวนอนแนวตั้งให้สุด",
+			"maxPercentageMargin": "",
 			"globalZoom": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแนวตั้ง)",
 			"globalZoomSlide": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแบบเลื่อน)",
 			"startWithPrevZoom": "",

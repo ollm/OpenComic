@@ -342,7 +342,9 @@
 		"general": "一般",
 		"reading": {
 			"main": "読書設定",
+			"usePercentageMargin": "",
 			"maxMargin": "左右・上下の余白の最大値",
+			"maxPercentageMargin": "",
 			"globalZoom": "画像ごとではなく全体的なズームを使用（縦スクロール）",
 			"globalZoomSlide": "画像ごとではなく全体的なズームを使用（スライド表示）",
 			"startWithPrevZoom": "",
