@@ -1,7 +1,8 @@
 
 function calcKey(path)
 {
-	const {sort, sortInvert, foldersFirst, compressedFirst} = config;
+	// Thumbnails/posters are generated with the reading sort (see fileManager.file.images)
+	const {sortReading: sort, sortInvertReading: sortInvert, foldersFirstReading: foldersFirst, compressedFirstReading: compressedFirst} = config;
 	return sha1(`${path}|${sort}|${sortInvert}|${foldersFirst}|${compressedFirst}`);
 }
 
