@@ -124,5 +124,5 @@ export const fix = {
 };
 
 export const versions = {
-	libvips: '8.18.7',
+	libvips: '8.18.8',
 };
