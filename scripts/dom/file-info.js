@@ -1,4 +1,5 @@
-const _sanitizeHtml = require('sanitize-html'),
+const crypto = require('crypto'),
+	_sanitizeHtml = require('sanitize-html'),
 	country = require(p.join(appDir, '.dist/dom/file-info-country.js')),
 	findOn = require(p.join(appDir, '.dist/dom/file-info-find-on.js'));
 
@@ -255,7 +256,7 @@ async function show(path, opds = false)
 	handlebarsContext.fileInfo = {
 		title: metadata.title || p.basename(path),
 		subtitle: metadata.subtitle,
-		author: parseHtmlUrls(parseItems(metadata.author)),
+		author: parseHtmlUrls(sanitizeAuthor(parseItems(metadata.author))),
 		poster: images.poster,
 		bigPoster: images.poster && bigPoster ? true : false,
 		images: images.images,
@@ -363,7 +364,12 @@ function parseValue(value, key)
 	}
 	else
 	{
-		return joinItems(value, false);
+		value = joinItems(value, false);
+
+		if(value === undefined || value === null)
+			return value;
+
+		return parseHtmlUrls(sanitizeHtml(String(value)));
 	}
 }
 
@@ -374,15 +380,19 @@ function parseHtmlUrls(html)
 	html = html.replace(/(\<a\s)\s*/ig, '$1 target="_blank"');
 	html = html.replace(/href="\/\/([^\/\>])/ig, 'href="https://$1');
 
-	const matches = [...html.matchAll(/\<a\s+target="_blank"\s*data-function="([0-9]+)"/ig)];
+	const matches = [...html.matchAll(/\<a\s+target="_blank"\s*data-function="([a-f0-9]{32})"/ig)];
 
 	for(let i = 0, len = matches.length; i < len; i++)
 	{
 		const match = matches[i];
-		const index = +match[1];
+		const functionId = match[1];
+		const callback = dataFunction[functionId];
 
-		html = html.replace(match[0], '<a href="javascript:void(0)" onclick="'+dataFunction[index]+'"');
-		delete  dataFunction[index];
+		if(!callback)
+			continue;
+
+		html = html.replace(match[0], '<a href="javascript:void(0)" onclick="'+callback+'"');
+		delete dataFunction[functionId];
 	}
 
 	return html;
@@ -434,17 +444,21 @@ function parseUrl(url)
 	return '<a href="'+url+'" target="_blank">'+url+'</a>';
 }
 
-var dataFunction = {}, dataFunctionIndex = 0;
+var dataFunction = Object.create(null);
 
 function parseUrlOrFunction(string, data)
 {
-	dataFunctionIndex++;
-	dataFunction[dataFunctionIndex] = data.function;
-
 	if(data.function)
-		return '<a data-function="'+dataFunctionIndex+'">'+string+'</a>';
+	{
+		const functionId = crypto.randomBytes(16).toString('hex');
+		dataFunction[functionId] = data.function;
+
+		return '<a data-function="'+functionId+'">'+string+'</a>';
+	}
 	else if(data.url)
+	{
 		return '<a href="'+data.url+'" target="_blank">'+string+'</a>';
+	}
 
 	return string;
 }
@@ -630,6 +644,19 @@ function sanitizeHtml(string)
 	});
 }
 
+function sanitizeAuthor(string)
+{
+	if(!string) return string;
+
+	return _sanitizeHtml(string, {
+		allowedTags: ['a', 'b', 'br', 'em', 'i', 'span', 'strong'],
+		allowedAttributes: {
+			a: ['href', 'target', 'data-function'],
+		},
+		allowedSchemes: ['http', 'https', 'mailto'],
+	});
+}
+
 function parseDescription(string)
 {
 	if(!string) return string;
@@ -681,4 +708,5 @@ module.exports = {
 	country: country,
 	findOn: findOn,
 	countImages: countImages,
+	sanitizeHtml: sanitizeHtml,
 };

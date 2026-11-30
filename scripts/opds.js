@@ -240,7 +240,7 @@ async function browse(path, mainPath, keepScroll)
 
 		console.error(error);
 
-		handlebarsContext.serverLastError = message;
+		handlebarsContext.serverLastError = dom.fileInfo.sanitizeHtml(message);
 		handlebarsContext.serverHasCache = false;
 
 		template.loadContentRight('index.content.right.else.html', true);
@@ -682,7 +682,7 @@ async function download(link = false)
 			{
 				events.snackbar({
 					key: 'downloadError',
-					text: 'Invalid response: '+response.status+' '+response.statusText,
+					text: 'Invalid response: '+response.status+' '+dom.fileInfo.sanitizeHtml(response.statusText),
 					duration: 6,
 					buttons: [
 						{
@@ -748,6 +748,10 @@ function addUrlFunctions(items, currentUrl, mainPath)
 	for(let i = 0, len = items.length; i < len; i++)
 	{
 		const item = items[i];
+
+		if(item && typeof item === 'object')
+			delete item.function;
+
 		const path = opds.getPath(item, currentUrl, mainPath);
 
 		if(path)

@@ -1418,6 +1418,9 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 				}
 			}
 
+			const writers = Array.isArray(comicInfo.Writer) ? comicInfo.Writer : [comicInfo.Writer];
+			comicInfo.Writer = writers.map(writer => typeof writer === 'string' ? writer : writer?.['#text'] || '').filter(Boolean).join(', ');
+
 			// https://anansi-project.github.io/docs/category/schemas
 			return {
 				title: comicInfo.Title || '',
