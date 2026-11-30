@@ -21,6 +21,8 @@ var file = false,
 
 async function setFile(_file, _scaleMagnifyingGlass = false, _renderType = 'pdf')
 {
+	invalidateRenders();
+
 	if(file) file.destroy();
 
 	reading.panels.reset();
@@ -32,7 +34,7 @@ async function setFile(_file, _scaleMagnifyingGlass = false, _renderType = 'pdf'
 	renderEbook = (renderType == 'ebook') ? true : false;
 
 	file = _file;
-	if(file && !renderEbook) await file.read(); // Try make this from cache
+	if(file && !renderEbook) await file.read(); // TODO: Try make this from cache
 
 	ebook = renderEbook ? await file.ebook() : false;
 	ebookConfigChanged = false;
@@ -52,14 +54,29 @@ async function setFile(_file, _scaleMagnifyingGlass = false, _renderType = 'pdf'
 	return;
 }
 
-function clean(force = false)
+function clean(force = false, increaseId = true)
 {
-	threads.clean('readingRender');
+	if(increaseId) invalidateRenders();
+	threads.clean('readingRender', increaseId);
 	ai.clean(force);
+}
+
+function invalidateRenders(index = false)
+{
+	if(index === false)
+	{
+		rendering = {};
+		return;
+	}
+
+	delete rendering['image-'+index];
+	delete rendering['magnifyingGlass-'+index];
 }
 
 async function reset(_scaleMagnifyingGlass = false)
 {
+	invalidateRenders();
+
 	ebook = renderEbook ? await file.ebook() : false;
 
 	rendered = {};
@@ -77,6 +94,8 @@ async function reset(_scaleMagnifyingGlass = false)
 
 async function resetRendered()
 {
+	invalidateRenders();
+
 	rendered = {};
 	renderedMagnifyingGlass = {};
 }
@@ -237,7 +256,7 @@ async function focusIndex(index = null, doublePage = false)
 
 	clearTimeout(setRenderST);
 
-	clean();
+	clean(false, false);
 
 	if(index !== null)
 		currentIndex = index;
@@ -285,6 +304,8 @@ function reRenderImage(index, runAi = false)
 {
 	const image = imagesData[index] || false;
 	if(!image) return;
+
+	invalidateRenders(index);
 
 	const contentRight = template._contentRight();
 
@@ -397,6 +418,32 @@ async function setOnRender(num = 1, callback = false)
 
 async function render(index, _scale = false, magnifyingGlass = false, threadsId = 0, runAi = true)
 {
+	const renderKey = (magnifyingGlass ? 'magnifyingGlass-' : 'image-')+index;
+	const renderScale = magnifyingGlass ? scale * scaleMagnifyingGlass : (_scale || scale);
+	const currentRender = rendering[renderKey];
+
+	if(currentRender && currentRender.scale === renderScale && currentRender.runAi === runAi)
+		return currentRender.promise;
+
+	const renderRequest = {scale: renderScale, runAi: runAi};
+	rendering[renderKey] = renderRequest;
+	renderRequest.promise = renderImage(index, _scale, magnifyingGlass, threadsId, runAi, function() {
+		return rendering[renderKey] === renderRequest;
+	});
+
+	try
+	{
+		return await renderRequest.promise;
+	}
+	finally
+	{
+		if(rendering[renderKey] === renderRequest)
+			delete rendering[renderKey];
+	}
+}
+
+async function renderImage(index, _scale = false, magnifyingGlass = false, threadsId = 0, runAi = true, isCurrentRender = function() {return true})
+{
 	let imageData = imagesData[index] || false;
 
 	if(imageData)
@@ -502,6 +549,8 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 			if(compatible.image.convert(path)) // Convert unsupported images
 				src = await workers.convertImage(path, {priorize: true});
 
+			if(!isCurrentRender()) return;
+
 			reading.panels.getPanels(src, index);
 
 			const aiPath = ai.image(src, imageData, {
@@ -533,6 +582,8 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 				},
 				end: function(aiPath) {
 
+					if(!isCurrentRender()) return;
+
 					const aiLoading = ocImg.querySelector('.ai-loading');
 					if(aiLoading) aiLoading.remove();
 
@@ -562,7 +613,7 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 				{
 					const data = renderedObjectsURLCache[key];
 
-					setSrc(img, data.blob);
+					if(!setSrc(img, data.blob, isCurrentRender)) return;
 					img.classList.add('blobRendered', 'blobRender', 'sizeFromImg');
 					img.style.imageRendering = '';
 
@@ -582,12 +633,18 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 						{
 							data = await file.renderBlob(name, _config);
 
+							if(!isCurrentRender())
+							{
+								URL.revokeObjectURL(data.blob);
+								return;
+							}
+
 							renderedObjectsURL.push({data: data, img: img, key, src});
 							renderedObjectsURLCache[key] = data;
 
 							if(threadsId !== threads.id('readingRender')) return; // Return if the threads is different
 
-							setSrc(img, data.blob);
+							if(!setSrc(img, data.blob, isCurrentRender)) return;
 							img.classList.add('blobRendered', 'blobRender', 'sizeFromImg');
 							img.style.imageRendering = '';
 
@@ -596,7 +653,7 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 						}
 						else
 						{
-							const success = await srcToImage(src, img, key, threadsId);
+							const success = await srcToImage(src, img, key, threadsId, isCurrentRender);
 							if(!success) return;
 						}
 					}
@@ -604,7 +661,7 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 					{
 						console.error(error);
 
-						const success = await srcToImage(src, img, key, threadsId);
+						const success = await srcToImage(src, img, key, threadsId, isCurrentRender);
 						if(!success) return;
 					}
 				}
@@ -613,13 +670,13 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 			{
 				if(cssMethods[_config.kernel])
 				{
-					setSrc(img, app.encodeSrcURI(app.shortWindowsPath(src, true)));
+					if(!setSrc(img, app.encodeSrcURI(app.shortWindowsPath(src, true)), isCurrentRender)) return;
 					img.classList.remove('blobRendered', 'blobRender');
 					img.style.imageRendering = cssMethods[_config.kernel];
 				}
 				else if(renderedObjectsURLCache[key])
 				{
-					setSrc(img, renderedObjectsURLCache[key].blob);
+					if(!setSrc(img, renderedObjectsURLCache[key].blob, isCurrentRender)) return;
 					img.classList.add('blobRendered', 'blobRender');
 					img.style.imageRendering = '';
 				}
@@ -638,12 +695,18 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 					{
 						let data = await image.resizeToBlob(src, _config);
 
+						if(!isCurrentRender())
+						{
+							URL.revokeObjectURL(data.blob);
+							return;
+						}
+
 						renderedObjectsURL.push({data: data, img: img, key, src});
 						renderedObjectsURLCache[key] = {blob: data.blob};
 
 						if(threadsId !== threads.id('readingRender')) return; // Return if the threads is different
 
-						setSrc(img, data.blob);
+						if(!setSrc(img, data.blob, isCurrentRender)) return;
 						img.classList.add('blobRendered', 'blobRender');
 						img.style.imageRendering = '';
 					}
@@ -651,19 +714,19 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 					{
 						console.error(error);
 
-						const success = await srcToImage(src, img, key, threadsId);
+						const success = await srcToImage(src, img, key, threadsId, isCurrentRender);
 						if(!success) return;
 					}
 				}
 				else
 				{
-					const success = await srcToImage(src, img, key, threadsId);
+					const success = await srcToImage(src, img, key, threadsId, isCurrentRender);
 					if(!success) return;
 				}
 			}
 			else
 			{
-				const success = await srcToImage(src, img, key, threadsId);
+				const success = await srcToImage(src, img, key, threadsId, isCurrentRender);
 				if(!success) return;
 			}
 
@@ -671,6 +734,8 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 				await decodeImage(img, true);
 			else
 				decodeImage(img, false);
+
+			if(!isCurrentRender()) return;
 
 			if(magnifyingGlass)
 				renderedMagnifyingGlass[index] = _scale;
@@ -705,7 +770,7 @@ async function render(index, _scale = false, magnifyingGlass = false, threadsId 
 	return;
 }
 
-async function srcToImage(src, img, key, threadsId)
+async function srcToImage(src, img, key, threadsId, isCurrentRender)
 {
 	const resizeToBlob = async function() {
 
@@ -713,13 +778,19 @@ async function srcToImage(src, img, key, threadsId)
 		{
 			const data = await image.resizeToBlob(src, {});
 
+			if(!isCurrentRender())
+			{
+				URL.revokeObjectURL(data.blob);
+				return;
+			}
+
 			renderedObjectsURL.push({data: data, img: img, key, src});
 			renderedObjectsURLCache[key] = {blob: data.blob};
 		}
 
 		if(threadsId !== threads.id('readingRender')) return; // Return if the threads is different
 
-		setSrc(img, renderedObjectsURLCache[key].blob);
+		if(!setSrc(img, renderedObjectsURLCache[key].blob, isCurrentRender)) return;
 		img.classList.remove('blobRendered', 'blobRender');
 		img.style.imageRendering = '';
 
@@ -742,7 +813,7 @@ async function srcToImage(src, img, key, threadsId)
 
 	if(threadsId !== threads.id('readingRender')) return; // Return if the threads is different
 
-	setSrc(img, app.encodeSrcURI(app.shortWindowsPath(src, true)));
+	if(!setSrc(img, app.encodeSrcURI(app.shortWindowsPath(src, true)), isCurrentRender)) return;
 	img.classList.remove('blobRendered', 'blobRender');
 	img.style.imageRendering = '';
 
@@ -753,18 +824,33 @@ async function decodeImage(img, sync = false)
 {
 	if(sync)
 	{
+		const src = img.src;
+
 		try
 		{
 			await img.decode();
 		}
-		catch(e){}	
+        catch(e)
+        {
+            console.error('Image decoding failed:', {
+                src,
+                currentSrc: img.src,
+                changed: src !== img.src,
+                complete: img.complete,
+                naturalWidth: img.naturalWidth,
+                naturalHeight: img.naturalHeight,
+                error: e
+            });
+        }
 	}
 
 	observer.observe(img);
 }
 
-function setSrc(img, src)
+function setSrc(img, src, isCurrentRender = function() {return true})
 {
+	if(!isCurrentRender()) return false;
+
 	const currentSrc = img.dataset.currentSrc || '';
 
 	if(currentSrc !== src)
@@ -772,6 +858,8 @@ function setSrc(img, src)
 		img.src = src;
 		img.dataset.currentSrc = src;
 	}
+
+	return true;
 }
 
 var observer = false;
