@@ -261,7 +261,7 @@ function searchClick(event)
 {
 	if(!showed) return;
 
-	if(!event.target.closest('.search-bar, .button-search'))
+	if(!event.target.closest('.search-bar, .button-search, #global-input-menu'))
 	{
 		if(filterCurrentPage)
 		{
