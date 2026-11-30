@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Added option to switch to a new tab immediately when opened [`a9f91c3`](https://github.com/ollm/OpenComic/commit/a9f91c37d970bddf671ad059e44901bd69ffba0d)
 - Support region-based navigation in EPUB Guided View [`bd37325`](https://github.com/ollm/OpenComic/commit/bd3732520487b882eede7d95e79bf5dc022f2ca9)
 - Add separated double page gap option [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
-- Add margin limits based on view percentage and option to use percentage-based margins
+- Add margin limits based on view percentage and option to use percentage-based margins [`5eea430`](https://github.com/ollm/OpenComic/commit/5eea430bc864a81093b76577addf13bafca4de9e)
 
 ##### 🐛 Bug Fixes
 
@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Panels order in some cases [`6932b12`](https://github.com/ollm/OpenComic/commit/6932b12a6933cfb76e2b3d75e0a4a1a1147cabb0)
 - Double spread pages move instead of resizing when changing different horizontal margins [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
 - Periods in folder names cause TBN filename truncation and poster collisions [`b1ac5a2`](https://github.com/ollm/OpenComic/commit/b1ac5a246c9700afd1705ee22f2471d16570ae21)
+- Folder thumbnail cache ignores reading sort changes [`c837a75`](https://github.com/ollm/OpenComic/commit/c837a75760a39549f15e503658014c68e1f1ae3d)
 
 ## [v2.0.0](https://github.com/ollm/OpenComic/releases/tag/v2.0.0) (14-11-2026)
 

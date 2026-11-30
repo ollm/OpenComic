@@ -35,7 +35,7 @@ function getControlsPosition()
 
 	if(controlsWidth > 400)
 	{
-		console.error(window.innerWidth, rect);
+		console.log(window.innerWidth, rect);
 		controlsWidth = 138;
 	}
 
