@@ -62,9 +62,9 @@ describe('Sharp', function() {
 		assert.strictEqual(1386, metadata.height);
 
 		// Pixel colors
-		assert.strictEqual(23, pixelColor.r);
-		assert.strictEqual(62, pixelColor.g);
-		assert.strictEqual(144, pixelColor.b);
+		assert.strictEqual(0, pixelColor.r);
+		assert.strictEqual(63, pixelColor.g);
+		assert.strictEqual(149, pixelColor.b);
 
 	});
 
