@@ -29,6 +29,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Double spread pages move instead of resizing when changing different horizontal margins [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
 - Periods in folder names cause TBN filename truncation and poster collisions [`b1ac5a2`](https://github.com/ollm/OpenComic/commit/b1ac5a246c9700afd1705ee22f2471d16570ae21)
 - Folder thumbnail cache ignores reading sort changes [`c837a75`](https://github.com/ollm/OpenComic/commit/c837a75760a39549f15e503658014c68e1f1ae3d)
+- Improve rendering management [`fdeb68b`](https://github.com/ollm/OpenComic/commit/fdeb68b264a6e48aa24528794712655dbad98341)
+- Community themes fail to download on Windows [`7a1d9e9`](https://github.com/ollm/OpenComic/commit/7a1d9e94c91621d2a5e8385a9ab93788d897bf55)
+- Pasting into the search bar from the context menu closes the search [`82d3128`](https://github.com/ollm/OpenComic/commit/82d312889995de6a0a05a22c1c44bba15cfadca0)
 
 ## [v2.0.0](https://github.com/ollm/OpenComic/releases/tag/v2.0.0) (14-11-2026)
 
