@@ -302,6 +302,15 @@ function loadShortcuts()
 		},
 	};
 
+	const appShortcuts = {
+		globalCloseApp: {
+			name: language.global.contextMenu.closeApp,
+			function: function() {
+				electronRemote.app.quit();
+			},
+		},
+	};
+	
 	shortcuts = {
 		browse: {
 			actionsOrder: [
@@ -365,6 +374,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 			},
 			shortcuts: {},
 			_shortcuts: {
@@ -439,6 +450,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 			},
 			shortcuts: {},
 			_shortcuts: {
@@ -555,6 +568,9 @@ function loadShortcuts()
 				'goNextPrevChapterWithScroll',
 				'turnPagesWithMouseWheel',
 				'autodetectWebtoon',
+
+				// App
+				'globalCloseApp',
 			],
 			actionsGroups: [
 				{
@@ -694,6 +710,12 @@ function loadShortcuts()
 						'goNextPrevChapterWithScroll',
 						'turnPagesWithMouseWheel',
 						'autodetectWebtoon',
+					],
+				},
+				{
+					name: language.appName, // TODO: Change this in future with some like more general
+					items: [
+						'globalCloseApp',
 					],
 				},
 			],
@@ -1367,6 +1389,8 @@ function loadShortcuts()
 				},
 				// Tabs
 				...tabsShortcuts,
+				// App
+				...appShortcuts,
 				// Settings
 				globalZoomSlide: {
 					name: language.settings.reading.globalZoomSlide,
@@ -1751,19 +1775,21 @@ async function register(section = 'reading', force = false)
 	shoshoMouse.reset();
 	mouseWheel.reset();
 
-	let readingTabsShortcuts = {};
+	let readingGlobalShortcuts = {};
 
-	// Apply custom tabs shortcuts from the reading section to other sections
+	// Apply custom tabs and app shortcuts (global) from the reading section to other sections
 	if(section !== 'reading')
 	{
 		const readingShortcuts = shortcuts['reading'].shortcuts;
 
-		readingTabsShortcuts = Object.fromEntries(
-			Object.entries(readingShortcuts).filter(([shortcut, value]) => value.startsWith('tabs'))
+		readingGlobalShortcuts = Object.fromEntries(
+			Object.entries(readingShortcuts).filter(([shortcut, value]) => value.startsWith('tabs') || value.startsWith('global'))
 		);
+
+		console.log(readingGlobalShortcuts);
 	}
 
-	const _shortcuts = Object.assign({}, readingTabsShortcuts, shortcuts[section].shortcuts);
+	const _shortcuts = Object.assign({}, readingGlobalShortcuts, shortcuts[section].shortcuts);
 
 	for(let shortcut in _shortcuts)
 	{
