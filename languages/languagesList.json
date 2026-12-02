@@ -261,6 +261,7 @@
         "nativeName":"Interlingua"
     },
     "id":{
+        "active": true,
         "name":"Indonesian",
         "nativeName":"Bahasa Indonesia"
     },
