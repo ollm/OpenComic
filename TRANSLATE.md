@@ -23,7 +23,7 @@ You can send a pull request or open a issue with the new translated file, it is 
 ## Translation Status
 
 <!-- translation --><!-- translation -->
-OpenComic has translations into 22 languages.
+OpenComic has translations into 23 languages.
 
 &nbsp;
 
@@ -132,6 +132,18 @@ Translate by [Tóth Róbert](https://github.com/Nekomajin42)
 `16.1% | Remain 561 | Translated 108`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/hu.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/hu.svg" /></a>
+
+&nbsp;
+
+### &lrm;Bahasa Indonesia
+
+[id.json](https://github.com/ollm/OpenComic/blob/master/languages/id.json)
+
+Translate by [Faturahman Alfareza](https://alfareza.my.id)
+
+`100% | Remain 0 | Translated 669`
+
+<a href="https://github.com/ollm/OpenComic/blob/master/languages/id.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/id.svg" /></a>
 
 &nbsp;
 
