@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Préférences de lecture",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Marge horizontale et verticale maximale",
 			"maxPercentageMargin": "",
 			"globalZoom": "Zoom global au lieu d’image par image (Lecture verticale)",

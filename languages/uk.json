@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Параметри читання",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Максимальний горизонтальний та вертикальний відступ",
 			"maxPercentageMargin": "",
 			"globalZoom": "Глобальне збільшення замість зображення за зображенням (вертикальне читання)",

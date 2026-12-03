@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "กำหนดค่าการอ่าน",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "ขยายระยะขอบแนวนอนแนวตั้งให้สุด",
 			"maxPercentageMargin": "",
 			"globalZoom": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแนวตั้ง)",

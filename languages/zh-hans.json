@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "阅读设置",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "最大水平和垂直边距",
 			"maxPercentageMargin": "",
 			"globalZoom": "全局缩放而不是逐个图片（垂直阅读）",

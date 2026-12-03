@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "تنظیمات مطالعه",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "حداکثر حاشیه افقی و عمودی",
 			"maxPercentageMargin": "",
 			"globalZoom": "بزرگ‌نمایی سراسری (مطالعه عمودی)",

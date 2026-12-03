@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Läspreferenser",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maximal horisontell och vertikal marginal",
 			"maxPercentageMargin": "",
 			"globalZoom": "Behåll zoomnivån vid sidbyte (vertikal bläddring)",

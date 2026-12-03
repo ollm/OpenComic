@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "إعدادات القراءة",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "الحد الأقصى للحواف الأفقية والعمودية",
 			"maxPercentageMargin": "",
 			"globalZoom": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة العمودي)",

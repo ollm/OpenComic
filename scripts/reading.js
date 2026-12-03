@@ -420,6 +420,27 @@ function goScrollPercent(screenPercent = 50, animation = true)
 	}
 }
 
+function pageVisibilityImage(index)
+{
+	const margin = readingMargin();
+
+	let largerImage = returnLargerImage(index);
+
+	let height = largerImage.height + margin.top;
+	let scrollTop = largerImage.top;
+
+	if(config.readingAlignToPageBounds)
+	{
+		height -= margin.top * 2;
+		scrollTop += margin.top;
+	}
+
+	return {
+		height,
+		scrollTop,
+	};
+}
+
 //Go to a specific comic index
 function goToIndex(index, animation = true, nextPrevious = false, end = false)
 {
@@ -446,8 +467,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 
 	if(((nextPrevious && currentPageStart) || !nextPrevious || end) && (readingViewIs('scroll') && (_config.readingViewAdjustToWidth || _config.readingWebtoon)))
 	{
-		let largerImage = returnLargerImage(eIndex-1);
-		imgHeight = largerImage.height + readingMargin().top;
+		imgHeight = pageVisibilityImage(eIndex-1).height;
 
 		if(imgHeight > contentHeight)
 		{
@@ -475,8 +495,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 	{
 		eIndex = currentIndex;
 
-		let largerImage = returnLargerImage(eIndex-1);
-		imgHeight = largerImage.height + readingMargin().top;
+		imgHeight = pageVisibilityImage(eIndex-1).height;
 
 		if(readingDirection)
 			currentPageVisibility++;
@@ -498,8 +517,7 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 		{
 			eIndex = index;
 
-			let largerImage = returnLargerImage(eIndex-1);
-			imgHeight = largerImage.height + readingMargin().top;
+			imgHeight = pageVisibilityImage(eIndex-1).height;
 
 			if(imgHeight > contentHeight)
 			{
@@ -538,14 +556,14 @@ function goToIndex(index, animation = true, nextPrevious = false, end = false)
 	}
 	else if(readingViewIs('scroll'))
 	{
-		let largerImage = returnLargerImage(eIndex-1);
-		let scrollTop = largerImage.top;
+		let largerImage = pageVisibilityImage(eIndex-1);
+		let scrollTop = largerImage.scrollTop;
 
 		let scrollSum = 0;
 
 		if((_config.readingViewAdjustToWidth || _config.readingWebtoon) && pageVisibilityIndex !== false)
 		{
-			imgHeight = largerImage.height + readingMargin().top;
+			imgHeight = largerImage.height;
 
 			if(imgHeight > contentHeight)
 			{
@@ -2139,10 +2157,18 @@ function notCrossZoomLimits(x, y, scale = false, crossZoomLimits = false)
 {
 	scale = scale !== false ? scale : scalePrevData.scale;
 
+	const margin = readingMargin();
+
+	const offsetX = config.readingAlignToPageBounds ? margin.left * scale : 0;
+	const offsetY = config.readingAlignToPageBounds ? margin.top * scale : 0;
+	
 	let indexSize = getIndexImagesSize((readingGlobalZoom() && readingViewIs('scroll')) ? (currentIndex - 1) : currentZoomIndex);
 
 	let maxX = indexSize.width * 0.5 * scale - originalRect.width * 0.5;
 	let minX = indexSize.width * -0.5 * scale - originalRect.width * -0.5;
+
+	maxX -= offsetX;
+	minX += offsetX;
 
 	if(maxX < 0) maxX = 0;
 	if(minX > 0) minX = 0;
@@ -2151,10 +2177,13 @@ function notCrossZoomLimits(x, y, scale = false, crossZoomLimits = false)
 	let minDiff = readingViewIs('scroll') ? (originalRect.top - originalRectReadingBody.top) : 0;
 
 	let maxY = (indexSize.height * 0.5 * scale - originalRect.height * 0.5) - (minDiff < 0 ? minDiff : 0);
-	let minY = (indexSize.height * -0.5 * scale - originalRect.height * -0.5) - (maxDiff > 0 ? maxDiff + readingMargin().top : 0);
+	let minY = (indexSize.height * -0.5 * scale - originalRect.height * -0.5) - (maxDiff > 0 ? maxDiff + margin.top : 0);
 
 	if(crossZoomLimits)
 		return {x: x, y: y, maxX: maxX, maxY: maxY, height: indexSize.height, width: indexSize.width};
+
+	maxY -= offsetY;
+	minY += offsetY;
 
 	if(maxY < 0) maxY = 0;
 	if(minY > 0) minY = 0;

@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Tùy chọn đọc",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Lề dọc và ngang tối đa",
 			"maxPercentageMargin": "",
 			"globalZoom": "Thu phóng chung thay cho từng ảnh một (Trình đọc dọc)",

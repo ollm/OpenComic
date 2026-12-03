@@ -929,6 +929,11 @@
 	display: initial;
 }
 
+.menu-simple-supporting-text-switch > span
+{
+	max-width: calc(100% - 80px);
+}
+
 .menu-simple-supporting-text-full > span
 {
 	max-width: initial;
@@ -951,6 +956,11 @@
 .menu-simple-text .switch
 {
 	margin-top: 16px;
+}
+
+.menu-simple-supporting-text .switch
+{
+	margin-top: 0px;
 }
 
 .dialog-text .menu-simple-text
