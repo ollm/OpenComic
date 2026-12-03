@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Support region-based navigation in EPUB Guided View [`bd37325`](https://github.com/ollm/OpenComic/commit/bd3732520487b882eede7d95e79bf5dc022f2ca9)
 - Add separated double page gap option [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
 - Add margin limits based on view percentage and option to use percentage-based margins [`5eea430`](https://github.com/ollm/OpenComic/commit/5eea430bc864a81093b76577addf13bafca4de9e)
+- Added option to align to page bounds instead of margins in vertical reading and zoom
 
 ##### 🐛 Bug Fixes
 

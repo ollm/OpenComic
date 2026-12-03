@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Параметры чтения",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Максимальные горизонтальные и вертикальные поля",
 			"maxPercentageMargin": "",
 			"globalZoom": "Глобальный масштаб вместо постраничного (вертикальное чтение)",

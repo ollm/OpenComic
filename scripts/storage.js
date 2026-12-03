@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 183; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 184; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -261,9 +261,10 @@ const storageDefault = {
 		readingShowBarsDelay: 0.5,
 		readingShowBarsOnClick: false,
 		readingShowPageNumberFullScreen: false,
+		readingAlignToPageBounds: false,
 		readingUsePercentageMargin: false,
 		readingMaxMargin: 800,
-		readingMaxPercentageMargin: 25,
+		readingMaxPercentageMargin: 50,
 		readingGlobalZoom: true,
 		readingGlobalZoomSlide: true,
 		readingMoveZoomWithMouse: false,

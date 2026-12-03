@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Reading preferences",
 			"usePercentageMargin": "Use percentage-based margin",
+			"alignToPageBounds": "Align to page boundaries",
+			"alignToPageBoundsDescription": "Align to page boundaries instead of margins in vertical reading and when zooming",
 			"maxMargin": "Maximum horizontal and vertical margin",
 			"maxPercentageMargin": "Limit margin to this percentage of the view",
 			"globalZoom": "Global zoom instead of image by image (Vertical reading)",

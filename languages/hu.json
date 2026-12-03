@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "",
 			"maxPercentageMargin": "",
 			"globalZoom": "",

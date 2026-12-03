@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "읽기 설정",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "좌우·상하 여백 최대값",
 			"maxPercentageMargin": "",
 			"globalZoom": "이미지별 줌이 아닌 전체 줌 사용 (세로 스크롤)",

@@ -343,6 +343,8 @@
 		"reading": {
 			"main": "Okuma tercihleri",
 			"usePercentageMargin": "",
+			"alignToPageBounds": "",
+			"alignToPageBoundsDescription": "",
 			"maxMargin": "Maksimum yatay ve dikey kenar boşluğu",
 			"maxPercentageMargin": "",
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
