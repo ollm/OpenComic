@@ -34,6 +34,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Improve rendering management [`fdeb68b`](https://github.com/ollm/OpenComic/commit/fdeb68b264a6e48aa24528794712655dbad98341)
 - Community themes fail to download on Windows [`7a1d9e9`](https://github.com/ollm/OpenComic/commit/7a1d9e94c91621d2a5e8385a9ab93788d897bf55)
 - Pasting into the search bar from the context menu closes the search [`82d3128`](https://github.com/ollm/OpenComic/commit/82d312889995de6a0a05a22c1c44bba15cfadca0)
+- Image clipping margins and zoom limits in vertical reading mode [`33ed320`](https://github.com/ollm/OpenComic/commit/33ed32000f93f1b6bf6e6ad32a242ff6efb0ee75)
 
 ## [v2.0.0](https://github.com/ollm/OpenComic/releases/tag/v2.0.0) (14-11-2026)
 
