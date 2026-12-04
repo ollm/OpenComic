@@ -2982,9 +2982,9 @@ function changePagesView(mode, value, save)
 	// if(currentScale != 1)
 	//	reading.resetZoom(true, false);
 
-	const updateView = function(disposeImages) {
+	const updateView = function(margin = false, size = false) {
 
-		view.disposeImages(disposeImages);
+		view.disposeImages(margin, size);
 		view.calculateView();
 		view.stayInLine.recalculate();
 
@@ -3154,7 +3154,7 @@ function changePagesView(mode, value, save)
 		view.distribution.htmlItems();
 		updateView();
 
-		render.resized(doublePage.active());
+		// render.resized(doublePage.active());
 		filters.cleanIsBlackAndWhiteCurrent();
 	}
 	else if(mode == 17) // Clip vertical images
@@ -3166,7 +3166,7 @@ function changePagesView(mode, value, save)
 		view.distribution.htmlItems();
 		updateView();
 
-		render.resized(doublePage.active());
+		// render.resized(doublePage.active());
 		filters.cleanIsBlackAndWhiteCurrent();
 	}
 	else if(mode == 18) // Do not enlarge images more than its original size
@@ -3256,6 +3256,64 @@ function changePagesView(mode, value, save)
 
 		if(save) updateReadingPagesConfig('readingDoublePageGap', value);
 		updateEbook(save);
+	}
+	else if(mode == 26) // Set limitate size
+	{
+		updateReadingPagesConfig('readingLimitImageSize', value);
+
+		if(value)
+			template.globalElement('.reading-max-width, .reading-max-height, .reading-different-size-in-horizontals').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-max-width, .reading-max-height, .reading-different-size-in-horizontals').addClass('disable-pointer');
+
+		if(value && _config.readingHorizontalsSizeActive)
+			template.globalElement('.reading-horizontal-max-width').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-horizontal-max-width').addClass('disable-pointer');
+
+		reading.reloadAnimated(false, imageIndex);
+	}
+	else if(mode == 27) // Set reading size width
+	{
+		updateView(false, {width: value});
+
+		render.resized(doublePage.active());
+
+		if(save) updateReadingPagesConfig('readingSize', {width: value, height: _config.readingSize.height});
+		updateEbook(save);
+
+		// reading.doublePage.apply({left: value});
+	}
+	else if(mode == 28) // Set reading size height
+	{
+		updateView(false, {height: value});
+
+		render.resized(doublePage.active());
+
+		if(save) updateReadingPagesConfig('readingSize', {width: _config.readingSize.width, height: value});
+		updateEbook(save);
+	}
+	else if(mode == 29) // Set reading horizontals size active
+	{
+		updateReadingPagesConfig('readingHorizontalsSizeActive', value);
+
+		if(value)
+			template.globalElement('.reading-horizontal-max-width').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-horizontal-max-width').addClass('disable-pointer');
+
+		reading.reloadAnimated(false, imageIndex);
+	}
+	else if(mode == 30) // Set reading horizontals max width
+	{
+		updateView(false, {horizontalsWidth: value});
+
+		render.resized(doublePage.active());
+
+		if(save) updateReadingPagesConfig('readingHorizontalsSize', {width: value, height: _config.readingHorizontalsSize.height});
+		updateEbook(save);
+
+		// reading.doublePage.apply({left: value});
 	}
 }
 
@@ -4327,6 +4385,80 @@ function readingHorizontalsMargin(data = false)
 			left: clampMargin(viewSize, left, 'horizontal'),
 			right: clampMargin(viewSize, right, 'horizontal'),
 			doublePageGap: clampMargin(viewSize, doublePageGap, 'horizontal'),
+		};
+	}
+}
+
+function clampSize(viewSize, value, type = 'width')
+{
+	if(config.readingUsePercentageSize)
+	{
+		if(value > 100)
+			value = 100;
+		else if(value <= 10)
+			value = 0;
+
+		if(type === 'width')
+			value = Math.round(viewSize.width * value / 100);
+		else
+			value = Math.round(viewSize.height * value / 100);
+	}
+	else
+	{
+		if(value <= 300)
+			value = 0;
+	}
+
+	value = Math.max(value, 0);
+	return value;
+}
+
+function readingSize(data = false)
+{
+	if(readingIsEbook || !_config.readingLimitImageSize)
+	{
+		return {
+			width: Infinity,
+			height: Infinity,
+		};
+	}
+	else
+	{
+		const viewSize = view.viewSize();
+
+		const sizeConfig = _config.readingSize;
+
+		const width = data && data.width !== undefined ? data.width : sizeConfig.width;
+		const height = data && data.height !== undefined ? data.height : sizeConfig.height;
+
+		return {
+			width: clampSize(viewSize, width, 'width'),
+			height: clampSize(viewSize, height, 'height'),
+		};
+	}
+}
+
+function readingHorizontalsSize(data = false)
+{
+	if(readingIsEbook || !_config.readingLimitImageSize)
+	{
+		return {
+			width: Infinity,
+			height: Infinity,
+		};
+	}
+	else
+	{
+		const viewSize = view.viewSize();
+
+		const sizeConfig = _config.readingHorizontalsSize;
+
+		const width = data && data.horizontalsWidth !== undefined ? data.horizontalsWidth : sizeConfig.width;
+		const height = data && data.horizontalsHeight !== undefined ? data.horizontalsHeight : sizeConfig.height;
+
+		return {
+			width: clampSize(viewSize, width, 'width'),
+			height: clampSize(viewSize, height, 'height'),
 		};
 	}
 }
@@ -6078,6 +6210,8 @@ module.exports = {
 	globalZoom: readingGlobalZoom,
 	globalZoomSlide: readingGlobalZoomSlide,
 	horizontalsMargin: readingHorizontalsMargin,
+	size: readingSize,
+	horizontalsSize: readingHorizontalsSize,
 	isLoad: isLoad,
 	onLoad: onLoad,
 	ebook: readingEbook,

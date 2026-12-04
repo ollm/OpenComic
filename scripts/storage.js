@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 184; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 186; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -67,6 +67,16 @@ const readingPagesConfig = {
 	},
 	readingDoublePageGapActive: true,
 	readingDoublePageGap: 16,
+	readingLimitImageSize: false,
+	readingSize: {
+		width: 800,
+		height: 1140,
+	},
+	readingHorizontalsSizeActive: false,
+	readingHorizontalsSize: {
+		width: 1600,
+		height: 1140,
+	},
 	readingImageClip: {
 		top: 0,
 		bottom: 0,
@@ -263,8 +273,9 @@ const storageDefault = {
 		readingShowPageNumberFullScreen: false,
 		readingAlignToPageBounds: false,
 		readingUsePercentageMargin: false,
+		readingUsePercentageSize: false,
 		readingMaxMargin: 800,
-		readingMaxPercentageMargin: 50,
+		readingMaxPercentageMargin: 40,
 		readingGlobalZoom: true,
 		readingGlobalZoomSlide: true,
 		readingMoveZoomWithMouse: false,

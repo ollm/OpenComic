@@ -19,6 +19,12 @@ interface Margin {
 	doublePageGap: number;
 };
 
+interface SizeLimit {
+	width: number;
+	height: number;
+	horizontalsWidth: number;
+};
+
 interface Clip {
 	top: number;
 	bottom: number;
@@ -26,6 +32,14 @@ interface Clip {
 	right: number;
 	vertical: number;
 	horizontal: number;
+	invert: {
+		top: number;
+		bottom: number;
+		left: number;
+		right: number;
+		vertical: number;
+		horizontal: number;
+	};
 }
 
 interface CalcSizes {
@@ -35,6 +49,10 @@ interface CalcSizes {
 	horizontal: number;
 	vertical: number;
 	doublePageGap: number;
+	sizeLimit: {
+		width: number;
+		height: number;
+	};
 	horizontals: {
 		width: number;
 		height: number;
@@ -42,6 +60,10 @@ interface CalcSizes {
 		horizontal: number;
 		vertical: number;
 		doublePageGap: number;
+		sizeLimit: {
+			width: number;
+			height: number;
+		};
 	};
 }
 
@@ -95,9 +117,11 @@ function calcSizes(item: Item, cSizes: CalcSizes, clip: Clip, join: Join, isScro
 
 	const isDouble = type === 'double';
 	const isHorizontalMargin = !isDouble && _config.readingHorizontalsMarginActive && itemAspectRatio > 1;
+	const isHorizontalSize = !isDouble && _config.readingHorizontalsSizeActive && itemAspectRatio > 1;
 	const forceSinglePage = _config.readingForceSinglePage && !_config.readingWebtoon;
 
 	const cSize = isHorizontalMargin ? cSizes.horizontals : cSizes;
+	const sizeLimit = isHorizontalSize ? cSizes.horizontals.sizeLimit : cSizes.sizeLimit;
 
 	const aspectRatio = cSize.aspectRatio;
 	const marginHorizontal = cSize.horizontal;
@@ -167,8 +191,8 @@ function calcSizes(item: Item, cSizes: CalcSizes, clip: Clip, join: Join, isScro
 		top = cSize.vertical;
 
 	const img = {
-		height: clip.vertical > 0 ? (height / (1 - clip.vertical)) : height,
-		width: clip.horizontal > 0 ? (width / (1 - clip.horizontal)) : width,
+		height: height / clip.invert.vertical,
+		width: width / clip.invert.horizontal,
 	};
 
 	let originalSize = false;
@@ -183,25 +207,44 @@ function calcSizes(item: Item, cSizes: CalcSizes, clip: Clip, join: Join, isScro
 	{
 		size = reading.ai.size(item);
 
-		if(_config.readingNotEnlargeMoreThanOriginalSize)
-		{
-			const sizeClip = reading.ai.size(item.clip);
+		let maxWidth = sizeLimit.width;
+		let maxHeight = sizeLimit.height;
 
-			if(size && (img.width * dpr > size.width || img.height * dpr > size.height))
+		const limitImageSize = _config.readingNotEnlargeMoreThanOriginalSize || maxWidth > 0 || maxHeight > 0;
+
+		if(limitImageSize)
+		{
+			if(maxWidth > 0 || maxHeight > 0)
 			{
-				offset.left = (img.width - size.width / dpr) / 2;
-				offset.top = (img.height - size.height / dpr) / 2;
+				const aspectRatio = size.width / size.height;
+				const limitAspectRatio = maxWidth / maxHeight;
+
+				if((aspectRatio > limitAspectRatio || maxHeight === 0) && maxWidth !== 0)
+					maxHeight = maxWidth / aspectRatio;
+				else
+					maxWidth = maxHeight * aspectRatio;
+			}
+
+			const finalSize = {
+				width: maxWidth > 0 ? Math.min((_config.readingNotEnlargeMoreThanOriginalSize ? size.width : Infinity), maxWidth) : size.width,
+				height: maxHeight > 0 ? Math.min((_config.readingNotEnlargeMoreThanOriginalSize ? size.height : Infinity), maxHeight) : size.height,
+			};
+
+			if(size && (img.width * dpr > finalSize.width || img.height * dpr > finalSize.height))
+			{
+				offset.left = (img.width - finalSize.width / dpr) / 2;
+				offset.top = (img.height - finalSize.height / dpr) / 2;
 
 				if(!isDouble || index === 0) left += offset.left;
 				if(!isScroll) top += offset.top;
 
-				img.width = size.width / dpr;
-				img.height = size.height / dpr;
+				img.width = finalSize.width / dpr;
+				img.height = finalSize.height / dpr;
 
-				width = sizeClip.width / dpr;
-				height = sizeClip.height / dpr;
+				width = (finalSize.width * clip.invert.horizontal) / dpr;
+				height = (finalSize.height * clip.invert.vertical) / dpr;
 
-				originalSize = true;
+				originalSize = finalSize.width === size.width && finalSize.height === size.height;
 			}
 		}
 	}
@@ -246,34 +289,9 @@ function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, las
 
 	const apply = (image: HTMLDivElement) => {
 
-		/*
-		image.style.height = `${height}px`;
-		image.style.width = `${width}px`;
-		image.style.margin = `${top}px 0px ${marginBottom}px ${left}px`;
-
-		image.dataset.height = String(imgSize.height);
-		image.dataset.width = String(imgSize.width);
-		image.dataset.left = String(left);
-		image.dataset.top = String(top);
-
-		const img = image.firstElementChild as HTMLImageElement;
-
-		if(img)
-		{
-			img.style.marginTop = `${imgMarginTop}px`;
-			img.style.marginLeft = `${imgMarginLeft}px`;
-			img.style.height = `${imgHeight}px`;
-			img.style.width = `${imgWidth}px`;
-			img.style.transform = transform;
-
-			img.classList.toggle('originalSize', originalSize);
-		}
-		*/
-
 		const style = `height: ${height}px; width: ${width}px; margin: ${top}px 0px ${marginBottom}px ${left}px;`;
 
 		image.setAttribute('style', style);
-		// image.style.cssText = style;
 
 		const dataset = image.dataset;
 
@@ -299,8 +317,9 @@ function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, las
 		{
 			const style = `margin-top: ${imgMarginTop}px; margin-left: ${imgMarginLeft}px; height: ${imgHeight}px; width: ${imgWidth}px;${transform ? ` transform: ${transform};` : ''}`;
 
+			// console.log('Applying image style:', style);
+
 			img.setAttribute('style', style);
-			// img.style.cssText = style;
 			img.classList.toggle('originalSize', originalSize);
 		}
 
@@ -320,13 +339,14 @@ function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, las
 
 }
 
-export default function disposeImages(data: Margin | boolean = false)
+export default function disposeImages(margin: Margin | false = false, size: SizeLimit | false = false)
 {
-	const _margin = reading.margin(data) as Margin;
+	const _margin = reading.margin(margin) as Margin;
+	const _size = reading.size(size) as SizeLimit;
 
 	const marginHorizontal = _margin.left;
 	const marginVertical = _margin.top;
-	const marginHorizontalsHorizontal = reading.horizontalsMargin(data).left;
+	const marginHorizontalsHorizontal = reading.horizontalsMargin(margin).left;
 
 	const contentRight = template._contentRight() as HTMLDivElement;
 
@@ -351,19 +371,36 @@ export default function disposeImages(data: Margin | boolean = false)
 			horizontal: marginHorizontalsHorizontal,
 			vertical: marginVertical,
 			doublePageGap: _margin.doublePageGap,
+			sizeLimit: {
+				width: reading.horizontalsSize(size).width,
+				height: _size.height,
+			},
+		},
+		sizeLimit: {
+			width: _size.width,
+			height: _size.height,
 		},
 	};
 
 	const distribution = view.distribution!.currentDistribution;
 	const imageClip = reading.imageClip();
 
-	const clip = {
+	const clip: Partial<Clip> = {
 		top: imageClip.top / 100,
 		bottom: imageClip.bottom / 100,
 		left: imageClip.left / 100,
 		right: imageClip.right / 100,
 		vertical: (imageClip.top + imageClip.bottom) / 100,
 		horizontal: (imageClip.left + imageClip.right) / 100,
+	};
+
+	clip.invert = {
+		top: 1 - clip.top!,
+		bottom: 1 - clip.bottom!,
+		left: 1 - clip.left!,
+		right: 1 - clip.right!,
+		vertical: 1 - clip.vertical!,
+		horizontal: 1 - clip.horizontal!,
 	};
 
 	for(let i = 0, len = distribution.length; i < len; i++)
@@ -393,7 +430,7 @@ export default function disposeImages(data: Margin | boolean = false)
 
 			calcAspectRatio(item, referenceItem);
 
-			const size = calcSizes(item, cSizes, clip, join, isScroll, prevSize);
+			const size = calcSizes(item, cSizes, clip as Clip, join, isScroll, prevSize);
 
 			sizes[i] = size;
 			prevSize = size;
@@ -410,7 +447,7 @@ export default function disposeImages(data: Margin | boolean = false)
 			if(isScroll)
 				size.top += (maxHeight - size.height) / 2;
 
-			applySizes(item, cSizes, size, clip, last, isScroll);
+			applySizes(item, cSizes, size, clip as Clip, last, isScroll);
 		}
 	}
 
