@@ -2116,14 +2116,17 @@ function fixBlurOnZoom(scale = 1, index = false)
 
 function getIndexImagesSize(index)
 {
-	let contentRight = template._contentRight();
+	const contentRight = template._contentRight();
 
 	let width = 0;
 	let height = 0;
 
-	let images = contentRight.querySelectorAll('.reading-body .image-position'+index+' .r-img > *');
+	const images = contentRight.querySelectorAll('.reading-body .image-position'+index+' .r-img > *');
 
-	let len = images.length;
+	const len = images.length;
+	const clip = readingImageClip();
+	const clipWidth = 1 - ((clip.left + clip.right) / 100);
+	const clipHeight = 1 - ((clip.top + clip.bottom) / 100);
 
 	if(len == 1)
 		width += readingMargin().left * 2;
@@ -2131,8 +2134,11 @@ function getIndexImagesSize(index)
 	for(let i = 0; i < len; i++)
 	{
 		let img = images[i];
+		const isImage = img.firstElementChild?.tagName === 'IMG';
+		const imageWidth = +img.dataset.width * (isImage ? clipWidth : 1);
+		const imageHeight = +img.dataset.height * (isImage ? clipHeight : 1);
 
-		width += +img.dataset.width;
+		width += imageWidth;
 
 		if(i > 0)
 		{
@@ -2142,7 +2148,7 @@ function getIndexImagesSize(index)
 				width += +img.dataset.left;
 		}
 
-		let _height = +img.dataset.height + (readingMargin().top * 2);
+		let _height = imageHeight + (readingMargin().top * 2);
 
 		if(_height > height) height = _height;
 	}
@@ -3154,7 +3160,7 @@ function changePagesView(mode, value, save)
 		view.distribution.htmlItems();
 		updateView();
 
-		// render.resized(doublePage.active());
+		render.resized(doublePage.active());
 		filters.cleanIsBlackAndWhiteCurrent();
 	}
 	else if(mode == 17) // Clip vertical images
@@ -3166,7 +3172,7 @@ function changePagesView(mode, value, save)
 		view.distribution.htmlItems();
 		updateView();
 
-		// render.resized(doublePage.active());
+		render.resized(doublePage.active());
 		filters.cleanIsBlackAndWhiteCurrent();
 	}
 	else if(mode == 18) // Do not enlarge images more than its original size

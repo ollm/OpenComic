@@ -15,7 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add separated double page gap option [`1d2fc5f`](https://github.com/ollm/OpenComic/commit/1d2fc5f3011fe636df2b921e2a874a67e1925cf6)
 - Add margin limits based on view percentage and option to use percentage-based margins [`5eea430`](https://github.com/ollm/OpenComic/commit/5eea430bc864a81093b76577addf13bafca4de9e)
 - Added option to align to page bounds instead of margins in vertical reading and zoom [`8b59cf6`](https://github.com/ollm/OpenComic/commit/8b59cf644cc86578a84b8c0e9e43e73e25c47105)
-- Added option to limit image size in reading view
+- Added option to limit image size in reading view [`526e84c`](https://github.com/ollm/OpenComic/commit/526e84c5ffc3a1cbc39975ec9a5fb5e924b6d825)
 
 ##### 🐛 Bug Fixes
 

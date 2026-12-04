@@ -87,6 +87,10 @@ interface Sizes {
 		width: number;
 		height: number;
 	};
+	clipMargin: {
+		top: number;
+		left: number;
+	};
 }
 
 interface Join {
@@ -232,8 +236,8 @@ function calcSizes(item: Item, cSizes: CalcSizes, clip: Clip, join: Join, isScro
 
 			if(size && (img.width * dpr > finalSize.width || img.height * dpr > finalSize.height))
 			{
-				offset.left = (img.width - finalSize.width / dpr) / 2;
-				offset.top = (img.height - finalSize.height / dpr) / 2;
+				offset.left = ((img.width - finalSize.width / dpr) * clip.invert.horizontal) / 2;
+				offset.top = ((img.height - finalSize.height / dpr) * clip.invert.vertical) / 2;
 
 				if(!isDouble || index === 0) left += offset.left;
 				if(!isScroll) top += offset.top;
@@ -259,10 +263,14 @@ function calcSizes(item: Item, cSizes: CalcSizes, clip: Clip, join: Join, isScro
 		offset,
 		size,
 		img,
+		clipMargin: {
+			top: img.height * clip.top,
+			left: img.width * clip.left,
+		},
 	};
 }
 
-function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, last: boolean, isScroll: boolean)
+function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, last: boolean, isScroll: boolean)
 {
 	const round = app.roundDPR;
 
@@ -278,8 +286,8 @@ function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, las
 
 	const rotated90 = size?.rotated == 1 || size?.rotated == 2;
 
-	const imgMarginTop = -round(imgSize.height * clip.top);
-	const imgMarginLeft = -round(imgSize.width * clip.left);
+	const imgMarginTop = -round(sizes.clipMargin.top);
+	const imgMarginLeft = -round(sizes.clipMargin.left);
 	const imgHeight = round(rotated90 ? imgSize.width : imgSize.height);
 	const imgWidth = round(rotated90 ? imgSize.height : imgSize.width);
 
@@ -312,14 +320,11 @@ function applySizes(item: Item, cSizes: CalcSizes, sizes: Sizes, clip: Clip, las
 		dataset.top = topValue;
 
 		const img = image.firstElementChild as HTMLImageElement;
+		const imgStyle = `margin-top: ${imgMarginTop}px; margin-left: ${imgMarginLeft}px; height: ${imgHeight}px; width: ${imgWidth}px;${transform ? ` transform: ${transform};` : ''}`;
 
-		if(img && changed)
+		if(img && (changed || img.getAttribute('style') !== imgStyle || img.classList.contains('originalSize') !== originalSize))
 		{
-			const style = `margin-top: ${imgMarginTop}px; margin-left: ${imgMarginLeft}px; height: ${imgHeight}px; width: ${imgWidth}px;${transform ? ` transform: ${transform};` : ''}`;
-
-			// console.log('Applying image style:', style);
-
-			img.setAttribute('style', style);
+			img.setAttribute('style', imgStyle);
 			img.classList.toggle('originalSize', originalSize);
 		}
 
@@ -447,7 +452,7 @@ export default function disposeImages(margin: Margin | false = false, size: Size
 			if(isScroll)
 				size.top += (maxHeight - size.height) / 2;
 
-			applySizes(item, cSizes, size, clip as Clip, last, isScroll);
+			applySizes(item, cSizes, size, last, isScroll);
 		}
 	}
 
