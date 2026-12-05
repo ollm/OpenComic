@@ -961,7 +961,7 @@ var client = function(path) {
 
 		if(this.ssh) return this.ssh;
 
-		if(ssh2 === false) ssh2 = require('ssh2-sftp-client');
+		if(ssh2 === false) ssh2 = (await import('ssh2-sftp-client')).default;
 
 		this.ssh = new ssh2();
 
