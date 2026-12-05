@@ -91,7 +91,7 @@ function height()
 	return 0; // visible ? 30 : 0;
 }
 
-var menu = false, activeMenu = false;
+var menu = false, menuItems = false, activeMenu = false;
 
 function setMenu(_menu)
 {
@@ -122,6 +122,7 @@ function setMenu(_menu)
 	}
 
 	_menu = assignMenuIndices(_menu);
+	menuItems = _menu; // The indices point into the menu with its hidden items
 	menu = [];
 
 	for(let i = 0, len = _menu.length; i < len; i++)
@@ -325,7 +326,7 @@ function inSubMenu()
 
 function clickSubMenu()
 {
-	let _menu = menu;
+	let _menu = menuItems;
 
 	for(let i = 0; i < arguments.length; i++)
 	{
