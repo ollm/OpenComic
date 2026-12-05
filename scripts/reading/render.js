@@ -553,6 +553,7 @@ async function renderImage(index, _scale = false, magnifyingGlass = false, threa
 
 			reading.panels.getPanels(src, index);
 
+			const renderFile = file;
 			const aiPath = ai.image(src, imageData, {
 				run: runAi,
 				start: function() {
@@ -582,12 +583,13 @@ async function renderImage(index, _scale = false, magnifyingGlass = false, threa
 				},
 				end: function(aiPath) {
 
-					if(!isCurrentRender()) return;
-
-					const aiLoading = ocImg.querySelector('.ai-loading');
+					const isCurrentImage = file === renderFile && imagesData[index] === imageData;
+					const currentOcImg = isCurrentImage ? template._contentRight().querySelector('.reading-body > div > div.r-flex .r-img-i'+index+' oc-img') : ocImg;
+					const aiLoading = currentOcImg?.querySelector('.ai-loading');
 					if(aiLoading) aiLoading.remove();
 
-					reRenderImage(index, false);
+					if(isCurrentImage)
+						reRenderImage(index, false);
 
 				}
 			});
