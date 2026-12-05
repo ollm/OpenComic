@@ -259,9 +259,9 @@ Translate by [seaque](https://github.com/seaque)
 
 [uk.json](https://github.com/ollm/OpenComic/blob/master/languages/uk.json)
 
-Translate by [Maksym Nedvyha](https://github.com/ImuS663)
+Translate by [Maksym Nedvyha (з використанням ШІ)](https://github.com/ImuS663)
 
-`97.5% | Remain 17 | Translated 658`
+`99.4% | Remain 4 | Translated 671`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/uk.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/uk.svg" /></a>
 
