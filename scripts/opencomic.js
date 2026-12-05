@@ -1082,6 +1082,8 @@ function generateAppMenu(force = false)
 					{label: pathIsFolder ? language.global.contextMenu.openFolderLocation : language.global.contextMenu.openFileLocation, enabled: currentPath, click: function(){reading.contextMenu.openFileLocation()}},
 					{label: language.global.contextMenu.aboutFile, enabled: currentPath, click: function(){reading.contextMenu.aboutFile()}},
 					{type: 'separator'},
+					{role: 'quit', label: language.global.settings, click: function(){dom.labels.openTab('settings', 'page', 'settings', false, true)}},
+					{type: 'separator'},
 					{role: 'quit', label: language.menu.file.quit, click: function(){electronRemote.app.quit();}},
 				]
 			},

@@ -1,10 +1,17 @@
 
-function middleClick(event, key, data, newTab = false)
+function middleClick(event, key, data, newTab = false, forceSwitch = false)
 {
 	if(event.button !== 1) return;
 
+	const materialIcon = event.currentTarget ? event.currentTarget.querySelector('.material-icon') : false;
+	const icon = materialIcon ? materialIcon.innerHTML : 'indeterminate_question_box';
+
+	return openTab(icon, key, data, newTab, forceSwitch);
+}
+
+function openTab(icon, key, data, newTab = false, forceSwitch = false)
+{
 	let title = '';
-	let icon = '';
 	let tabData = {
 		file: false,
 		indexLabel: {},
@@ -105,11 +112,7 @@ function middleClick(event, key, data, newTab = false)
 	const last = history[history.length - 1];
 	title = last.title ?? last.name ?? last.indexLabel.title ?? last.indexLabel.name ?? '';
 
-	const materialIcon = event.currentTarget ? event.currentTarget.querySelector('.material-icon') : false;
-	icon = icon || (materialIcon ? materialIcon.innerHTML : 'indeterminate_question_box');
-
-	return tabs.openTab(title, icon, history, newTab);
-
+	return tabs.openTab(title, icon, history, newTab, forceSwitch);
 }
 
 function pageData(page)
@@ -1063,6 +1066,7 @@ function applyShortcutPageConfigToAll(label = '', apply = false)
 
 module.exports = {
 	middleClick,
+	openTab,
 	masterFolder,
 	setFavorite,
 	favorites,

@@ -142,8 +142,7 @@ function add(tab: Partial<Tab>, isComic: boolean = false, animation: boolean = t
 
 function _new()
 {
-	const id = dom.labels.middleClick({button: 1}, 'library', {}, true);
-	_switch(id);
+	dom.labels.openTab('book', 'library', {}, true, true);
 }
 
 function get(tabId: number): Tab | undefined
@@ -266,7 +265,7 @@ function openPath(path: string, mainPath: string)
 	return id;
 }
 
-function openTab(title: string, icon: string, historyList: HistoryItem[], newTab: boolean = false)
+function openTab(title: string, icon: string, historyList: HistoryItem[], newTab: boolean = false, forceSwitch: boolean = false)
 {
 	if(tabs.length === 0)
 		addCurrentTab();
@@ -284,7 +283,7 @@ function openTab(title: string, icon: string, historyList: HistoryItem[], newTab
 		data: {history, scrollTop: 0},
 	}, false, true, newTab);
 
-	if(config.switchToNewTab)
+	if(config.switchToNewTab || forceSwitch)
 		_switch(id);
 
 	return id;
