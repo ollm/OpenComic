@@ -19,6 +19,7 @@ async function lock(key = '', timeout = 5000)
 		promise,
 		resolve,
 		now: Date.now(),
+		timeout,
 	});
 
 	locks.set(key, currentLock);
@@ -47,12 +48,26 @@ function release(key, index = false)
 		return;
 
 	currentLock.locks.splice(lockIndex, 1);
+
+	if(lockIndex === 0 && currentLock.locks.length > 0)
+		currentLock.locks[0].now = Date.now();
+
 	lock.resolve();
 
 	if(currentLock.locks.length === 0)
+	{
 		locks.delete(key);
+
+		if(locks.size === 0 && setIntervalId !== false)
+		{
+			clearInterval(setIntervalId);
+			setIntervalId = false;
+		}
+	}
 	else
+	{
 		locks.set(key, currentLock);
+	}
 }
 
 let setIntervalId = false;
@@ -79,7 +94,7 @@ function realeseTimeouts()
 
 		const lock = currentLock.locks[0];
 
-		if(now - lock.now > currentLock.timeout)
+		if(now - lock.now > (lock.timeout ?? currentLock.timeout))
 			release(key, lock.index);
 	}
 
