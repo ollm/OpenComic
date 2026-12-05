@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 186; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 187; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -144,7 +144,7 @@ const readingPagesConfig = {
 	readingAi: {
 		artifactRemoval: {
 			active: false,
-			model: 'opencomic-ai-artifact-removal-balanced-v3-ps',
+			model: 'opencomic-ai-artifact-removal-fast-v4-preview',
 		},
 		descreen: {
 			active: false,

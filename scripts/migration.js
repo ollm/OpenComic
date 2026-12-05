@@ -453,38 +453,47 @@ function migrateDefaultModelsToOpenComicAiModels(data)
 
 function migrateOldOpenComicAiModelsToLastOpenComicAiModels(data)
 {
-    console.time('Migration: oldOpenComicAiModelsToLastOpenComicAiModels');
+	console.time('Migration: oldOpenComicAiModelsToLastOpenComicAiModels');
 
-    const models = {
-        artifactRemoval: 'opencomic-ai-artifact-removal-balanced-v3-ps',
-        descreen: 'opencomic-ai-descreen-hard-fast-v4-preview',
-        upscale: 'opencomic-ai-upscale-fast-v3'
-    };
+	const models = {
+		artifactRemoval: 'opencomic-ai-artifact-removal-fast-v4-preview',
+		descreen: 'opencomic-ai-descreen-hard-fast-v4-preview',
+		upscale: 'opencomic-ai-upscale-fast-v3'
+	};
 
-    const migrateReadingAi = function (readingAi) {
+	const modelsBalanced = {
+		artifactRemoval: 'opencomic-ai-artifact-removal-balanced-v4-preview',
+		descreen: 'opencomic-ai-descreen-hard-balanced-v4-preview',
+		upscale: 'opencomic-ai-upscale-balanced-v3'
+	};
 
-        if(!readingAi)
-            return;
+	const migrateReadingAi = function (readingAi) {
 
-        for(const [key, model] of Object.entries(models))
-        {
-            if(readingAi[key]?.model?.startsWith('opencomic-'))
-                readingAi[key].model = model;
-        }
+		if(!readingAi)
+			return;
 
-    };
+		for(const [key, model] of Object.entries(models))
+		{
+			const currentModel = readingAi[key]?.model;
+			const balancedModel = modelsBalanced[key];
 
-    migrateReadingAi(data.config.readingAi);
+			if(currentModel.startsWith('opencomic-'))
+				readingAi[key].model = currentModel.includes('balanced') || currentModel.includes('quality') ? balancedModel : model;
+		}
 
-    for(const key in data.readingShortcutPagesConfig)
-        migrateReadingAi(data.readingShortcutPagesConfig[key]?.readingAi);
+	};
 
-    for(const key in data.readingPagesConfig)
-        migrateReadingAi(data.readingPagesConfig[key]?.readingAi);
+	migrateReadingAi(data.config.readingAi);
 
-    console.timeEnd('Migration: oldOpenComicAiModelsToLastOpenComicAiModels');
+	for(const key in data.readingShortcutPagesConfig)
+		migrateReadingAi(data.readingShortcutPagesConfig[key]?.readingAi);
 
-    return data;
+	for(const key in data.readingPagesConfig)
+		migrateReadingAi(data.readingPagesConfig[key]?.readingAi);
+
+	console.timeEnd('Migration: oldOpenComicAiModelsToLastOpenComicAiModels');
+
+	return data;
 }
 
 function removeEpubRenderCache()
@@ -550,7 +559,7 @@ async function start(data)
 	if(changes < 155) // Change default models to OpenComic AI models
 		data = migrateDefaultModelsToOpenComicAiModels(data);
 
-	if(changes < 178) // Change old OpenComic AI models to last OpenComic AI models
+	if(changes < 187) // Change old OpenComic AI models to last OpenComic AI models
 		data = migrateOldOpenComicAiModelsToLastOpenComicAiModels(data);
 
 	data = opds.addNewDefaultCatalogs(data, changes);

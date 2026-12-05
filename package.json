@@ -118,7 +118,7 @@
 		"koffi": "^3.3.8",
 		"marked": "^18.2.1",
 		"minimatch": "^11.0.9",
-		"opencomic-ai-bin": "^1.6.2",
+		"opencomic-ai-bin": "^1.6.3",
 		"pdfjs-dist": "^6.5.438",
 		"sanitize-html": "^2.18.2",
 		"sharp": "^0.35.6",

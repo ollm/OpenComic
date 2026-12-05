@@ -107,9 +107,8 @@ function pipeline(src, imageSize)
 
 	if(descreen.active)
 	{
-		const descreenMaskModel = 'opencomic-ai-descreen-mask-fast-v3-256';
-		// const artifactRemovalModel = 'opencomic-ai-artifact-removal-compact-v2'; // TODO: 'opencomic-ai-artifact-removal-balanced-v3-ps' produces artifacts in some images
-		const artifactRemovalModel = 'opencomic-ai-artifact-removal-balanced-v3-ps'; // TODO: With tileAlignment the artifacts might be fixed
+		const descreenMaskModel = 'opencomic-ai-descreen-mask-fast-v4';
+		const artifactRemovalModel = 'opencomic-ai-artifact-removal-fast-v4-preview';
 
 		_pipeline.push({
 			model: reading.ai.removeCustomKey(descreen.model),
