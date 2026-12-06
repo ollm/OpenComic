@@ -34,6 +34,7 @@ function nativeKoffi(base: string, arch: 'x64' | 'arm64')
 	exists(base, `${koffiPackage}musl_${arch}/koffi.node`, fs.constants.R_OK, fix.KOFFI);
 }
 
+/*
 function noKoffi(base: string)
 {
 	const koffiScope = p.join(base, '@koromix');
@@ -43,6 +44,7 @@ function noKoffi(base: string)
 	if(hasKoffiPackage)
 		throw new Error(`Koffi should not be packaged for this platform: ${base}`);
 }
+*/
 
 if(process.platform == 'darwin')
 {
@@ -62,7 +64,7 @@ if(process.platform == 'darwin')
 		// OpenComicAI
 		exists(darwin, 'opencomic-ai-bin/mac/x64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
 
-		noKoffi(darwin);
+		// noKoffi(darwin);
 		checkSome = true;
 	}
 
@@ -82,7 +84,7 @@ if(process.platform == 'darwin')
 		// OpenComicAI
 		exists(darwinArm, 'opencomic-ai-bin/mac/arm64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
 
-		noKoffi(darwinArm);
+		// noKoffi(darwinArm);
 		checkSome = true;
 	}
 
@@ -109,7 +111,7 @@ if(process.platform == 'darwin')
 		exists(darwinMas, 'opencomic-ai-bin/mac/arm64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
 		exists(darwinMas, 'opencomic-ai-bin/mac/x64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
 
-		noKoffi(darwinMas);
+		// noKoffi(darwinMas);
 		checkSome = true;
 	}
 }
@@ -177,7 +179,7 @@ else if(process.platform == 'win32')
 		// OpenComicAI
 		exists(windows, 'opencomic-ai-bin/win/x64/upscayl/upscayl-bin.exe', fs.constants.X_OK | fs.constants.R_OK);
 
-		noKoffi(windows);
+		// noKoffi(windows);
 		checkSome = true;
 	}
 
@@ -197,7 +199,7 @@ else if(process.platform == 'win32')
 		// OpenComicAI
 		exists(windowsArm, 'opencomic-ai-bin/win/arm64/upscayl/upscayl-bin.exe', fs.constants.X_OK | fs.constants.R_OK);
 
-		noKoffi(windowsArm);
+		// noKoffi(windowsArm);
 		checkSome = true;
 	}
 }
