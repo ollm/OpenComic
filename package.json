@@ -255,10 +255,6 @@
 			"build/flatpak"
 		],
 		"win": {
-			"files": [
-				"!node_modules/koffi/**/*",
-				"!node_modules/@koromix/**/*"
-			],
 			"target": [
 				"nsis",
 				"appx",
@@ -301,10 +297,6 @@
 			"unpackDirName": "opencomic-portable"
 		},
 		"mac": {
-			"files": [
-				"!node_modules/koffi/**/*",
-				"!node_modules/@koromix/**/*"
-			],
 			"target": [
 				"dmg",
 				"pkg",
@@ -319,13 +311,6 @@
 			"minimumSystemVersion": "10.15.0"
 		},
 		"mas": {
-			"files": [
-				"node_modules/@img/*darwin*/**/*",
-				"node_modules/opencomic-ai-bin/mac/**/*",
-				"node_modules/7zip-native/prebuilds/darwin-*/**/*",
-				"!node_modules/koffi/**/*",
-				"!node_modules/@koromix/**/*"
-			],
 			"notarize": false,
 			"type": "distribution",
 			"entitlements": "build/entitlements.mas.plist",
