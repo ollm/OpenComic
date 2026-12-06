@@ -1,5 +1,5 @@
 import fs from 'fs';
-import p from 'path';
+// import p from 'path';
 
 import {exists, existsRegex, fix, versions, printErrors} from './build/exists.mjs';
 
