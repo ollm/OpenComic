@@ -1,3 +1,5 @@
+const fs = require('fs');
+
 var files = [];
 var showPopupST = false;
 
@@ -9,6 +11,17 @@ function check(path, error)
 	{
 		path = app.extract(/(?:scandir|open)\s*['"](.+?)['"]\s*$/m, error) || app.extract(/Error:\s*['"]?(\/.+?)['"]?\s*:\s*opening/iu, error) || path;
 		if(path) setFile(path);
+	}
+	else if(macosMAS && path && /Unable to open archive path/iu.test(error))
+	{
+		try
+		{
+			fs.accessSync(path, fs.constants.R_OK);
+		}
+		catch(accessError)
+		{
+			if(accessError.code === 'EPERM') setFile(path);
+		}
 	}
 }
 
