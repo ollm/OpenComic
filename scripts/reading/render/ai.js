@@ -88,6 +88,8 @@ function upscale(src, imageSize, options = {})
 
 function pipeline(src, imageSize)
 {
+	const memorySafePercentage = 20;
+
 	const listModels = [];
 
 	const artifactRemoval = _config.readingAi.artifactRemoval;
@@ -100,6 +102,7 @@ function pipeline(src, imageSize)
 	{
 		_pipeline.push({
 			model: reading.ai.removeCustomKey(artifactRemoval.model),
+			memorySafePercentage,
 		});
 
 		listModels.push(artifactRemoval.model);
@@ -112,16 +115,19 @@ function pipeline(src, imageSize)
 
 		_pipeline.push({
 			model: reading.ai.removeCustomKey(descreen.model),
+			memorySafePercentage,
 
 			...(descreen.keepBigHalftone && {
 				keepBigHalftone: {
 					model: descreenMaskModel,
 					minSize: descreen.minSize,
 					// tileSize: 512, // TODO: This is not necesary when auto tile size is implemented
+					memorySafePercentage,
 
 					...(!artifactRemoval.active && { // Only add artifact removal if it's not already in the pipeline
 						artifactRemoval: {
 							model: reading.ai.removeCustomKey(artifactRemovalModel),
+							memorySafePercentage,
 						},
 					}),
 
@@ -147,6 +153,7 @@ function pipeline(src, imageSize)
 			model: reading.ai.removeCustomKey(toUpscale.model),
 			scale: toUpscale.scale,
 			noise: toUpscale.noise,
+			memorySafePercentage,
 		});
 
 		listModels.push(toUpscale.model);
