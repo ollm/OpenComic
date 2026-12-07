@@ -108,16 +108,18 @@ export function printErrors()
 	}
 }
 
+const script = 'node scripts/sharp-copy-custom.js && node scripts/zstd-copy-native.js && node scripts/koffi-copy-native.js';
+
 export const fix = {
 	ZSTD: 'npm install --no-save --force --prefix ./build/node-zstd-native-dependencies && node scripts/zstd-copy-native.js',
 	NATIVE_7ZIP: 'npm install --no-save --force 7zip-native && npm run postinstall',
 	KOFFI: 'npm install --no-save --force --package-lock=false koffi && npm install --force --prefix ./build/koffi-native-dependencies && node scripts/koffi-copy-native.js',
 	sharp: {
-		LINUX_X64: 'npm install --no-save @img-custom/sharp-libvips-linuxmusl-x64 @img-custom/sharp-libvips-linux-x64 @img-custom/sharp-linuxmusl-x64 @img-custom/sharp-linux-x64 --force && node scripts/sharp-copy-custom.js',
-		LINUX_ARM64: 'npm install --no-save @img-custom/sharp-libvips-linux-arm64 @img-custom/sharp-libvips-linuxmusl-arm64 @img-custom/sharp-linux-arm64 @img-custom/sharp-linuxmusl-arm64 --force && node scripts/sharp-copy-custom.js',
-		LINUX_WASM: 'npm install --no-save @img-custom/sharp-wasm32 @img-custom/sharp-libvips-dev-wasm32 --force && node scripts/sharp-copy-custom.js',
-		MACOSS_X64: 'npm install --no-save @img-custom/sharp-darwin-x64 @img-custom/sharp-libvips-darwin-x64 --force && node scripts/sharp-copy-custom.js',
-		MACOSS_ARM64: 'npm install --no-save @img-custom/sharp-darwin-arm64 @img-custom/sharp-libvips-darwin-arm64 --force && node scripts/sharp-copy-custom.js',
+		LINUX_X64: `npm install --no-save @img-custom/sharp-libvips-linuxmusl-x64 @img-custom/sharp-libvips-linux-x64 @img-custom/sharp-linuxmusl-x64 @img-custom/sharp-linux-x64 --force && ${script}`,
+		LINUX_ARM64: `npm install --no-save @img-custom/sharp-libvips-linux-arm64 @img-custom/sharp-libvips-linuxmusl-arm64 @img-custom/sharp-linux-arm64 @img-custom/sharp-linuxmusl-arm64 --force && ${script}`,
+		LINUX_WASM: `npm install --no-save @img-custom/sharp-wasm32 @img-custom/sharp-libvips-dev-wasm32 --force && ${script}`,
+		MACOSS_X64: `npm install --no-save @img-custom/sharp-darwin-x64 @img-custom/sharp-libvips-darwin-x64 --force && ${script}`,
+		MACOSS_ARM64: `npm install --no-save @img-custom/sharp-darwin-arm64 @img-custom/sharp-libvips-darwin-arm64 --force && ${script}`,
 		WIN32_X64: 'npm install --no-save --cpu=x64 --os=win32 sharp',
 		WIN32_ARM64: 'npm install --no-save --cpu=arm64 --os=win32 sharp',
 	},

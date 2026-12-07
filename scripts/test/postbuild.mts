@@ -5,7 +5,8 @@ import {exists, existsRegex, fix, versions, printErrors} from './build/exists.mj
 
 const darwin = './dist/mac/OpenComic.app/Contents/Resources/app.asar.unpacked/node_modules';
 const darwinArm = './dist/mac-arm64/OpenComic.app/Contents/Resources/app.asar.unpacked/node_modules';
-const darwinMas = './dist/mas-universal/OpenComic.app/Contents/Resources/app.asar.unpacked/node_modules';
+const darwinMas = './dist/mas-universal/OpenComic.app/Contents/Resources/app-x64.asar.unpacked/node_modules';
+const darwinMasArm = './dist/mas-universal/OpenComic.app/Contents/Resources/app-arm64.asar.unpacked/node_modules';
 const linux = './dist/linux-unpacked/resources/app.asar.unpacked/node_modules';
 const linuxArm = './dist/linux-arm64-unpacked/resources/app.asar.unpacked/node_modules';
 const windows = './dist/win-unpacked/resources/app.asar.unpacked/node_modules';
@@ -88,31 +89,39 @@ if(process.platform == 'darwin')
 		checkSome = true;
 	}
 
-	if(fs.existsSync(darwinMas))
+	const paths = [
+		darwinMas,
+		darwinMasArm,
+	];
+
+	for(const path of paths)
 	{
-		// Node ZSTD All
-		exists(darwinMas, '@toondepauw/node-zstd/index.js', fs.constants.R_OK, fix.ZSTD);
-		exists(darwinMas, '@toondepauw/node-zstd-darwin-x64/node-zstd.darwin-x64.node', fs.constants.R_OK, fix.ZSTD);
-		exists(darwinMas, '@toondepauw/node-zstd-darwin-arm64/node-zstd.darwin-arm64.node', fs.constants.R_OK, fix.ZSTD);
+		if(fs.existsSync(path))
+		{
+			// Node ZSTD All
+			exists(path, '@toondepauw/node-zstd/index.js', fs.constants.R_OK, fix.ZSTD);
+			exists(path, '@toondepauw/node-zstd-darwin-x64/node-zstd.darwin-x64.node', fs.constants.R_OK, fix.ZSTD);
+			exists(path, '@toondepauw/node-zstd-darwin-arm64/node-zstd.darwin-arm64.node', fs.constants.R_OK, fix.ZSTD);
 
-		// Sharp x64
-		exists(darwinMas, `@img/sharp-libvips-darwin-x64/lib/libvips-cpp.${versions.libvips}.dylib`, fs.constants.R_OK, fix.sharp.MACOSS_X64);
-		existsRegex(darwinMas, '@img/sharp-darwin-x64/lib', /^sharp-darwin-x64(?:-[0-9.a-z-]+)?\.node$/, fs.constants.R_OK, fix.sharp.MACOSS_X64);
+			// Sharp x64
+			exists(path, `@img/sharp-libvips-darwin-x64/lib/libvips-cpp.${versions.libvips}.dylib`, fs.constants.R_OK, fix.sharp.MACOSS_X64);
+			existsRegex(path, '@img/sharp-darwin-x64/lib', /^sharp-darwin-x64(?:-[0-9.a-z-]+)?\.node$/, fs.constants.R_OK, fix.sharp.MACOSS_X64);
 
-		// Sharp arm64
-		exists(darwinMas, `@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.${versions.libvips}.dylib`, fs.constants.R_OK, fix.sharp.MACOSS_ARM64);
-		existsRegex(darwinMas, '@img/sharp-darwin-arm64/lib', /^sharp-darwin-arm64(?:-[0-9.a-z-]+)?\.node$/, fs.constants.R_OK, fix.sharp.MACOSS_ARM64);
+			// Sharp arm64
+			exists(path, `@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.${versions.libvips}.dylib`, fs.constants.R_OK, fix.sharp.MACOSS_ARM64);
+			existsRegex(path, '@img/sharp-darwin-arm64/lib', /^sharp-darwin-arm64(?:-[0-9.a-z-]+)?\.node$/, fs.constants.R_OK, fix.sharp.MACOSS_ARM64);
 
-		// 7zip-native
-		native7zip(darwinMas, 'darwin', 'arm64');
-		native7zip(darwinMas, 'darwin', 'x64');
+			// 7zip-native
+			native7zip(path, 'darwin', 'arm64');
+			native7zip(path, 'darwin', 'x64');
 
-		// OpenComicAI
-		exists(darwinMas, 'opencomic-ai-bin/mac/arm64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
-		exists(darwinMas, 'opencomic-ai-bin/mac/x64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
+			// OpenComicAI
+			exists(path, 'opencomic-ai-bin/mac/arm64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
+			exists(path, 'opencomic-ai-bin/mac/x64/upscayl/upscayl-bin.app', fs.constants.X_OK | fs.constants.R_OK);
 
-		// noKoffi(darwinMas);
-		checkSome = true;
+			// noKoffi(darwinMas);
+			checkSome = true;
+		}
 	}
 }
 else if(process.platform == 'linux')
