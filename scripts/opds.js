@@ -18,9 +18,9 @@ const defaultCatalogs = [
 	},*/
 	{
 		title: 'Fireside Folio',
-		subtitle: 'Free public-domain comics: xkcd, Pepper&Carrot, Golden Age comics and newspaper strips.',
-		url: 'https://firesidefolio.com/opds/catalog/list?type=comic&sort=recommended',
-		changes: 102,
+		subtitle: 'Free public-domain and Creative Commons books, comics, magazines and puzzles.',
+		url: 'https://firesidefolio.com/opds/catalog',
+		changes: 188,
 	},
 	{
 		title: 'Project Gutenberg',
@@ -74,7 +74,10 @@ function addNewDefaultCatalogs(data, changes)
 	}
 
 	if(added)
+	{
 		storage.set('opdsCatalogs', data.opdsCatalogs);
+		invalidateOpdsCatalogs();
+	}
 
 	return data;
 }
@@ -108,6 +111,7 @@ function updateCatalog(index, data = {})
 	}
 
 	storage.set('opdsCatalogs', opdsCatalogs);
+	invalidateOpdsCatalogs();
 }
 
 function updateCatalogSubtitle(url, subtitle)
@@ -123,6 +127,7 @@ function updateCatalogSubtitle(url, subtitle)
 	}
 
 	storage.set('opdsCatalogs', opdsCatalogs);
+	invalidateOpdsCatalogs();
 }
 
 function updateSearchButton()
@@ -140,6 +145,11 @@ function updateSearchButton()
 }
 
 let opdsCatalogsLoaded = false;
+
+function invalidateOpdsCatalogs()
+{
+	opdsCatalogsLoaded = false;
+}
 
 function loadOpdsCatalogs()
 {
@@ -843,6 +853,7 @@ function add(save = false)
 		});
 
 		storage.set('opdsCatalogs', opdsCatalogs);
+		invalidateOpdsCatalogs();
 
 		dom.loadIndexContentLeft(true);
 		dom.reload();
@@ -890,6 +901,7 @@ async function edit(key, save = false)
 		opdsCatalog.showOnLeft = values.showOnLeft;
 
 		storage.set('opdsCatalogs', opdsCatalogs);
+		invalidateOpdsCatalogs();
 
 		dom.loadIndexContentLeft(true);
 		dom.reload();
@@ -929,6 +941,7 @@ function _delete(key, confirm = false)
 
 		opdsCatalogs.splice(key, 1);
 		storage.set('opdsCatalogs', opdsCatalogs);
+		invalidateOpdsCatalogs();
 
 		dom.loadIndexContentLeft(true);
 		dom.reload();
@@ -1061,6 +1074,7 @@ module.exports = {
 	getSearch: function() {return currentSearch},
 	findBestAcquisitionLink,
 	loadOpdsCatalogs,
+	invalidateOpdsCatalogs,
 	add: add,
 	edit: edit,
 	delete: _delete,

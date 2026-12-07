@@ -574,6 +574,9 @@ function reload(fromSetOfflineMode = false, animation = true)
 
 storage.onChangeFromOtherInstance(['comics', 'recentlySearched', 'masterFolders', 'favorites', 'labels', 'comicLabels', 'readingProgress', 'recentlyOpened', 'opdsCatalogs'], function(key) {
 
+	if(key === 'opdsCatalogs')
+		opds.invalidateOpdsCatalogs();
+
 	if(!onReading)
 	{
 		if(!document.querySelector('.dialogs .dialog, .menu-close.a, .search-bar.active'))
