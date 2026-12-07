@@ -91,6 +91,40 @@
         <control>gamepad</control>
     </supports>
     <releases>
+        <release version="2.0.1" date="2026-12-07">
+            <description>
+                <p><em>🚀 New Features</em></p>
+                <ul>
+
+                    <li>Added search functionality in the settings page</li>
+                    <li>Added shortcut for new/close/reopen tabs</li>
+                    <li>Added option to switch to a new tab immediately when opened</li>
+                    <li>Support region-based navigation in EPUB Guided View</li>
+                    <li>Add separated double page gap option</li>
+                    <li>Add margin limits based on view percentage and option to use percentage-based margins</li>
+                    <li>Added option to align to page bounds instead of margins in vertical reading and zoom</li>
+                </ul>
+                <p><em>🐛 Bug Fixes</em></p>
+                <ul>
+                    <li>UI layout breaks and overflows with long localized labels</li>
+                    <li>Handle unexpected child process exits (Linux only)</li>
+                    <li>Compatibility with minimatch 11</li>
+                    <li>Menu bar labels wrap onto multiple lines in Chinese, Japanese, and Korean</li>
+                    <li>Use custom Sharp build without static GLib on Linux</li>
+                    <li>Artifacts with v4 preview models</li>
+                    <li>Copy image to clipboard not working on Electron 44 and later</li>
+                    <li>Handle apostrophes in context menu</li>
+                    <li>Panels order in some cases</li>
+                    <li>Double spread pages move instead of resizing when changing different horizontal margins</li>
+                    <li>Periods in folder names cause TBN filename truncation and poster collisions</li>
+                    <li>Folder thumbnail cache ignores reading sort changes</li>
+                    <li>Improve rendering management</li>
+                    <li>Community themes fail to download on Windows</li>
+                    <li>Pasting into the search bar from the context menu closes the search</li>
+                    <li>Image clipping margins and zoom limits in vertical reading mode</li>
+                </ul>
+            </description>
+        </release>
         <release version="2.0.0" date="2026-11-14">
             <description>
                 <p><em>🚀 New Features</em></p>
@@ -171,7 +205,6 @@
                 </ul>
             </description>
         </release>
-
         <release version="1.6.5" date="2025-10-31">
             <description>
                 <p><em>🚀 New Features</em></p>
