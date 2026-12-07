@@ -97,7 +97,7 @@
 		"@aws-sdk/client-s3": "^3.1185.0",
 		"@electron/remote": "^2.1.4",
 		"@toondepauw/node-zstd": "^2.0.0",
-		"7zip-native": "^26.6.1",
+		"7zip-native": "^26.6.3",
 		"atomically": "^2.1.1",
 		"basic-ftp": "^6.2.6",
 		"bezier-js": "^6.1.4",
