@@ -1,3 +1,4 @@
+import p from 'path';
 import Distribution, {Item} from './view/distribution.mjs';
 import disposeImages from './view/dispose-images.mjs';
 import stayInLine from './view/stay-in-line.mjs';
@@ -450,9 +451,33 @@ async function getRequiredSizes(index: number, items: Item[]): Promise<Item[]>
 	{
 		console.time('makeAvailable');
 		const file = fileManager.file(false, {log: false, progress: false});
-		await file.makeAvailable(required);
-		file.destroy();
-		console.timeEnd('makeAvailable');
+
+		try
+		{
+			await file.makeAvailable(required);
+		}
+		catch (error)
+		{
+			const paths = new Set<string>();
+
+			for(const item of required)
+			{
+				if(!item.path) continue;
+
+				const compressedPath = fileManager.lastCompressedFile(item.path);
+				paths.add(fileManager.realPath(compressedPath || p.dirname(item.path), -1));
+			}
+
+			for(const path of paths)
+				fileManager.requestFileAccess.check(path, error);
+
+			throw error;
+		}
+		finally
+		{
+			file.destroy();
+			console.timeEnd('makeAvailable');
+		}
 	}
 
 	console.time('getRequiredSizes');
