@@ -24,6 +24,8 @@ function resolve(relatives)
 	if(cacheResolve.has(relatives))
 		return cacheResolve.get(relatives);
 
+	getBase();
+
 	const paths = relatives.split('|||||');
 
 	let path = '';
@@ -45,7 +47,7 @@ function resolve(relatives)
 	{
 		const sameDisk = path.replace(/^([A-Za-z]):/, base.disk+':');
 
-		if(sameDisk !== path && fs.existsSync(path))
+		if(sameDisk !== path && fs.existsSync(sameDisk))
 		{
 			exists = true;
 			path = sameDisk;
