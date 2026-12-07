@@ -17,6 +17,12 @@ const defaultCatalogs = [
 		changes: 102,
 	},*/
 	{
+		title: 'Fireside Folio',
+		subtitle: 'Free public-domain comics: xkcd, Pepper&Carrot, Golden Age comics and newspaper strips.',
+		url: 'https://firesidefolio.com/opds/catalog/list?type=comic&sort=recommended',
+		changes: 102,
+	},
+	{
 		title: 'Project Gutenberg',
 		subtitle: 'Free eBooks since 1971.',
 		url: 'https://m.gutenberg.org/ebooks.opds/',
