@@ -34,23 +34,23 @@ modules:
       - install -Dm0755 run.sh --target-directory=${FLATPAK_DEST}/bin/
     sources:
       - type: archive
-        url: https://github.com/ollm/OpenComic/releases/download/v2.0.0/opencomic-2.0.0.tar.gz
-        sha256: 7e7dbdf92cbd11b45108a12d69f0b63748085e355f01b9c23cf2422346e1c8fc
+        url: https://github.com/ollm/OpenComic/releases/download/v2.0.1/opencomic-2.0.1.tar.gz
+        sha256: 6b589b856cf36bb7778d96422e85bf7501bd53616aba137b209177c35997c662
         only-arches:
           - x86_64
       - type: archive
-        url: https://github.com/ollm/OpenComic/releases/download/v2.0.0/opencomic-2.0.0-arm64.tar.gz
-        sha256: 7108a3854b64809419f0c301016c13dd736c6fae3525fc0b061bb2ef5fbcd584
+        url: https://github.com/ollm/OpenComic/releases/download/v2.0.1/opencomic-2.0.1-arm64.tar.gz
+        sha256: f5fadd92bc085d8d0e6f397d31503bed355c79231fa36648ec392380c0bec270
         only-arches:
           - aarch64
       - type: file
-        url: https://raw.githubusercontent.com/ollm/OpenComic/3f6979f9d16ee4688b60e995978f82fd5c299e20/build/flatpak/app.opencomic.OpenComic.desktop
+        url: https://raw.githubusercontent.com/ollm/OpenComic/1d1b29532cfad4dda682cd21686d98a147c25784/build/flatpak/app.opencomic.OpenComic.desktop
         sha256: ac3537ad8229915487933326424d8a2c3983e4e0c3a0b9610656e95f444463e6
       - type: file
-        url: https://raw.githubusercontent.com/ollm/OpenComic/3f6979f9d16ee4688b60e995978f82fd5c299e20/build/flatpak/app.opencomic.OpenComic.metainfo.xml
-        sha256: b642f90870e2c36706185387f96dc74ab882d16a05ca57392ff74b12b7fadf24
+        url: https://raw.githubusercontent.com/ollm/OpenComic/1d1b29532cfad4dda682cd21686d98a147c25784/build/flatpak/app.opencomic.OpenComic.metainfo.xml
+        sha256: 9421dd4d12dd2d04d071fbd8c62bf1c48413a1a02099a3baf4ac9bb8daf359cd
       - type: file
-        url: https://raw.githubusercontent.com/ollm/OpenComic/3f6979f9d16ee4688b60e995978f82fd5c299e20/build/flatpak/app.opencomic.OpenComic.png
+        url: https://raw.githubusercontent.com/ollm/OpenComic/1d1b29532cfad4dda682cd21686d98a147c25784/build/flatpak/app.opencomic.OpenComic.png
         sha256: 6736412d20cc5e24599ad0a07fc668d27d577d7f271e8916de110a5b9c75a679
       - type: script
         dest-filename: run.sh
