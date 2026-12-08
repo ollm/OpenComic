@@ -20,10 +20,10 @@
 			"lastAdd": "เพิ่มล่าสุด",
 			"lastReading": "อ่านล่าสุด",
 			"lastOpened": "เปิดล่าสุด",
-			"lastModified": "",
-			"shuffle": "",
+			"lastModified": "แก้ไขล่าสุด",
+			"shuffle": "สุ่มลำดับ",
 			"foldersFirst": "โฟลเดอร์ขึ้นก่อน",
-			"compressedFirst": "",
+			"compressedFirst": "ไฟล์บีบอัดขึ้นก่อน",
 			"invert": "กลับกัน"
 		},
 		"view": {
@@ -31,14 +31,14 @@
 			"module": "ตาราง",
 			"list": "รายการ",
 			"moduleSize": "ขนาดตาราง",
-			"fadeCompleted": "",
-			"progressBar": "",
-			"progressPages": "",
-			"progressPercent": ""
+			"fadeCompleted": "ทำให้เรื่องที่อ่านจบแล้วจางลง",
+			"progressBar": "แสดงแถบความคืบหน้า",
+			"progressPages": "แสดงจำนวนหน้า",
+			"progressPercent": "แสดงเปอร์เซ็นต์"
 		},
 		"filter": {
-			"onlyRoot": "",
-			"requireAllLabels": ""
+			"onlyRoot": "เฉพาะจากโฟลเดอร์หลักเท่านั้น",
+			"requireAllLabels": "ต้องตรงกับป้ายกำกับที่เลือกทั้งหมด"
 		},
 		"contextMenu": {
 			"undo": "ย้อนกลับ",
@@ -52,10 +52,10 @@
 			"deletePermanently": "ลบอย่างถาวร",
 			"deletePermanentlyConfirm": "คุณต้องการลบไฟล์นี้อย่างถาวรจริงหรือไม่? การกระทำนี้ไม่สามารถยกเลิกได้",
 			"favorite": "เรื่องที่ชอบ",
-			"openInNewTab": "",
-			"openInNewWindow": "",
-			"markAsRead": "",
-			"markAsUnread": "",
+			"openInNewTab": "เปิดในแท็บใหม่",
+			"openInNewWindow": "เปิดในหน้าต่างใหม่",
+			"markAsRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+			"markAsUnread": "ทำเครื่องหมายว่ายังไม่อ่าน",
 			"openFileLocation": "เปิดตำแหน่งไฟล์",
 			"openFolderLocation": "เปิดตำแหน่งโฟลเดอร์",
 			"aboutFile": "เกี่ยวกับไฟล์",
@@ -68,32 +68,32 @@
 			"setAsPosterFolders": "ตั้งรูปเป็นรูปปกของโฟลเดอร์อื่น",
 			"posterSetSuccessfully": "รูปถูกตั้งเป็นรูปปกแล้ว",
 			"saveImage": "จัดเก็บรูป",
-			"saveAiImage": "",
+			"saveAiImage": "บันทึกรูปภาพที่ประมวลผลด้วย AI",
 			"saveAllImages": "จัดเก็บรูปทั้งหมด",
-			"saveAllAiImages": "",
+			"saveAllAiImages": "บันทึกรูปภาพที่ประมวลผลด้วย AI ทั้งหมด",
 			"saveBookmarksImages": "จัดเก็บรูปจากคลังปัจจุบัน",
 			"saveAllBookmarksImages": "จัดเก็บรูปจากคลังทั้งหมด",
 			"saveImagesMessage": "จัดเก็บรูปทั้งหมดเสร็จสิ้น",
-			"saveImageMessage": "",
-			"saveImagesProgress": "",
-			"preprocessImagesWithAI": "",
-			"preprocessImagesWithAINotConfigured": "",
-			"preprocessImagesWithAIProgress": "",
+			"saveImageMessage": "บันทึกรูปภาพเรียบร้อยแล้ว",
+			"saveImagesProgress": "กำลังบันทึกรูปภาพ",
+			"preprocessImagesWithAI": "ประมวลผลรูปภาพล่วงหน้าด้วย AI",
+			"preprocessImagesWithAINotConfigured": "ยังไม่ได้ตั้งค่า AI สำหรับไฟล์ที่เลือก",
+			"preprocessImagesWithAIProgress": "กำลังประมวลผลรูปภาพล่วงหน้าด้วย AI",
 			"copyImage": "คัดลอกรูปไปยังคลิปบอร์ด",
 			"copyImageMessage": "คัดลอกรูปไปยังคลิปบอร์ดแล้ว",
-			"addBlankPageLeft": "",
-			"addBlankPageRight": "",
-			"removeBlankPage": "",
+			"addBlankPageLeft": "เพิ่มหน้าว่างทางซ้าย",
+			"addBlankPageRight": "เพิ่มหน้าว่างทางขวา",
+			"removeBlankPage": "ลบหน้าว่าง",
 			"clearFileCache": "ล้างไฟล์แคช",
 			"clearFileCacheSuccessfully": "ล้างไฟล์แคชออกเรียบร้อยแล้ว",
 			"closeApp": "ปิด OpenComic"
 		},
 		"speed": {
-			"veryFast": "",
-			"fast": "",
-			"medium": "",
-			"slow": "",
-			"verySlow": ""
+			"veryFast": "เร็วมาก",
+			"fast": "เร็ว",
+			"medium": "ปานกลาง",
+			"slow": "ช้า",
+			"verySlow": "ช้ามาก"
 		},
 		"back": "กลับ",
 		"goBack": "ย้อนกลับ",
@@ -106,7 +106,7 @@
 		"retry": "ลองอีกครั้ง",
 		"search": "ค้นหา",
 		"filterCurrentPage": "ตัวกรองหน้าปัจจุบัน",
-		"pickAtRandom": "",
+		"pickAtRandom": "สุ่มเลือก",
 		"language": "ภาษา",
 		"settings": "การตั้งค่า",
 		"theme": "ธีม",
@@ -118,8 +118,8 @@
 		"nightMode": "โหมดมืด",
 		"beta": "เบต้า",
 		"alpha": "อัลฟ่า",
-		"name": "",
-		"active": ""
+		"name": "ชื่อ",
+		"active": "เปิดใช้งาน"
 	},
 	"comics": {
 		"continueReading": "อ่านต่อ",
@@ -148,39 +148,39 @@
 		"pages": {
 			"main": "หน้า",
 			"pageLayout": "เค้าโครงหน้า",
-			"pageLayoutShort": "",
+			"pageLayoutShort": "หน้า",
 			"ebookLayout": "เค้าโครงอีบุ๊ก",
-			"ebookLayoutShort": "",
+			"ebookLayoutShort": "อีบุ๊ก",
 			"colorFilters": "ฟิลเตอร์สี",
-			"colorFiltersShort": "",
-			"aiTools": "",
-			"aiToolsShort": "",
+			"colorFiltersShort": "ฟิลเตอร์",
+			"aiTools": "เครื่องมือ AI",
+			"aiToolsShort": "AI",
 			"slide": "อ่านแบบเลื่อนข้าง",
 			"scroll": "อ่านแบบเลื่อนลง",
-			"panels": "",
+			"panels": "มุมมองแบบช่อง",
 			"roughPageTurn": "พลิกหน้า",
 			"smoothPageTurn": "พลิกหน้าอย่างลื่นไหล",
 			"fade": "จางหาย",
 			"adjustToWidth": "ปรับตามความกว้าง",
 			"notEnlargeMoreThanOriginalSize": "ห้ามขยายเกินขนาดดั้งเดิม",
-			"rotate": "",
+			"rotate": "หมุน",
 			"rotateHorizontals": "หมุนแนวนอน",
-			"rotateLeft": "",
-			"rotateRight": "",
-			"rotateUpsideDown": "",
+			"rotateLeft": "หมุนซ้าย",
+			"rotateRight": "หมุนขวา",
+			"rotateUpsideDown": "หมุนกลับหัว",
 			"forceSinglePage": "แสดงแค่หน้าเดียวต่อครั้ง",
 			"margin": "ระยะขอบ",
 			"marginHorizontal": "ขอบแนวนอน",
 			"marginVertical": "ขอบแนวตั้ง",
 			"differentMarginInHorizontals": "ต่างจากแนวนอน",
-			"differentGapInDoublePages": "",
-			"doublePageGap": "",
-			"increaseHorizontalMargin": "",
-			"decreaseHorizontalMargin": "",
-			"limitImageSize": "",
+			"differentGapInDoublePages": "ใช้ระยะห่างต่างกันสำหรับหน้าคู่",
+			"doublePageGap": "ระยะห่างหน้าคู่",
+			"increaseHorizontalMargin": "เพิ่มระยะขอบแนวนอน",
+			"decreaseHorizontalMargin": "ลดระยะขอบแนวนอน",
+			"limitImageSize": "จำกัดขนาดรูปภาพ",
 			"maxWidth": "กว้างสูงสุด",
-			"maxHeight": "",
-			"differentSizeInHorizontals": "",
+			"maxHeight": "ความสูงสูงสุด",
+			"differentSizeInHorizontals": "ใช้ขนาดต่างกันสำหรับภาพแนวนอน",
 			"doublePage": "หน้าคู่",
 			"doNotApplyToHorizontals": "ไม่ใช้กับแนวนอน",
 			"alignWithNextHorizontal": "จัดตามแนวนอนถัดไป",
@@ -209,7 +209,7 @@
 			"saveAsPreset": "จัดเก็บการตั้งค่า",
 			"addColor": "เพิ่มสี",
 			"fromImage": "สีจากรูปภาพ",
-			"presets": "",
+			"presets": "ค่าที่ตั้งไว้",
 			"savedPresets": "จัดเก็บการตั้งค่าแล้ว",
 			"multipleTonePresets": "การตั้งค่าหลายโทน",
 			"oneTonePresets": "การตั้งค่าโทนเดียว",
@@ -219,7 +219,7 @@
 			"increaseFontSize": "เพิ่มขนาดอักษร",
 			"decreaseFontSize": "ลดขนาดอักษร",
 			"fontFamily": "แบบอักษร",
-			"forceLeftToRight": "",
+			"forceLeftToRight": "บังคับทิศทางการอ่านจากซ้ายไปขวา",
 			"useEbookFont": "ใช้แบบอักษรจากอีบุ๊ก",
 			"useEbookTheme": "ใช้ธีมจากอีบุ๊ก",
 			"useAppTheme": "ใช้ตามธีมแอปฯ",
@@ -242,21 +242,21 @@
 			"background": "พื้นหลัง",
 			"perspective": "มุมการมอง",
 			"angle": "มุม",
-			"aiArtifactRemoval": "",
-			"aiDescreen": "",
-			"aiUpscale": "",
-			"aiModel": "",
-			"aiKeepBigHalftone": "",
-			"downloadingAiModel": "",
-			"maxMegapixels": "",
-			"openComicModels": "",
-			"customModels": "",
-			"emptyCustomModels": "",
-			"otherModels": "",
-			"autoScale": "",
-			"scale": "",
-			"noiseReduction": "",
-			"extractDocumentImages": ""
+			"aiArtifactRemoval": "ลดความหยาบและสิ่งรบกวนด้วย AI",
+			"aiDescreen": "ลดลายสกรีนด้วย AI",
+			"aiUpscale": "เพิ่มความคมชัดด้วย AI",
+			"aiModel": "โมเดล",
+			"aiKeepBigHalftone": "คงลายฮาล์ฟโทนขนาดใหญ่ไว้",
+			"downloadingAiModel": "กำลังดาวน์โหลดโมเดล AI",
+			"maxMegapixels": "ความละเอียดภาพขาเข้าสูงสุด (เมกะพิกเซล)",
+			"openComicModels": "โมเดล AI ของ OpenComic",
+			"customModels": "โมเดลกำหนดเอง",
+			"emptyCustomModels": "ไม่มีโมเดลกำหนดเอง",
+			"otherModels": "โมเดลอื่นๆ",
+			"autoScale": "ปรับขนาดอัตโนมัติ",
+			"scale": "อัตราส่วน",
+			"noiseReduction": "ลดจุดรบกวน",
+			"extractDocumentImages": "แยกรูปภาพจากเอกสาร"
 		},
 		"magnifyingGlass": {
 			"main": "แว่นขยาย",
@@ -282,7 +282,7 @@
 		"music": {
 			"main": "เพลง",
 			"volume": "ระดับเสียง",
-			"sfx": "",
+			"sfx": "เสียงประกอบ (SFX)",
 			"pageSoundEffect": "เอฟเฟกต์เสียงพลิกหน้า",
 			"adaptToAnimationSpeed": "ปรับให้เข้ากับความเร็วการเคลื่อนไหว",
 			"soundEffect": {
@@ -294,46 +294,46 @@
 		},
 		"doublePage": {
 			"shadow": {
-				"main": "",
-				"size": "",
-				"opacity": "",
-				"displacement": ""
+				"main": "เอฟเฟกต์เงาระหว่างหน้า",
+				"size": "ขนาด",
+				"opacity": "ความทึบแสง",
+				"displacement": "การเยื้องเงา"
 			}
 		},
 		"panels": {
-			"focus": "",
-			"hide": "",
-			"immersive": "",
-			"maxZoom": "",
-			"panels": "",
+			"focus": "โฟกัส",
+			"hide": "ซ่อน",
+			"immersive": "เต็มตา",
+			"maxZoom": "ซูมสูงสุด",
+			"panels": "ช่องการ์ตูน",
 			"focusTo": {
-				"prevPanels": "",
-				"nextPanels": ""
+				"prevPanels": "โฟกัสที่ช่องก่อนหน้า",
+				"nextPanels": "โฟกัสที่ช่องถัดไป"
 			},
 			"showFullPage": {
-				"beforeFirstPanel": "",
-				"afterLastPanel": ""
+				"beforeFirstPanel": "แสดงเต็มหน้าก่อนช่องแรก",
+				"afterLastPanel": "แสดงเต็มหน้าหลังช่องสุดท้าย"
 			},
-			"hideEffect": "",
-			"white": "",
-			"black": "",
-			"blur": "",
-			"expandPanel": "",
+			"hideEffect": "เอฟเฟกต์การซ่อน",
+			"white": "สีขาว",
+			"black": "สีดำ",
+			"blur": "เบลอ",
+			"expandPanel": "ขยายช่อง",
 			"upscaleMask": {
-				"scale": "",
-				"scaleDescription": ""
+				"scale": "เพิ่มความคมชัดมาสก์ด้วย AI",
+				"scaleDescription": "ปรับปรุงคุณภาพขอบมาสก์/ช่องให้คมชัดขึ้น แต่ใช้เวลานานขึ้น"
 			},
 			"visibility": {
-				"prevPanels": "",
-				"nextPanels": ""
+				"prevPanels": "ช่องก่อนหน้าที่มองเห็นได้",
+				"nextPanels": "ช่องถัดไปที่มองเห็นได้"
 			}
 		},
 		"moreOptions": {
 			"main": "ตัวเลือกเพิ่มเติม",
 			"hideBarHeader": "ซ่อนแถบส่วนบน",
-			"hideTabsBar": "",
+			"hideTabsBar": "ซ่อนแถบแท็บ",
 			"hideContentLeft": "ซ่อนแถบด้านข้าง",
-			"showPageNumber": ""
+			"showPageNumber": "แสดงหมายเลขหน้า"
 		},
 		"viewBookmarks": "ดูบุ๊คมาร์ก",
 		"addBookmark": "เพิ่มบุ๊คมาร์ก",
@@ -345,35 +345,35 @@
 		"general": "ทั่วไป",
 		"reading": {
 			"main": "กำหนดค่าการอ่าน",
-			"usePercentageMargin": "",
-			"usePercentageSize": "",
-			"alignToPageBounds": "",
-			"alignToPageBoundsDescription": "",
+			"usePercentageMargin": "ใช้ระยะขอบแบบเปอร์เซ็นต์",
+			"usePercentageSize": "ใช้เปอร์เซ็นต์สำหรับขนาดรูปภาพ",
+			"alignToPageBounds": "จัดชิดขอบหน้า",
+			"alignToPageBoundsDescription": "จัดชิดขอบหน้าแทนระยะขอบในการอ่านแนวตั้งและขณะซูม",
 			"maxMargin": "ขยายระยะขอบแนวนอนแนวตั้งให้สุด",
-			"maxPercentageMargin": "",
+			"maxPercentageMargin": "จำกัดระยะขอบไว้ที่เปอร์เซ็นต์นี้ของมุมมอง",
 			"globalZoom": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแนวตั้ง)",
 			"globalZoomSlide": "ใช้การซูมที่ตั้งไว้แทนการซูมแบบภาพต่อภาพ (อ่านแบบเลื่อน)",
-			"startWithPrevZoom": "",
-			"resetZoomButtonToPrevZoom": "",
+			"startWithPrevZoom": "เริ่มอ่านด้วยระดับการซูมก่อนหน้า",
+			"resetZoomButtonToPrevZoom": "ตั้งปุ่มคืนค่าซูมให้กลับไปยังระดับการซูมก่อนหน้าแทนขนาดเดิม",
 			"moveZoomWithMouse": "ย้ายซูมโดยใช้เคอร์เซอร์ (ปิดการย้ายโดยลากวาง)",
 			"scrollWithMouse": "เลื่อนโดยย้ายเคอร์เซอร์ไปตามขอบจอ (ปิดการเลื่อนแบบลากและวาง)",
 			"goNextPrevChapterWithScroll": "ไปตอนถัดไป / ก่อนหน้าด้านการเลื่อนเม้าส์ (การอ่านแนวตั้ง)",
 			"turnPagesWithMouseWheel": "พลิกหน้าด้วยล้อเลื่อนเม้าส์ (ซูมเมื่อกด Ctrl ค้างไว้เท่านั้น)",
-			"autodetectWebtoon": "",
-			"disableThumbnails": "",
-			"sensitivityInZoom": "",
+			"autodetectWebtoon": "ตรวจจับเว็บตูนอัตโนมัติ",
+			"disableThumbnails": "ปิดภาพย่อ (แสดงชื่อไฟล์)",
+			"sensitivityInZoom": "ความไวขณะซูม",
 			"mouseWheelSensitivityInZoom": "ความไวของล้อเม้าส์ขณะซูม",
-			"zoomMoveStep": "",
-			"scrollMovePercent": "",
-			"scrollMovePercentInVerticalMode": "",
+			"zoomMoveStep": "ระยะการเลื่อนมุมมองขณะซูม",
+			"scrollMovePercent": "เปอร์เซ็นต์การเลื่อน (โหมดเว็บตูน)",
+			"scrollMovePercentInVerticalMode": "ใช้การเลื่อนแบบเปอร์เซ็นต์ในโหมดอ่านแนวตั้ง",
 			"rotateHorizontalsAnticlockwise": "เมื่อหมุนรูปแนวนอนให้ทำแบบทวนเข็มนาฬิกา",
 			"startReadingInFullScreen": "เริ่มอ่านแบบเต็มจอ",
-			"trackingAtTheEnd": "ติดตามส่วนท้ายของตอน/เล่ม",
-			"trackingAutoPrompt": "",
-			"trackingAutoPromptFavorites": "",
-			"discordRcp": "",
-			"showBarsOnClick": "",
-			"showBarsDelay": ""
+			"trackingAtTheEnd": "ติดตามส่วนท้ายของตอน / เล่ม",
+			"trackingAutoPrompt": "ถามเพื่อติดตามอัตโนมัติ",
+			"trackingAutoPromptFavorites": "ถามเพื่อติดตามอัตโนมัติ (เฉพาะเว็บที่ชอบ)",
+			"discordRcp": "Discord Rich Presence",
+			"showBarsOnClick": "แสดงแถบเมื่อคลิกบริเวณพื้นที่",
+			"showBarsDelay": "หน่วงเวลาการแสดงแถบ"
 		},
 		"imageInterpolation": {
 			"main": "การปรับปรุงรูปภาพ",
@@ -385,14 +385,14 @@
 			"upscalingDescription": "วิธีนี้จะใช้เมื่อต้องการเพิ่มความละเอียดของรูปภาพเท่านั้น ซึ่งวิธีการปรับปรุงรูปภาพจะไม่สามารถใช้ได้กับ PDF และ EPUB หรือรูปภาพเคลื่อนไหว คำเตือน: วิธีเพิ่มความคมชัดอาจทำให้การขยายช้าลง"
 		},
 		"preload": {
-			"main": "",
-			"imagesToPreload": "",
-			"imagesToPreloadDescription": ""
+			"main": "โหลดล่วงหน้า",
+			"imagesToPreload": "จำนวนรูปภาพที่โหลดล่วงหน้า",
+			"imagesToPreloadDescription": "รูปภาพจะถูกประมวลผลล่วงหน้าเพื่อให้พร้อมเมื่อเลื่อนไปหน้าถัดไป (การแทรกเฟรมและ AI)"
 		},
 		"ai": {
-			"main": "",
-			"customModelsFolder": "",
-			"customModelsFolderDescription": ""
+			"main": "AI",
+			"customModelsFolder": "โฟลเดอร์โมเดลกำหนดเอง",
+			"customModelsFolderDescription": "โฟลเดอร์สำหรับเก็บโมเดล AI ที่กำหนดเอง สามารถใช้โมเดลในโฟลเดอร์นี้ร่วมกับโมเดลที่มาพร้อมกับ OpenComic ได้ ดูเพิ่มเติมใน{{{linkStart}}}เอกสารประกอบ{{{linkEnd}}}"
 		},
 		"colorProfile": {
 			"main": "โปรไฟล์สี",
@@ -432,16 +432,16 @@
 				"continueReadingOrFirstPage": "อ่านต่อหรือหน้าแรก"
 			},
 			"useTheFirstImageAsPoster": "ใช้ภาพแรกเป็นภาพปก (กรณีที่ที่อยู่ปัจจุบันไม่ม่)",
-			"useTheFirstImageAsPosterInParentFolders": "",
+			"useTheFirstImageAsPosterInParentFolders": "ใช้ภาพแรกเป็นภาพปกสำหรับโฟลเดอร์หลัก (เฉพาะกรณีที่ยังไม่ได้ตั้งค่า)",
 			"showFullPathLibrary": "แสดงที่ตั้งแบบเต็มเมื่อเปิดห้องสมุดคอมมิกส์",
 			"showFullPathOpened": "แสดงที่ตั้งแบบเต็มเมื่อเปิดไฟล์หรือโฟลเดอร์",
 			"showLibraryPath": "แสดงเส้นทางห้องสมุด เรื่องที่ชอบ ป้ายกำกับ และอื่น ๆ บนส่วนหัว",
-			"showFileExtension": "",
-			"switchToNewTab": "",
-			"openFilesInNewTab": "",
-			"openFilesInNewWindow": "",
+			"showFileExtension": "แสดงนามสกุลไฟล์ในรายการไฟล์",
+			"switchToNewTab": "สลับไปยังแท็บใหม่ทันทีเมื่อเปิดแท็บใหม่",
+			"openFilesInNewTab": "เปิดไฟล์ในแท็บใหม่ (ใช้เฉพาะไฟล์ที่เปิดจากภายนอก OpenComic)",
+			"openFilesInNewWindow": "เปิดไฟล์ในหน้าต่างใหม่ (ใช้เฉพาะไฟล์ที่เปิดจากภายนอก OpenComic)",
 			"recentlyOpenedItems": "จำนวนรายการที่จัดเก็บในรายการที่เปิดล่าสุด",
-			"recentWindows": ""
+			"recentWindows": "จำนวนหน้าต่างล่าสุดที่จะบันทึก"
 		},
 		"saveImages": {
 			"main": "จัดเก็บรูป",
@@ -452,15 +452,15 @@
 		"startupBehavior": {
 			"main": "การกระทำเมื่อเริ่มต้น",
 			"startInFullScreen": "เปิด OpenComic แบบเต็มจอ",
-			"restoreTabsFromLastSession": "",
-			"showAlwaysTabsBar": "",
+			"restoreTabsFromLastSession": "กู้คืนแท็บจากเซสชันล่าสุด",
+			"showAlwaysTabsBar": "แสดงแถบแท็บตลอดเวลา",
 			"startInContinueReading": "เปิดที่อ่านล่าสุดโดยตรง",
 			"startOnlyFromLibrary": "เฉพาะการอ่านล่าสุดจากห้องสมุด",
 			"startOnStartup": "เปิด OpenComic เมื่อเริ่มต้นระบบ"
 		},
 		"theme": {
 			"systemNightMode": "สลับโหมดกลางวัน/กลางคืนตามระบบ",
-			"lightModeBlackBackgroundOnReading": "",
+			"lightModeBlackBackgroundOnReading": "แสดงพื้นหลังสีดำขณะอ่านในโหมดสว่าง",
 			"nightModeBlackBackground": "ใช้สีดำเป็นพื้นหลังเมื่อใช้โหมดกลางคืน",
 			"nightModeWhiteBlankPage": "แสดงหน้าว่างสีขาวในโหมดกลางคืน",
 			"colors": {
@@ -470,37 +470,37 @@
 				"yellow": "เหลือง"
 			},
 			"customThemes": {
-				"main": "",
-				"description": "",
-				"noThemes": "",
-				"add": "",
-				"delete": "",
-				"confirmDelete": ""
+				"main": "ธีมกำหนดเอง",
+				"description": "เพิ่มธีมกำหนดเองโดยเลือกไฟล์ CSS ซึ่งไฟล์สามารถมีคำสั่ง import ได้ ดูข้อมูลเพิ่มเติมใน{{{linkStart}}}เอกสารประกอบ{{{linkEnd}}}",
+				"noThemes": "ไม่มีธีมกำหนดเอง",
+				"add": "เพิ่มธีมกำหนดเอง",
+				"delete": "ลบธีมกำหนดเอง",
+				"confirmDelete": "คุณแน่ใจหรือไม่ว่าต้องการลบธีมกำหนดเองนี้?"
 			},
 			"communityThemes": {
-				"main": "",
-				"contribute": ""
+				"main": "ธีมจากชุมชน",
+				"contribute": "ร่วมส่งธีม"
 			}
 		},
 		"releases": {
 			"main": "ตรวจหาเวอร์ชั่นใหม่",
 			"checkReleases": "ตรวจหาเวอร์ชั่นใหม่เมื่อเปิด OpenComic",
-			"checkPreReleases": "แสดงเวอร์ชั่นปล่อยให้ใช้ก่อน (เวอร์ชั่นเบต้า/อัลฟ่า)",
-			"checkNightlyReleases": ""
+			"checkPreReleases": "แสดงเวอร์ชั่นปล่อยให้ใช้ก่อน (เวอร์ชั่นเบต้า / อัลฟ่า)",
+			"checkNightlyReleases": "แสดงเวอร์ชั่น Nightly"
 		},
 		"macros": {
-			"main": "",
-			"add": "",
-			"addAction": "",
-			"empty": "",
-			"emptyActions": "",
-			"name": "",
-			"toggleMode": "",
-			"targetState": "",
-			"delay": "",
-			"description": "",
-			"deleteMacro": "",
-			"confirmDelete": ""
+			"main": "มาโคร",
+			"add": "เพิ่มมาโคร",
+			"addAction": "เพิ่มการทำงาน",
+			"empty": "ไม่มีมาโคร",
+			"emptyActions": "ไม่มีการทำงาน",
+			"name": "ชื่อมาโคร",
+			"toggleMode": "โหมดสลับสถานะ",
+			"targetState": "สถานะเป้าหมาย",
+			"delay": "หน่วงเวลาสำหรับการทำงาน",
+			"description": "ด้วยมาโคร คุณสามารถสั่งให้หลายการทำงานเกิดขึ้นได้ด้วยปุ่มลัดเดียว รวมถึงการหน่วงเวลาระหว่างการทำงานได้",
+			"deleteMacro": "ลบมาโคร",
+			"confirmDelete": "คุณแน่ใจหรือไม่ว่าต้องการลบมาโครนี้?"
 		},
 		"shortcuts": {
 			"main": "ทางลัด",
@@ -525,30 +525,30 @@
 			"gamepad1": "ปุ่ม 1",
 			"gamepad2": "ปุ่ม 2",
 			"tabs": {
-				"main": "",
-				"goNext": "",
-				"goPrev": "",
-				"goTo1": "",
-				"goTo2": "",
-				"goTo3": "",
-				"goTo4": "",
-				"goTo5": "",
-				"goTo6": "",
-				"goTo7": "",
-				"goTo8": "",
-				"goTo9": "",
-				"goToLast": "",
-				"new": "",
-				"close": "",
-				"reopenClosed": ""
+				"main": "แท็บ",
+				"goNext": "ไปที่แท็บถัดไป",
+				"goPrev": "ไปที่แท็บก่อนหน้า",
+				"goTo1": "ไปที่แท็บ 1",
+				"goTo2": "ไปที่แท็บ 2",
+				"goTo3": "ไปที่แท็บ 3",
+				"goTo4": "ไปที่แท็บ 4",
+				"goTo5": "ไปที่แท็บ 5",
+				"goTo6": "ไปที่แท็บ 6",
+				"goTo7": "ไปที่แท็บ 7",
+				"goTo8": "ไปที่แท็บ 8",
+				"goTo9": "ไปที่แท็บ 9",
+				"goToLast": "ไปที่แท็บสุดท้าย",
+				"new": "เปิดแท็บใหม่",
+				"close": "ปิดแท็บปัจจุบัน",
+				"reopenClosed": "เปิดแท็บที่ปิดไปแล้วอีกครั้ง"
 			}
 		},
 		"tapZones": {
 			"main": "โซนแตะ",
-			"disable": "",
-			"middleClickAutoScrollInAllTapZones": "",
-			"middleClickAutoScrollInCenterTapZone": "",
-			"invertInManga": "",
+			"disable": "ปิดใช้งานโซนแตะ",
+			"middleClickAutoScrollInAllTapZones": "คลิกกลางเพื่อเลื่อนอัตโนมัติในทุกโซน (การอ่านแนวตั้ง)",
+			"middleClickAutoScrollInCenterTapZone": "คลิกกลางเพื่อเลื่อนอัตโนมัติในโซนกลาง (การอ่านแนวตั้ง)",
+			"invertInManga": "สลับด้านโซนแตะในการอ่านมังงะ",
 			"leftClick": "คลิกซ้าย",
 			"rightClick": "คลิกขวา",
 			"middleClick": "คลิกกลาง"
@@ -578,7 +578,7 @@
 		},
 		"storage": {
 			"main": "พื้นที่จัดเก็บ",
-			"useCustomCacheAndTmpFolder": "",
+			"useCustomCacheAndTmpFolder": "ใช้โฟลเดอร์กำหนดเองสำหรับแคชและไฟล์ชั่วคราว (ไฟล์ที่มีอยู่จะถูกคัดลอกไปยังตำแหน่งใหม่)",
 			"cache": "แคช",
 			"cacheDescription": "ไฟล์ภาพย่อและดัชนีไฟล์บีบอัดจะถูกจัดเก็บไว้ที่นี่ ซึ่งไม่แนะนำให้ทำความสะอาดนอกจากจะมีขนาดใหญ่เกินไปหรือมีข้อผิดพลาดเกิดขึ้น",
 			"cacheMaxSize": "ขนาดแคชสูงสุด",
@@ -602,14 +602,14 @@
 			"openFolder": "เปิดโฟลเดอร์",
 			"addFile": "เพิ่มไฟล์",
 			"addFolder": "เพิ่มโฟลเดอร์",
-			"recentWindows": "",
-			"tabsNum": "",
+			"recentWindows": "หน้าต่างล่าสุด",
+			"tabsNum": "{{num}} แท็บ",
 			"quit": "ออก"
 		},
 		"view": {
 			"main": "มุมมอง",
 			"resetZoom": "คืนค่าซูม",
-			"prevZoom": "",
+			"prevZoom": "ซูมก่อนหน้า",
 			"originalSize": "ขนาดเดิม",
 			"zoomIn": "ซูมเข้า",
 			"zoomOut": "ซูมออก",
@@ -631,26 +631,26 @@
 			"toggleDevTools": "เครื่องมือนักพัฒนา"
 		},
 		"window": {
-			"main": "",
-			"newTab": "",
-			"newWindow": ""
+			"main": "หน้าต่าง",
+			"newTab": "แท็บใหม่",
+			"newWindow": "หน้าต่างใหม่"
 		},
 		"help": {
 			"main": "ช่วยเหลือ",
 			"about": "เกี่ยวกับ OpenComic",
-			"guides": "",
+			"guides": "คู่มือ",
 			"funding": "ระดมทุน!",
 			"bug": "รายงานบั๊ก"
 		}
 	},
 	"dialog": {
 		"auth": {
-			"loginTo": "",
-			"filePass": "",
-			"rememberPass": "",
-			"manualLogin": "",
-			"sessionExpired": "",
-			"loginAgain": ""
+			"loginTo": "เข้าสู่ระบบ {{siteName}}",
+			"filePass": "ไฟล์นี้ต้องใช้รหัสผ่าน",
+			"rememberPass": "จดจำรหัสผ่าน",
+			"manualLogin": "เข้าสู่ระบบด้วยตนเอง",
+			"sessionExpired": "เซสชันของ {{siteName}} หมดอายุแล้ว",
+			"loginAgain": "คุณต้องการเข้าสู่ระบบ {{siteName}} อีกครั้งหรือไม่?"
 		},
 		"tracking": {
 			"getTokenHeader": "เข้าสู่ระบบเว็บ {{siteName}} ผ่านโทเค็น",
@@ -665,7 +665,7 @@
 			"setChapterNumber": "ทำเครื่องหมายจนถึงตอน",
 			"setVolumeNumber": "ทำเครื่องหมายจนถึงเล่ม",
 			"activate": "เปิดใช้งานการติดตาม",
-			"wantToTrack": ""
+			"wantToTrack": "คุณต้องการติดตามหรือไม่?"
 		},
 		"pages": {
 			"readingPresetNewHeader": "สร้างพรีเซ็ตใหม่",
@@ -691,7 +691,7 @@
 			"add": "เพิ่มหมวดหมู่",
 			"delete": "ลบหมวดหมู่",
 			"confirmDelete": "คุณต้องการลบหมวดหมู่นี้หรือไม่?",
-			"downloadAuto": "",
+			"downloadAuto": "ดาวน์โหลดไฟล์จากแคตตาล็อก OPDS โดยอัตโนมัติ",
 			"showOnLeft": "แสดงในแถบนำทาง",
 			"downloadTitle": "โฟลเดอร์ OPDS",
 			"downloadDescription": "โฟลเดอร์ที่ใช้จัดเก็บไฟล์ที่ถูกดาวน์โหลดโดย OPDS",
@@ -746,7 +746,7 @@
 				"coverArtist": "ผู้ทำภาพปก",
 				"editor": "บรรณาธิการ",
 				"translator": "ผู้แปล",
-				"narrator": "",
+				"narrator": "ผู้บรรยาย",
 				"compiler": "ผู้รวบรวม",
 				"adapter": "ผู้ปรับปรุง",
 				"commentator": "ผู้วิจารณ์",
@@ -762,7 +762,7 @@
 				"creatorTool": "เครื่องมือที่สร้าง",
 				"notes": "หมายเหตุ",
 				"GTIN": "GTIN",
-				"ISBN": ""
+				"ISBN": "ISBN"
 			}
 		},
 		"requestFileAccess": {
@@ -771,7 +771,7 @@
 		},
 		"release": {
 			"title": "มีเวอร์ชั่นใหม่พร้อมใช้งาน <b>{{releaseName}}</b>",
-			"titleNightly": "",
+			"titleNightly": "มีเวอร์ชั่น Nightly ใหม่พร้อมใช้งาน <b>{{releaseName}}</b>",
 			"body": "คุณสามารถดูการเปลี่ยนแปลงจาก {{{linkStart}}}หน้าปล่อยซอฟแวร์{{{linkEnd}}}"
 		}
 	},
@@ -780,13 +780,13 @@
 		"ok": "ตกลง",
 		"on": "เปิด",
 		"off": "ปิด",
-		"yes": "",
-		"no": "",
-		"edit": "",
+		"yes": "ใช่",
+		"no": "ไม่ใช่",
+		"edit": "แก้ไข",
 		"save": "จัดเก็บ",
 		"undo": "ย้อนกลับ",
 		"dismiss": "ปิด",
-		"delete": "",
+		"delete": "ลบ",
 		"remove": "นำออก",
 		"download": "ดาวน์โหลด",
 		"buy": "ซื้อ",
