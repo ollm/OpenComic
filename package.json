@@ -344,16 +344,22 @@
 				"application/epub+zip"
 			]
 		},
-		"snap": {
+		"snapcraft": {
 			"base": "core24",
-			"buildPackages": [],
-			"stagePackages": [
-				"default"
-			],
-			"plugs": [
-				"default",
-				"removable-media"
-			]
+			"core24": {
+				"useMultipass": true,
+				"stagePackages": [
+					"default"
+				],
+				"extensions": [
+					"gnome"
+				],
+				"plugs": [
+					"default",
+					"browser-support",
+					"removable-media"
+				]
+			}
 		},
 		"flatpak": {
 			"runtime": "org.freedesktop.Platform",
