@@ -137,7 +137,7 @@ function parseAuth(auth: string): AuthData
 		cnonce: crypto.hash('md5', crypto.randomUUID(), 'hex'),
 	};
 
-	const matches = [...auth.matchAll(/([^\s=]+)=(["'](?:[^"']+)|(?:[^\s"',]+))/g)];
+	const matches = [...auth.matchAll(/([^\s,=]+)=(["'](?:[^"']+)|(?:[^\s"',]+))/g)];
 
 	for(let i = 0, len = matches.length; i < len; i++)
 	{
@@ -148,9 +148,9 @@ function parseAuth(auth: string): AuthData
 		if(key && value)
 		{
 			value = value.replace(/^['"]/, '');
-			if(key !== 'realm') value.replace(/,.*$/, '');
+			if(key !== 'realm') value = value.replace(/,.*$/, '');
 
-			data[match[1]] = value;
+			data[key] = value;
 		}
 	}
 
