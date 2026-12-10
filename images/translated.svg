@@ -43,7 +43,7 @@
 		<text style="font-size: 11px; font-family: monospace; letter-spacing: 1.5px; fill: #888; text-anchor: end;" x="-150" y="376" transform="rotate(-90)">VI</text>
 		<rect style="fill: #f1cc09;" height="62.6" width="6" rx="2" y="77.4" x="370" />
 		<text style="font-size: 11px; font-family: monospace; letter-spacing: 1.5px; fill: #888; text-anchor: end;" x="-150" y="394" transform="rotate(-90)">ZH-HANS</text>
-		<rect style="fill: #2eccaa;" height="138.3" width="6" rx="2" y="1.7" x="388" />
+		<rect style="fill: #3388ff;" height="140" width="6" rx="2" y="0" x="388" />
 		<text style="font-size: 11px; font-family: monospace; letter-spacing: 1.5px; fill: #888; text-anchor: end;" x="-150" y="412" transform="rotate(-90)">ZH-HANT</text>
 		<rect style="fill: #2eccaa;" height="125.9" width="6" rx="2" y="14.1" x="406" />
 	</g>

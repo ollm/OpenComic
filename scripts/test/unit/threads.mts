@@ -1,7 +1,20 @@
 import {describe, it, before, after} from 'node:test';
 import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
 import os from 'node:os';
-import threads from '../../threads.js';
+
+interface ThreadsModule {
+	job: (key: string, options: Record<string, unknown>, callback: (...args: unknown[]) => unknown) => Promise<unknown>;
+	stop: (key: string) => void;
+	resume: (key: string) => void;
+	clean: (key: string) => void;
+	end: (key: string, callback: () => void) => void;
+	sumStats: () => {queue: number};
+	SINGLE: number;
+}
+
+const require = createRequire(import.meta.url);
+const threads = require('../../threads.js') as ThreadsModule;
 
 describe('threads', function() {
 

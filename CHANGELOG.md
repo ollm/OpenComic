@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v2.0.2 (dd-mm-yyyy)
+
+##### 🐛 Bug Fixes
+
+- Parse Digest qop lists and case-insensitive parameters in opds/auth [`00b5a33`](https://github.com/ollm/OpenComic/commit/00b5a33cce993eb411cb8b4085e14c03d78a3af2)
+- Parse Digest qop lists and case-insensitive parameters in opds/auth [`00b5a33`](https://github.com/ollm/OpenComic/commit/00b5a33cce993eb411cb8b4085e14c03d78a3af2)
+
+
 ## [v2.0.1](https://github.com/ollm/OpenComic/releases/tag/v2.0.1) (07-12-2026)
 
 ##### 🚀 New Features
