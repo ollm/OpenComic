@@ -156,40 +156,39 @@ async function startJob(thread)
 {
 	const currentJob = thread.currentJob;
 
-	if(currentJob.options.afterThreads)
-		await afterThreads(currentJob.options.afterThreads);
-
-	if(currentJob.options.waitTo)
-		await currentJob.options.waitTo();
-
-	if(!currentJob.options.blocking)
-		await hasBlockingJob(thread.key);
-
 	try
 	{
+		if(currentJob.options.afterThreads)
+			await afterThreads(currentJob.options.afterThreads);
+
+		if(currentJob.options.waitTo)
+			await currentJob.options.waitTo();
+
+		if(!currentJob.options.blocking)
+			await hasBlockingJob(thread.key);
+
 		const result = await currentJob.callback(...currentJob.arguments);
 
-		thread.currentJob.promise.resolve(result);
+		if(currentJob.options.key)
+			getQueue(thread.key).keys.delete(currentJob.options.key);
+
 		thread.currentJob = false;
 		thread.busy = false;
-
 		stats[thread.key].done++;
 
+		currentJob.promise.resolve(result);
 		processJob(thread.key, thread.thread);
 	}
 	catch(error)
 	{
-		thread.currentJob.promise.reject(error);
+		if(currentJob.options.key)
+			getQueue(thread.key).keys.delete(currentJob.options.key);
+
 		thread.currentJob = false;
 		thread.busy = false;
 
+		currentJob.promise.reject(error);
 		processJob(thread.key, thread.thread);
-	}
-
-	if(currentJob.options.key)
-	{
-		const queue = getQueue(thread.key);
-		queue.keys.delete(currentJob.options.key);
 	}
 
 }
@@ -349,7 +348,7 @@ function sumStats()
 
 		sum.done += stat.done;
 		sum.busy += stat.busy;
-		sum.queue += stat.queue;
+		sum.queue += stat.queueLength || 0;
 		sum.threads += stat.threads;
 	}
 
