@@ -365,13 +365,14 @@ function findAcquisitionLinks(links, currentUrl, publicationTitle, path, mainPat
 			const icon = acquisitionLinksIcons[type];
 			const fill = (type == 'download' || type == 'buy'/* || type == 'borrow'*/) ? true : false;
 
-			const _base64 = base64(resolveUrl(currentUrl, link.href))+'.'+compatible.extension.get(mime);
+			const url = resolveUrl(currentUrl, link.href);
+			const _base64 = base64(url)+'.'+compatible.extension.get(mime);
 			opds.addPathName(_base64, publicationTitle);
 
-			link.path = addOpdsfProtocol(serverClient.fixStart(p.join(path, _base64)), link.href);
-			link.mainPath = addOpdsfProtocol(mainPath, link.href);
+			link.path = addOpdsfProtocol(serverClient.fixStart(p.join(path, _base64)), url);
+			link.mainPath = addOpdsfProtocol(mainPath, url);
 
-			link.url = resolveUrl(currentUrl, link.href);
+			link.url = url;
 			link.html = link.type === 'text/html' ? true : false;
 			link.mime = mime;
 			link.publicationTitle = publicationTitle;
@@ -499,8 +500,8 @@ function addOpdsProtocol(path)
 
 function addOpdsfProtocol(path, protocolUrl)
 {
-	const https = /^https/.test(protocolUrl);
-	return path.replace(/^opds[fs]?/, 'opdsf'+(https ? 's' : ''));
+	const https = /^https:/i.test(protocolUrl);
+	return path.replace(/^opdsf?s?/, 'opdsf'+(https ? 's' : ''));
 }
 
 function differentHost(currentUrl, path)
