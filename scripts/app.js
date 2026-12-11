@@ -475,8 +475,10 @@ function normalizeNumber(value, decimals) {
 	const has = value.replace(/.*?(\.|$)/, '').length;
 	decimals = String(decimals).replace(/.*?(\.|$)/, '').length;
 
+	// Only pad: a value that already has more decimals than the step keeps them
+	// (a negative count made String.repeat throw a RangeError)
 	if(decimals != 0)
-		value = value+(/\./.test(value) ? '' : '.')+('0'.repeat(decimals - has));
+		value = value+(/\./.test(value) ? '' : '.')+('0'.repeat(Math.max(0, decimals - has)));
 
 	return value;
 
