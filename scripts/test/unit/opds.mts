@@ -1,0 +1,148 @@
+import {describe, it} from 'node:test';
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import crypto from 'node:crypto';
+import p from 'node:path';
+
+interface AcquisitionLink {
+	href: string;
+	path: string;
+	mainPath: string;
+	url: string;
+}
+
+interface ParsedFeed {
+	publications: Array<{
+		acquisitionLinks: {
+			download?: {
+				links: AcquisitionLink[];
+			};
+		};
+	}>;
+}
+
+interface OpdsModule {
+	parse: (string: string, url: string, path: string, mainPath: string) => Promise<ParsedFeed>;
+}
+
+const require = createRequire(import.meta.url);
+
+function loadOpds(): OpdsModule
+{
+	Object.assign(globalThis, {
+		p: p.posix,
+		window: {
+			btoa: (value: string) => Buffer.from(value, 'binary').toString('base64'),
+			atob: (value: string) => Buffer.from(value, 'base64').toString('binary'),
+		},
+		foliateJs: {
+			opds: {},
+		},
+		serverClient: {
+			getHost: (url: string) => new URL(url).host,
+			getBaseUrl: (url: string) => new URL(url).origin,
+			posixPath: (value: string) => value,
+			fixStart: (value: string) => value.replace(/^(opdsf?s?:\/)(?!\/)/, '$1/'),
+		},
+		opds: {
+			addPathName: () => {},
+			addPublication: () => {},
+			pathName: (value: string) => value,
+		},
+		compatible: {
+			mime: {
+				compressed: (mime: string) => mime === 'application/vnd.comicbook+zip',
+			},
+			extension: {
+				get: () => 'cbz',
+			},
+		},
+		language: {
+			buttons: {
+				download: 'Download',
+			},
+		},
+		config: {
+			language: 'en',
+		},
+		sha1: (value: string) => crypto.createHash('sha1').update(value).digest('hex'),
+	});
+
+	const resolvedPath = require.resolve('../../opds/opds.js');
+	delete require.cache[resolvedPath];
+
+	return require(resolvedPath) as OpdsModule;
+}
+
+function makeFeed(href: string): string
+{
+	return JSON.stringify({
+		metadata: {title: 'Catalog'},
+		links: [],
+		publications: [
+			{
+				metadata: {title: 'Issue 1'},
+				images: [{href: 'https://comics.example.com/covers/1.jpg', width: 400}],
+				links: [
+					{
+						rel: 'http://opds-spec.org/acquisition',
+						type: 'application/vnd.comicbook+zip',
+						href,
+					},
+				],
+			},
+		],
+	});
+}
+
+describe('opds acquisition protocol', function() {
+
+	it('does not duplicate the s suffix when path already uses opdsfs://', async function() {
+
+		const opdsMod = loadOpds();
+		const feed = await opdsMod.parse(
+			makeFeed('https://comics.example.com/books/issue-1.cbz'),
+			'https://comics.example.com/opds',
+			'opdsfs://comics.example.com/opds',
+			'opdsfs://comics.example.com/opds',
+		);
+
+		const link = feed.publications[0].acquisitionLinks.download!.links[0];
+		assert.ok(link.path.startsWith('opdsfs://'), `unexpected link.path: ${link.path}`);
+		assert.strictEqual(link.mainPath, 'opdsfs://comics.example.com/opds');
+
+	});
+
+	it('uses opdsfs:// for relative acquisition links on an HTTPS feed', async function() {
+
+		const opdsMod = loadOpds();
+		const feed = await opdsMod.parse(
+			makeFeed('/books/issue-2.cbz'),
+			'https://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+		);
+
+		const link = feed.publications[0].acquisitionLinks.download!.links[0];
+		assert.ok(link.path.startsWith('opdsfs://'), `unexpected link.path: ${link.path}`);
+		assert.strictEqual(link.mainPath, 'opdsfs://comics.example.com/opds');
+
+	});
+
+	it('downgrades opdsfs:// to opdsf:// for HTTP acquisition links', async function() {
+
+		const opdsMod = loadOpds();
+		const feed = await opdsMod.parse(
+			makeFeed('http://mirror.example.com/books/issue-3.cbz'),
+			'https://comics.example.com/opds',
+			'opdsfs://comics.example.com/opds',
+			'opdsfs://comics.example.com/opds',
+		);
+
+		const link = feed.publications[0].acquisitionLinks.download!.links[0];
+		assert.ok(link.path.startsWith('opdsf://'), `unexpected link.path: ${link.path}`);
+		assert.strictEqual(link.mainPath, 'opdsf://comics.example.com/opds');
+
+	});
+
+});
