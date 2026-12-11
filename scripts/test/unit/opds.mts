@@ -146,3 +146,47 @@ describe('opds acquisition protocol', function() {
 	});
 
 });
+
+describe('opds acquisition price', function() {
+
+	it('picks the lowest price when prices are text, as OPDS 1 feeds parse them', async function() {
+
+		const buy = (href: string, value: string) => ({
+			rel: 'http://opds-spec.org/acquisition/buy',
+			type: 'application/vnd.comicbook+zip',
+			href,
+			properties: {price: {currency: 'USD', value}},
+		});
+
+		const opdsMod = loadOpds();
+		const feed = await opdsMod.parse(
+			JSON.stringify({
+				metadata: {title: 'Catalog'},
+				links: [],
+				publications: [
+					{
+						metadata: {title: 'Issue 1'},
+						images: [{href: 'https://comics.example.com/covers/1.jpg', width: 400}],
+						links: [
+							buy('https://comics.example.com/buy/deluxe', '10.00'),
+							buy('https://comics.example.com/buy/standard', '9.99'),
+						],
+					},
+				],
+			}),
+			'https://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+		);
+
+		const publication = feed.publications[0] as unknown as {
+			price: {value: string};
+			acquisitionLinks: {buy: {price: {value: string}}};
+		};
+
+		assert.strictEqual(publication.price.value, '9.99');
+		assert.strictEqual(publication.acquisitionLinks.buy.price.value, '9.99');
+
+	});
+
+});
