@@ -146,3 +146,41 @@ describe('opds acquisition protocol', function() {
 	});
 
 });
+
+describe('opds facets', function() {
+
+	it('marks the active facet when its rels include self after the facet rel', async function() {
+
+		const opdsMod = loadOpds();
+		const feed = await opdsMod.parse(
+			JSON.stringify({
+				metadata: {title: 'Catalog'},
+				links: [],
+				facets: [
+					{
+						metadata: {title: 'Sort'},
+						links: [
+							// What foliate-js produces for an OPDS 1 link with opds:activeFacet="true"
+							{rel: ['http://opds-spec.org/facet', 'self'], href: '/opds?sort=new', type: 'application/atom+xml;profile=opds-catalog', title: 'Newest'},
+							{rel: ['http://opds-spec.org/facet'], href: '/opds?sort=title', type: 'application/atom+xml;profile=opds-catalog', title: 'Title'},
+							{rel: 'self', href: '/opds?sort=author', type: 'application/opds+json', title: 'Author'},
+						],
+					},
+				],
+			}),
+			'https://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+		);
+
+		const facets = (feed as unknown as {facets: Array<{links: Array<{title: string, active: boolean}>}>}).facets;
+
+		assert.deepStrictEqual(facets[0].links.map((link) => [link.title, link.active]), [
+			['Newest', true],
+			['Title', false],
+			['Author', true],
+		]);
+
+	});
+
+});
