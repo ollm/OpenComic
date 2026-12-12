@@ -6,6 +6,10 @@ const config = {readingManga: false};
 Object.assign(globalThis, {
 	asarToAsarUnpacked: (path: string) => path,
 	_config: config,
+	reading: {
+		viewIs: (view: string) => view === 'panels',
+		getImage: () => ({width: 800, height: 1200, ebook: true}),
+	},
 });
 
 const {default: panels} = await import('../../reading/panels.mjs');
@@ -97,6 +101,36 @@ describe('Panel ordering', function() {
 		];
 		config.readingManga = true;
 		assert.deepEqual(panels.sortBoxes(boxes).map(box => box.label), ['1', '2', '3', '4']);
+
+	});
+
+});
+
+describe('EPUB region panel boxes', function() {
+
+	it('keeps pixel regions in pixel coordinates instead of multiplying by image dimensions', async function() {
+
+		await panels.getPanels('', 1, [
+			{x: 100, y: 200, width: 300, height: 400, unit: 'pixel'},
+		]);
+
+		const box = panels.panelsCache[1]?.boxes[0];
+		assert.ok(box);
+		assert.deepEqual(box.box, [100, 200, 400, 600]);
+		assert.equal(box.path, 'M 100 200 L 400 200 L 400 600 L 100 600 Z');
+
+	});
+
+	it('scales percent regions by image dimensions', async function() {
+
+		await panels.getPanels('', 2, [
+			{x: 10, y: 25, width: 50, height: 50, unit: 'percent'},
+		]);
+
+		const box = panels.panelsCache[2]?.boxes[0];
+		assert.ok(box);
+		assert.deepEqual(box.box, [80, 300, 480, 900]);
+		assert.equal(box.path, 'M 80 300 L 480 300 L 480 900 L 80 900 Z');
 
 	});
 
