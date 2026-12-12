@@ -179,11 +179,12 @@ async function getPanels(src: string, page: number, regions?: EpubRegion[])
 		{
 			boxes = regions.map(function(region) {
 
-				const scale = region.unit === 'percent' ? 0.01 : 1;
-				const x1 = region.x * scale * image.width;
-				const y1 = region.y * scale * image.height;
-				const x2 = (region.x + region.width) * scale * image.width;
-				const y2 = (region.y + region.height) * scale * image.height;
+				const scaleX = region.unit === 'percent' ? image.width * 0.01 : 1;
+				const scaleY = region.unit === 'percent' ? image.height * 0.01 : 1;
+				const x1 = region.x * scaleX;
+				const y1 = region.y * scaleY;
+				const x2 = (region.x + region.width) * scaleX;
+				const y2 = (region.y + region.height) * scaleY;
 
 				return {
 					box: [x1, y1, x2, y2],
