@@ -217,9 +217,9 @@ describe('opds facets', function() {
 			'opds://comics.example.com/opds',
 		);
 
-		const facets = (feed as unknown as {facets: Array<{links: Array<{title: string, active: boolean}>}>}).facets;
+		const facets = (feed as unknown as {facets: Array<{links: Array<{title: string; active: boolean}>}>}).facets;
 
-		assert.deepStrictEqual(facets[0].links.map((link) => [link.title, link.active]), [
+		assert.deepStrictEqual(facets[0].links.map(link => [link.title, link.active]), [
 			['Newest', true],
 			['Title', false],
 			['Author', true],
