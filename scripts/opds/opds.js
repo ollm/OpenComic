@@ -470,12 +470,11 @@ function parseUrls(feed, path, mainPath, currentUrl)
 				for(let j = 0, len2 = links.length; j < len2; j++)
 				{
 					const link = links[j];
-					const rel = getRel(link.rel);
 					const _base64 = base64(resolveUrl(currentUrl, link.href));
 
 					link.path = serverClient.fixStart(p.join(p.dirname(path), _base64));
 					link.mainPath = mainPath;
-					link.active = rel == 'self' ? true : false;
+					link.active = hasRel(link.rel, 'self');
 
 					opds.addPathName(_base64, (link.title || opds.pathName(p.basename(path))));
 				}
@@ -484,6 +483,15 @@ function parseUrls(feed, path, mainPath, currentUrl)
 	}
 
 	return feed;
+}
+
+// OPDS 1 links can carry several rels; foliate-js adds 'self' to the active facet's rels after its own
+function hasRel(rel, name)
+{
+	if(Array.isArray(rel))
+		return rel.includes(name);
+
+	return rel === name;
 }
 
 function getRel(rel)
