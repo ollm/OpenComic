@@ -405,10 +405,11 @@ function bestPrince(acquisitionLinks)
 
 			if(_price)
 			{
-				if(!price || _price.value < price.value)
+				// OPDS 1 (Atom) prices are parsed as text, so compare them as numbers: '9.99' < '10.00' is false as strings
+				if(!price || +_price.value < +price.value)
 					price = _price;
 
-				if(!groupPrice || _price.value < groupPrice.value)
+				if(!groupPrice || +_price.value < +groupPrice.value)
 					groupPrice = _price;
 
 				_price.format = new Intl.NumberFormat(config.language, {style: 'currency', currency: _price.currency}).format(_price.value); // navigator.language?
