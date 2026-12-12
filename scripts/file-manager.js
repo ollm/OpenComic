@@ -581,14 +581,15 @@ var file = function(path, _config = false) {
 				if(file.folder || file.compressed)
 				{
 					const _files = file.files || await this.read({cacheServer: true, filtered: false}, file.path);
-					const _fullFiltered = fileManager.filtered(_files);
+					const orderedFiles = await sortImages(_files);
+					const _fullFiltered = fileManager.filtered(orderedFiles);
 
 					let poster = false;
 
 					if(findPoster)
 					{
 						poster = this._poster(files, file.path); // Find poster in the same folder where the folder/file is located
-						if(!poster) poster = this._poster(_files, file.path, true); // Find poster inside folder/file
+						if(!poster) poster = this._poster(orderedFiles, file.path, true); // Find poster inside folder/file
 					}
 
 					if(poster)
@@ -597,7 +598,7 @@ var file = function(path, _config = false) {
 					}
 					else
 					{
-						image = await this._images((reverse ? -1 : 1), _files, _fullFiltered, from, fromReached, findPoster, deep + 1);
+						image = await this._images((reverse ? -1 : 1), orderedFiles, _fullFiltered, from, fromReached, findPoster, deep + 1);
 						fromReached = image.fromReached;
 						image = image.images[0] || false;
 					}
@@ -632,7 +633,7 @@ var file = function(path, _config = false) {
 	// Get the first images of a folder/compressed
 	this.images = async function(only = 1, from = false, findPoster = false, _files = false, _path = false, _isCompressed = false) {
 
-		this.updateConfig({filtered: false, sort: {extraKey: 'Reading'}});
+		this.updateConfig({filtered: false, sort: false});
 
 		// Find poster in the same folder where the folder/file is located
 		if(findPoster)
@@ -644,8 +645,10 @@ var file = function(path, _config = false) {
 		if(!this.alreadyRead)
 			await this.read({cacheServer: true, filtered: false});
 
-		const files = _files || this.files;
+		let files = _files || this.files;
 		const path = _path || this.path;
+
+		files = await sortImages(files);
 
 		const fullFiltered = fileManager.filtered(files);
 
@@ -751,8 +754,8 @@ var file = function(path, _config = false) {
 		try
 		{
 			const file = fileManager.file(dirname);
-			file.updateConfig({fastRead: true, filtered: false, sha: false, cacheServer: true, sort: {extraKey: 'Reading'}});
-			const files = await file.read();
+			file.updateConfig({fastRead: true, filtered: false, sha: false, cacheServer: true, sort: false});
+			const files = await sortImages(await file.read());
 			file.destroy();
 
 			return this._poster(files);
@@ -3861,6 +3864,34 @@ async function sort(files, options = {})
 
 		return (sortInvert) ? -(dom.orderBy(a, b, order, key)) : dom.orderBy(a, b, order, key);
 	});
+
+	return files;
+}
+
+async function sortImages(files)
+{
+	files = await sort(files);
+
+	const imageIndexes = [];
+	const images = [];
+
+	for(let i = 0, len = files.length; i < len; i++)
+	{
+		const file = files[i];
+
+		if(!file.folder && !file.compressed)
+		{
+			imageIndexes.push(i);
+			images.push(file);
+		}
+	}
+
+	await sort(images, {extraKey: 'Reading'});
+
+	for(let i = 0, len = imageIndexes.length; i < len; i++)
+	{
+		files[imageIndexes[i]] = images[i];
+	}
 
 	return files;
 }

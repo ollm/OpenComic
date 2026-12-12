@@ -58,12 +58,12 @@ describe('cache.folderThumbnails', function() {
 
 	});
 
-	it('keeps the cached poster when only the browsing sort changes', function() {
+	it('drops the cached poster when the browsing sort changes', function() {
 
 		folderThumbnails.set('/library/Series', poster);
 		config.sortInvert = true;
 
-		assert.deepStrictEqual(folderThumbnails.get('/library/Series'), {poster, images: []});
+		assert.deepStrictEqual(folderThumbnails.get('/library/Series'), false);
 
 	});
 

@@ -1,9 +1,9 @@
 
 function calcKey(path)
 {
-	// Thumbnails/posters are generated with the reading sort (see fileManager.file.images)
-	const {sortReading: sort, sortInvertReading: sortInvert, foldersFirstReading: foldersFirst, compressedFirstReading: compressedFirst} = config;
-	return sha1(`${path}|${sort}|${sortInvert}|${foldersFirst}|${compressedFirst}`);
+	// Thumbnails/posters are generated with the reading sort and with the browser sort (see fileManager.file.images)
+	const {sort, sortInvert, foldersFirst, compressedFirst, sortReading, sortInvertReading, foldersFirstReading, compressedFirstReading} = config;
+	return sha1(`${path}|${sort}|${sortInvert}|${foldersFirst}|${compressedFirst}|${sortReading}|${sortInvertReading}|${foldersFirstReading}|${compressedFirstReading}`);
 }
 
 function hit(key)

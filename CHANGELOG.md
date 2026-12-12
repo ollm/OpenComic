@@ -9,7 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ##### 🐛 Bug Fixes
 
 - Parse Digest qop lists and case-insensitive parameters in opds/auth [`00b5a33`](https://github.com/ollm/OpenComic/commit/00b5a33cce993eb411cb8b4085e14c03d78a3af2)
-- Parse Digest qop lists and case-insensitive parameters in opds/auth [`00b5a33`](https://github.com/ollm/OpenComic/commit/00b5a33cce993eb411cb8b4085e14c03d78a3af2)
+- Preserve opdsf/opdsfs scheme for OPDS acquisition links [`3867247`](https://github.com/ollm/OpenComic/commit/3867247631f412e548a0dee6f80e31495d93c7be)
+- Respect navigation and reading order when selecting folder posters
 
 
 ## [v2.0.1](https://github.com/ollm/OpenComic/releases/tag/v2.0.1) (07-12-2026)
