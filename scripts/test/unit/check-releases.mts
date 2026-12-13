@@ -49,4 +49,10 @@ describe('check releases version comparison', function() {
 
 	});
 
+	it('does not throw when a release has an invalid SemVer version', function() {
+
+		assert.equal(versionIsHigher('2.0.1', 'OpenComic 2.1'), false);
+
+	});
+
 });
