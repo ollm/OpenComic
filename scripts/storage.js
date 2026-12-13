@@ -792,6 +792,24 @@ function getLocaleUserLanguage(userLanguage = false)
 		}
 	}
 
+	// Match the language with its script, so zh-TW, zh-HK and zh-Hant-TW use zh-hant instead of the first zh-* language
+	let languageScript = false;
+
+	try
+	{
+		const locale = new Intl.Locale(userLanguage).maximize();
+		if(locale.script) languageScript = (locale.language+'-'+locale.script).toLowerCase();
+	}
+	catch{}
+
+	for(let i = 0, len = codes.length; i < len; i++)
+	{
+		if(codes[i] === languageScript)
+		{
+			return getLocaleUserLanguageCache[_userLanguage] = codes[i];
+		}
+	}
+
 	userLanguage = extract(/^([a-z]+)/iu, userLanguage, 1).toLowerCase();
 
 	for(let i = 0, len = codes.length; i < len; i++)
