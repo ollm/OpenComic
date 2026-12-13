@@ -228,3 +228,61 @@ describe('opds facets', function() {
 	});
 
 });
+
+describe('opds feed links', function() {
+
+	async function parseLinks(links: Array<Record<string, unknown>>)
+	{
+		const opdsMod = loadOpds();
+		return await opdsMod.parse(
+			JSON.stringify({metadata: {title: 'Catalog'}, links}),
+			'https://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+			'opds://comics.example.com/opds',
+		) as unknown as {
+			pagination: false | Record<'first' | 'prev' | 'next' | 'last', false | {href: string}>;
+			search: false | {href: string};
+		};
+	}
+
+	it('finds pagination links whose rels list the page rel after another rel', async function() {
+
+		const feed = await parseLinks([
+			{rel: ['http://opds-spec.org/sort/new', 'next'], href: '/opds?page=3', type: 'application/opds+json'},
+			{rel: ['alternate', 'previous'], href: '/opds?page=1', type: 'application/atom+xml;profile=opds-catalog'},
+			{rel: 'first', href: '/opds?page=0', type: 'application/opds+json'},
+			{rel: ['last'], href: '/opds?page=9', type: 'application/opds+json'},
+		]);
+
+		assert.ok(feed.pagination);
+		assert.deepStrictEqual(
+			Object.fromEntries(Object.entries(feed.pagination).map(([key, link]) => [key, link ? link.href : false])),
+			{first: '/opds?page=0', prev: '/opds?page=1', next: '/opds?page=3', last: '/opds?page=9'},
+		);
+
+	});
+
+	it('finds the search link when its rels list search after another rel', async function() {
+
+		const feed = await parseLinks([
+			{rel: ['http://opds-spec.org/shelf', 'search'], href: '/opds/search?q={searchTerms}', type: 'application/opds+json', templated: true},
+		]);
+
+		assert.ok(feed.search);
+		assert.strictEqual(feed.search.href, '/opds/search?q={searchTerms}');
+
+	});
+
+	it('leaves a feed without page or search links unpaginated', async function() {
+
+		const feed = await parseLinks([
+			{rel: ['self'], href: '/opds', type: 'application/opds+json'},
+		]);
+
+		assert.strictEqual(feed.pagination, false);
+		assert.strictEqual(feed.search, false);
+
+	});
+
+});
+

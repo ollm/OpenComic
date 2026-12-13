@@ -112,9 +112,8 @@ function findSearchUrl(feed, currentUrl)
 	for(let i = 0, len = feed.links.length; i < len; i++)
 	{
 		const link = feed.links[i];
-		const rel = getRel(link.rel);
 
-		if(rel == 'search' || link.type == 'application/opensearchdescription+xml')
+		if(hasRel(link.rel, 'search') || link.type == 'application/opensearchdescription+xml')
 		{
 			link.currentUrl = currentUrl;
 			search = link;
@@ -149,21 +148,21 @@ function findPagination(feed)
 	for(let i = 0, len = feed.links.length; i < len; i++)
 	{
 		const link = feed.links[i];
-		const rel = getRel(link.rel);
+		const rel = link.rel;
 
-		if(rel == 'next' && isOpdsCatalog(link.type))
+		if(hasRel(rel, 'next') && isOpdsCatalog(link.type))
 		{
 			pagination.next = link;
 		}
-		else if((rel == 'prev' || rel == 'previous') && isOpdsCatalog(link.type))
+		else if((hasRel(rel, 'prev') || hasRel(rel, 'previous')) && isOpdsCatalog(link.type))
 		{
 			pagination.prev = link;
 		}
-		else if(rel == 'first' && isOpdsCatalog(link.type))
+		else if(hasRel(rel, 'first') && isOpdsCatalog(link.type))
 		{
 			pagination.first = link;
 		}
-		else if(rel == 'last' && isOpdsCatalog(link.type))
+		else if(hasRel(rel, 'last') && isOpdsCatalog(link.type))
 		{
 			pagination.last = link;
 		}
@@ -182,9 +181,8 @@ function getSelfLink(links)
 	for(let i = 0, len = links.length; i < len; i++)
 	{
 		const link = links[i];
-		const rel = getRel(link.rel);
 
-		if(rel == 'self' && isOpdsCatalog(link.type))
+		if(hasRel(link.rel, 'self') && isOpdsCatalog(link.type))
 			return link;
 	}
 
