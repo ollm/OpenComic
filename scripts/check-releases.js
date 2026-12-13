@@ -86,17 +86,63 @@ function setLastCheckedNightlyRelease(name)
 	storage.setKey('config', 'lastCheckedNightlyRelease', name);
 }
 
-function versionIsHigher(lowest, highest)
+// Split "v1.2.3-beta.4+build" into its numeric core [1, 2, 3] and its
+// pre-release identifiers ['beta', '4']; build metadata is ignored.
+function parseVersion(version)
 {
-	const l = lowest.replace(/^[a-z]+/iu, '').split(/[.-]/);
-	const h = highest.replace(/^[a-z]+/iu, '').split(/[.-]/);
+	const clean = String(version).trim().replace(/^[a-z]+/iu, '').replace(/\+.*$/u, '');
+	const dash = clean.indexOf('-');
 
+	const core = (dash === -1 ? clean : clean.slice(0, dash)).split('.').map(part => parseInt(part, 10) || 0);
+	const pre = dash === -1 ? [] : clean.slice(dash + 1).split('.');
+
+	return {core, pre};
+}
+
+// Compare two pre-release identifier lists the way SemVer does: numeric
+// identifiers numerically and below alphanumeric ones, others as text, and a
+// longer list above a shorter one it starts with.
+function comparePreRelease(l, h)
+{
 	const maxLength = Math.max(l.length, h.length);
 
 	for(let i = 0; i < maxLength; i++)
 	{
-		const lv = parseInt(l[i] ?? 0, 10);
-		const hv = parseInt(h[i] ?? 0, 10);
+		if(l[i] === undefined) return 1;
+		if(h[i] === undefined) return -1;
+
+		const lNumeric = /^\d+$/.test(l[i]);
+		const hNumeric = /^\d+$/.test(h[i]);
+
+		if(lNumeric && hNumeric)
+		{
+			const diff = parseInt(h[i], 10) - parseInt(l[i], 10);
+			if(diff !== 0) return Math.sign(diff);
+		}
+		else if(lNumeric !== hNumeric)
+		{
+			return lNumeric ? 1 : -1;
+		}
+		else if(l[i] !== h[i])
+		{
+			return h[i] > l[i] ? 1 : -1;
+		}
+	}
+
+	return 0;
+}
+
+function versionIsHigher(lowest, highest)
+{
+	const l = parseVersion(lowest);
+	const h = parseVersion(highest);
+
+	const maxLength = Math.max(l.core.length, h.core.length);
+
+	for(let i = 0; i < maxLength; i++)
+	{
+		const lv = l.core[i] ?? 0;
+		const hv = h.core[i] ?? 0;
 
 		if(hv > lv)
 			return true;
@@ -105,7 +151,11 @@ function versionIsHigher(lowest, highest)
 			return false;
 	}
 
-	return false;
+	// Same core version: a release is higher than any of its pre-releases
+	if(!l.pre.length || !h.pre.length)
+		return l.pre.length > 0 && h.pre.length === 0;
+
+	return comparePreRelease(l.pre, h.pre) > 0;
 }
 
 function check(force = false)
@@ -219,4 +269,5 @@ module.exports = {
 	checkNightly,
 	setLastCheckedRelease,
 	setLastCheckedNightlyRelease,
+	versionIsHigher,
 };
