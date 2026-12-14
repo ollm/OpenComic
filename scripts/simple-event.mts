@@ -386,7 +386,7 @@ export default class SimpleEvent {
 		else if(value > 1000)
 			value = 1000;
 
-		return beziers.bounce.get(value).y * 0.1; // * 0.403;
+		return beziers.bounce.get(value / 1000).y * 100;
 	}
 
 	diffX: number = 0;
@@ -454,11 +454,15 @@ export default class SimpleEvent {
 
 	destroy() {
 
-		app.eventOff(this.element, 'pointerdown', this.down, {passive: true});
-		app.eventOff(this.element, 'pointerup', this.up, {passive: true});
+		if(!this.element) return;
+
+		app.eventOff(this.element, this.listener.start, this.down, {passive: true});
+		app.eventOff(this.element, this.listener.move, this.move, {passive: false});
+		app.eventOff(this.element, this.listener.end, this.up, {passive: true});
 
 		(this.element as HTMLElement).style.touchAction = '';
 		this.element = false;
+		this.#current = {};
 
 	}
 
