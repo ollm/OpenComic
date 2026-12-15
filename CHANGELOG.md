@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ##### 🚀 New Features
 
+- Option to disable reversed navigation in manga mode [`67d9891`](https://github.com/ollm/OpenComic/commit/67d98912301c80ff71330be967c5ec13fe7b69a5)
+
 ##### 🐛 Bug Fixes
 
 - Parse Digest qop lists and case-insensitive parameters in opds/auth [`00b5a33`](https://github.com/ollm/OpenComic/commit/00b5a33cce993eb411cb8b4085e14c03d78a3af2)
