@@ -188,6 +188,7 @@
 			"readingDelaySkip": "Ritardo nel cambio dei fumetti",
 			"animationSpeed": "Velocità di animazione",
 			"readingManga": "Lettura manga (invertito)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "Lettura webtoon",
 			"readingGlobal": "Preimpostazione globale",
 			"readingPresetNew": "Nuova preimpostazione",

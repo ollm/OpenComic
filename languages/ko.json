@@ -188,6 +188,7 @@
 			"readingDelaySkip": "전환 시 딜레이",
 			"animationSpeed": "애니메이션 속도",
 			"readingManga": "만화 모드(오른쪽->왼쪽)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "웹툰 모드 (세로 스크롤)",
 			"readingGlobal": "전체 프리셋",
 			"readingPresetNew": "새 프리셋 만들기",

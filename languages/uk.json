@@ -188,6 +188,7 @@
 			"readingDelaySkip": "Затримка переходу між коміксами",
 			"animationSpeed": "Швидкість анімації",
 			"readingManga": "Читання манги (справа наліво)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "Читання веб-коміксів",
 			"readingGlobal": "Глобальний пресет",
 			"readingPresetNew": "Новий пресет",

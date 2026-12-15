@@ -188,6 +188,7 @@
 			"readingDelaySkip": "Retraso al cambiar de cómic",
 			"animationSpeed": "Velocidad de la animación",
 			"readingManga": "Lectura de manga (Invertir)",
+			"readingMangaReverseNavigation": "Invertir la navegación en modo manga de doble página",
 			"readingWebtoon": "Lectura de webtoon",
 			"readingGlobal": "Preajuste global",
 			"readingPresetNew": "Nuevo preajuste",

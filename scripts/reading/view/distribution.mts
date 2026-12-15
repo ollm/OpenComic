@@ -369,7 +369,7 @@ export default class Distribution
 
 		const _distribution = _config.readingManga ? distribution.map(group => [...group].reverse()) : [...distribution];
 
-		if(_config.readingManga && !reading.viewIs('scroll'))
+		if(reading.manga())
 			_distribution.reverse();
 
 		return _distribution;

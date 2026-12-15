@@ -188,6 +188,7 @@
 			"readingDelaySkip": "Задержка при смене комиксов",
 			"animationSpeed": "Скорость анимации",
 			"readingManga": "Чтение манги (справа налево)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "Чтение вебтуна",
 			"readingGlobal": "Глобальный пресет",
 			"readingPresetNew": "Новый пресет",

@@ -2905,7 +2905,7 @@ function readingView()
 
 function readingManga()
 {
-	return (_config.readingManga && !readingViewIs('scroll'));
+	return (_config.readingManga && _config.readingMangaReverseNavigation && !readingViewIs('scroll'));
 }
 
 function readingGlobalZoom()
@@ -3067,6 +3067,11 @@ function changePagesView(mode, value, save)
 	else if(mode == 8) // Manga reading, invert the direction and double pages
 	{
 		updateReadingPagesConfig('readingManga', value);
+		if(value)
+			template.globalElement('.reading-manga-reverse-navigation').removeClass('disable-pointer');
+		else
+			template.globalElement('.reading-manga-reverse-navigation').addClass('disable-pointer');
+
 		reading.reloadAnimated(false, imageIndex);
 	}
 	else if(mode == 9) // Webtoon reading, scroll reading and adjust to width
@@ -3320,6 +3325,11 @@ function changePagesView(mode, value, save)
 		updateEbook(save);
 
 		// reading.doublePage.apply({left: value});
+	}
+	else if(mode == 31) // Set manga page navigation direction
+	{
+		updateReadingPagesConfig('readingMangaReverseNavigation', value);
+		reading.reloadAnimated(false, imageIndex);
 	}
 }
 

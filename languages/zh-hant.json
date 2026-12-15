@@ -188,6 +188,7 @@
 			"readingDelaySkip": "漫畫切換的延遲",
 			"animationSpeed": "動畫速度",
 			"readingManga": "漫畫閱覽(倒序)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "網路漫畫（條漫）閱覽",
 			"readingGlobal": "全域預設集",
 			"readingPresetNew": "新增預設集",

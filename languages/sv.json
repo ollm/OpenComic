@@ -188,6 +188,7 @@
 			"readingDelaySkip": "Fördröjning vid byte mellan serier",
 			"animationSpeed": "Hastighet för animering",
 			"readingManga": "Mangaläsning (inverterad)",
+			"readingMangaReverseNavigation": "",
 			"readingWebtoon": "Webtoon-läsning",
 			"readingGlobal": "Global förinställning",
 			"readingPresetNew": "Ny förinställning",
