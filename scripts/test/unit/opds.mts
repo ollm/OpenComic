@@ -285,4 +285,3 @@ describe('opds feed links', function() {
 	});
 
 });
-
