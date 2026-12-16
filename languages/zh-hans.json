@@ -188,7 +188,7 @@
 			"readingDelaySkip": "漫画切换延迟",
 			"animationSpeed": "动效速度",
 			"readingManga": "阅读方向（倒序）",
-			"readingMangaReverseNavigation": "",
+			"readingMangaReverseNavigation": "双页漫画模式下的反向导航",
 			"readingWebtoon": "阅读网络漫画（条漫）",
 			"readingGlobal": "全局预设",
 			"readingPresetNew": "新建预设",
