@@ -429,11 +429,12 @@ async function setThrottle(key, callback, debounce = 300, throttle = 3000)
 	{
 		throttles[key] = setTimeout(function(){
 
-			if(debounces[key]) clearTimeout(debounces[key].timeout);
+			const debounced = debounces[key];
+			if(debounced) clearTimeout(debounced.timeout);
 			debounces[key] = false;
 			throttles[key] = false;
 
-			callback();
+			(debounced ? debounced.callback : callback)();
 
 		}, throttle);
 	}
