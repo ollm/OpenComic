@@ -110,49 +110,53 @@ function goBack()
 	template.setHeaderDelay();
 
 	const prev = history.pop();
-	const len = history.length;
 
-	const goBack = history[len - 1];
-	current = goBack || false;
-
-	if(!goBack)
+	while(history.length > 0)
 	{
-		if(handlebarsContext?.page?.key !== 'index')
-			dom.loadIndexPage(true);
+		const target = history[history.length - 1];
+		current = target || false;
 
-		return;
-	}
-
-	if(goBack.root)
-	{
-		if(goBack.indexLabel && !goBack.recentlyOpened)
-			dom.setIndexLabel(goBack.indexLabel);
-
-		forwardHistory.push(prev);
-
-		if(goBack.recentlyOpened)
-			recentlyOpened.load(true);
-		else
-			dom.loadIndexPage(true, false);
-	}
-	else if(goBack)
-	{
-		dom.setIndexLabel(goBack.indexLabel);
-
-		if(fileManager.simpleExists(goBack.path))
+		if(!target)
 		{
+			history.pop();
+			continue;
+		}
+
+		if(target.root)
+		{
+			if(target.indexLabel && !target.recentlyOpened)
+				dom.setIndexLabel(target.indexLabel);
+
 			forwardHistory.push(prev);
 
-			if(goBack.isComic)
-				dom.openComic(true, goBack.path, goBack.mainPath, false, true);
+			if(target.recentlyOpened)
+				recentlyOpened.load(true);
 			else
-				dom.loadIndexPage(true, goBack.path, false, false, goBack.mainPath, true);
+				dom.loadIndexPage(true, false);
+
+			return;
 		}
-		else
+
+		if(fileManager.simpleExists(target.path))
 		{
-			return goBack();
+			dom.setIndexLabel(target.indexLabel);
+			forwardHistory.push(prev);
+
+			if(target.isComic)
+				dom.openComic(true, target.path, target.mainPath, false, true);
+			else
+				dom.loadIndexPage(true, target.path, false, false, target.mainPath, true);
+
+			return;
 		}
+
+		history.pop();
 	}
+
+	current = false;
+
+	if(handlebarsContext?.page?.key !== 'index')
+		dom.loadIndexPage(true);
 }
 
 var fromGoForwards = false;
@@ -161,25 +165,26 @@ function goForwards()
 {
 	template.setHeaderDelay();
 
-	if(forwardHistory.length > 0)
+	while(forwardHistory.length > 0)
 	{
-		const goForwards = forwardHistory.pop();
-		if(!fileManager.simpleExists(goForwards.path)) return goForwards();
+		const target = forwardHistory.pop();
+		if(!fileManager.simpleExists(target.path)) continue;
 
 		if(onReading)
 			reading.progress.save();
 
 		fromGoForwards = true;
 
-		if(goForwards.indexLabel)
-			dom.setIndexLabel(goForwards.indexLabel);
+		if(target.indexLabel)
+			dom.setIndexLabel(target.indexLabel);
 
-		if(goForwards.isComic)
-			dom.openComic(true, goForwards.path, goForwards.mainPath, false, false);
+		if(target.isComic)
+			dom.openComic(true, target.path, target.mainPath, false, false);
 		else
-			dom.loadIndexPage(true, goForwards.path, false, false, goForwards.mainPath, false, false, false, false, true);
+			dom.loadIndexPage(true, target.path, false, false, target.mainPath, false, false, false, false, true);
 
 		fromGoForwards = false;
+		return;
 	}
 }
 
