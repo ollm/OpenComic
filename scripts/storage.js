@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 189; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 190; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -287,6 +287,7 @@ const storageDefault = {
 		},
 		readingStartPrevZoom: 1,
 		readingStartWithPrevZoom: false,
+		readingStartWithPrevZoomPerFile: false,
 		readingResetZoomButtonToPrevZoom: false,
 		readingScrollWithMouse: false,
 		readingGoNextPrevChapterWithScroll: true,
@@ -501,6 +502,9 @@ const storageDefault = {
 			pages: 0,
 			lastAccess: 0,
 		},
+	},
+	readingPerFileZoom: {
+		wildcard: 1,
 	},
 	customBlankPages: {
 		wildcard: {
