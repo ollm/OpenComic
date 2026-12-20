@@ -28,7 +28,9 @@ function sizes(_images, _comics)
 		const size = imageSize(image);
 
 		img.style.width = '80px';
-		img.style.height = app.roundDPR(80 * size.height / size.width) + 'px';
+		img.style.height = Math.min(120, app.roundDPR(80 * size.height / size.width)) + 'px';
+		img.style.objectFit = 'cover';
+		img.style.objectPosition = 'top';
 	}
 
 	calculateScrollPositions(contentLeft, imgs);
@@ -85,7 +87,7 @@ function calculateScrollPositions(contentLeft, imgs)
 		}
 
 		const size = imageSize(item);
-		const height = round(80 * size.height / size.width) + 34; // 34 is the sum of padding (16px) and image border (1px)
+		const height = Math.min(120, round(80 * size.height / size.width)) + 34; // 34 is the sum of padding (16px) and image border (1px)
 
 		positions[item.index] = {
 			top: top,
@@ -198,7 +200,7 @@ function getImages(index, up = true)
 
 		const size = imageSize(image);
 
-		height += app.roundDPR(80 * size.height / size.width) + 34;
+		height += Math.min(120, app.roundDPR(80 * size.height / size.width)) + 34;
 
 		_images.push({...image, ...comic});
 	}

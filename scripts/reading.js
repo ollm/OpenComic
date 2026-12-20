@@ -1348,6 +1348,13 @@ function applyScale(animation = true, scale = 1, center = false, zoomOut = false
 
 	settings.set('readingStartPrevZoom', scale);
 
+	if(dom?.history?.mainPath)
+	{
+		const perFileZoom = Object.assign({}, config.readingPerFileZoom || {});
+		perFileZoom[dom.history.mainPath] = scale;
+		settings.set('readingPerFileZoom', perFileZoom);
+	}
+
 	let animationDurationS = ((animation) ? _config.readingViewSpeed : 0);
 	let applyScaleEnd = false;
 
@@ -1762,33 +1769,37 @@ function zoomOut(animation = true, center = false, delta = false)
 function zoomUp(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(0, delta, animation);
+	return zoomMove(0, delta, animation);
 }
 
 function zoomDown(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(0, -delta, animation);
+	return zoomMove(0, -delta, animation);
 }
 
 function zoomLeft(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(-delta, 0, animation);
+	return zoomMove(-delta, 0, animation);
 }
 
 function zoomRight(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(delta, 0, animation);
+	return zoomMove(delta, 0, animation);
 }
 
 function zoomMove(x = 0, y = 0, animation = false)
 {
-	if(!haveZoom) return;
+	if(!haveZoom) return false;
+
+	const prevY = scalePrevData.tranY;
 
 	dragZoom(x, y, animation);
 	dragZoomEnd(true);
+
+	return Math.abs(scalePrevData.tranY - prevY) > 0.5;
 }
 
 // If the image original size scale corresponds to the current scale, mark it as original size
@@ -1948,10 +1959,14 @@ function resetZoomOrButtonConfig(animation = true, apply = true, center = true)
 
 function startWithPrevZoom(animation = true, apply = true, center = true)
 {
-	if(!config.readingStartWithPrevZoom || restoringTabState || config.readingStartPrevZoom === 1)
+	if(restoringTabState)
 		return;
 
-	const scale = config.readingStartPrevZoom;
+	const savedFileScale = dom?.history?.mainPath && config.readingPerFileZoom ? config.readingPerFileZoom[dom.history.mainPath] : undefined;
+	const scale = typeof savedFileScale === 'number' ? savedFileScale : (config.readingStartWithPrevZoom ? config.readingStartPrevZoom : 1);
+
+	if(!scale || scale === 1)
+		return;
 
 	applyScale(false, scale, true, (scale < 1) ? true : false);
 	currentScale = scale;
@@ -4986,6 +5001,13 @@ function pointermove(event)
 		}
 		else if(zoomMoveData.active && !(event instanceof TouchEvent))
 		{
+			if(typeof event.buttons === 'number' && (event.buttons & 1) === 0)
+			{
+				dragZoomEnd();
+				dom.query('body').removeClass('dragging');
+				return;
+			}
+
 			event.preventDefault();
 
 			let x = pageX - zoomMoveData.x;
@@ -5754,7 +5776,7 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 	app.event(window, 'pointermove touchmove', pointermove);
 	app.event(document, 'pointerleave', pointerleave);
 
-	$(window).on('mouseup touchend', function(e) {
+	$(window).on('mouseup pointerup pointercancel blur touchend', function(e) {
 
 		if(e.originalEvent instanceof TouchEvent)
 		{
