@@ -449,16 +449,15 @@ var epub = function(path, config = {}) {
 		}
 
 		let len = this.epub.sections.length;
-		let num = 1;
+		const sectionImages = new Array(len);
 
 		const promises = [];
 
 		for(let i = 0; i < len; i++)
 		{
-			const _num = num++;
-
 			promises.push((async function() {
 
+				const list = [];
 				let item = self.epub.sections[i];
 				let chapter = await self.chapterHtml(i);
 
@@ -470,28 +469,40 @@ var epub = function(path, config = {}) {
 
 					if(src)
 					{
-						self.epubImages.push({
+						list.push({
 							src,
 							base: p.dirname(self.resourcePath(item.id)),
-							num: _num,
 						});
 					}
 				}
+
+				sectionImages[i] = list;
 
 			})());
 		}
 
 		await Promise.all(promises);
 
-		const leadingZeros = Math.max(String(num).length, 4);
+		let imgNum = 1;
+
+		for(let i = 0; i < len; i++)
+		{
+			for(const img of (sectionImages[i] || []))
+			{
+				img.num = imgNum++;
+				this.epubImages.push(img);
+			}
+		}
+
+		const leadingZeros = Math.max(String(imgNum).length, 4);
 
 		for(const image of this.epubImages)
 		{
 			if(image.name)
 				continue;
 
-			const ext = app.extname(image.src);
-			image.name = `image-${String(image.num + 1).padStart(leadingZeros, '0')}.${ext}`;
+			const ext = app.extname(image.src) || 'jpg';
+			image.name = `image-${String(image.num).padStart(leadingZeros, '0')}.${ext}`;
 
 			this.epubImagesList.push(image.name);
 		}
