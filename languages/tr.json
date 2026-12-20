@@ -20,10 +20,10 @@
 			"lastAdd": "Son eklenen",
 			"lastReading": "Son okunan",
 			"lastOpened": "Son açılan",
-			"lastModified": "",
-			"shuffle": "",
+			"lastModified": "Son değiştirme",
+			"shuffle": "Karıştır",
 			"foldersFirst": "Önce klasörler",
-			"compressedFirst": "",
+			"compressedFirst": "Önce sıkıştırılmış dosyalar",
 			"invert": "Tersine"
 		},
 		"view": {
@@ -31,14 +31,14 @@
 			"module": "Izgara",
 			"list": "Liste",
 			"moduleSize": "Izgara boyutu",
-			"fadeCompleted": "",
-			"progressBar": "",
-			"progressPages": "",
-			"progressPercent": ""
+			"fadeCompleted": "Tamamlananları soldur",
+			"progressBar": "İlerleme çubuğunu göster",
+			"progressPages": "Sayfaları göster",
+			"progressPercent": "Yüzdeyi göster"
 		},
 		"filter": {
-			"onlyRoot": "",
-			"requireAllLabels": ""
+			"onlyRoot": "Yalnızca kök klasörlerden",
+			"requireAllLabels": "Tüm seçili etiketleri gerektir"
 		},
 		"contextMenu": {
 			"undo": "Geri al",
@@ -52,10 +52,10 @@
 			"deletePermanently": "Kalıcı olarak sil",
 			"deletePermanentlyConfirm": "Bu dosyayı kalıcı olarak silmek istediğinize emin misiniz? Bu işlem geri alınamaz",
 			"favorite": "Favorilere ekle",
-			"openInNewTab": "",
-			"openInNewWindow": "",
-			"markAsRead": "",
-			"markAsUnread": "",
+			"openInNewTab": "Yeni sekmede aç",
+			"openInNewWindow": "Yeni pencerede aç",
+			"markAsRead": "Okundu olarak işaretle",
+			"markAsUnread": "Okunmadı olarak işaretle",
 			"openFileLocation": "Dosya konumunu aç",
 			"openFolderLocation": "Klasör konumunu aç",
 			"aboutFile": "Dosya hakkında",
@@ -68,32 +68,32 @@
 			"setAsPosterFolders": "Görseli başka klasörün posteri olarak ayarla",
 			"posterSetSuccessfully": "Görsel poster olarak ayarlandı",
 			"saveImage": "Görseli kaydet",
-			"saveAiImage": "",
+			"saveAiImage": "AI ile işlenmiş görseli kaydet",
 			"saveAllImages": "Tüm görselleri kaydet",
-			"saveAllAiImages": "",
+			"saveAllAiImages": "AI ile işlenmiş tüm görselleri kaydet",
 			"saveBookmarksImages": "Yer işaretli görselleri kaydet",
 			"saveAllBookmarksImages": "Tüm yer işaretli görselleri kaydet",
 			"saveImagesMessage": "Görseller başarıyla kaydedildi",
-			"saveImageMessage": "",
-			"saveImagesProgress": "",
-			"preprocessImagesWithAI": "",
-			"preprocessImagesWithAINotConfigured": "",
-			"preprocessImagesWithAIProgress": "",
+			"saveImageMessage": "Görsel başarıyla kaydedildi",
+			"saveImagesProgress": "Görseller kaydediliyor",
+			"preprocessImagesWithAI": "Görselleri AI ile ön işleme tabi tut",
+			"preprocessImagesWithAINotConfigured": "Seçili dosyalar için AI yapılandırılmamış",
+			"preprocessImagesWithAIProgress": "Görseller AI ile ön işleniyor",
 			"copyImage": "Görseli panoya kopyala",
 			"copyImageMessage": "Görsel panoya kopyalandı",
-			"addBlankPageLeft": "",
-			"addBlankPageRight": "",
-			"removeBlankPage": "",
+			"addBlankPageLeft": "Sola boş sayfa ekle",
+			"addBlankPageRight": "Sağa boş sayfa ekle",
+			"removeBlankPage": "Boş sayfayı kaldır",
 			"clearFileCache": "Dosya önbelleğini temizle",
 			"clearFileCacheSuccessfully": "Dosya önbelleği başarıyla temizlendi",
 			"closeApp": "OpenComic'i kapat"
 		},
 		"speed": {
-			"veryFast": "",
-			"fast": "",
-			"medium": "",
-			"slow": "",
-			"verySlow": ""
+			"veryFast": "Çok hızlı",
+			"fast": "Hızlı",
+			"medium": "Orta",
+			"slow": "Yavaş",
+			"verySlow": "Çok yavaş"
 		},
 		"back": "Geri",
 		"goBack": "Geri git",
@@ -106,7 +106,7 @@
 		"retry": "Tekrar dene",
 		"search": "Ara",
 		"filterCurrentPage": "Mevcut sayfayı filtrele",
-		"pickAtRandom": "",
+		"pickAtRandom": "Rastgele seç",
 		"language": "Dil",
 		"settings": "Ayarlar",
 		"theme": "Tema",
@@ -118,8 +118,8 @@
 		"nightMode": "Karanlık mod",
 		"beta": "Beta",
 		"alpha": "Alpha",
-		"name": "",
-		"active": ""
+		"name": "İsim",
+		"active": "Etkin"
 	},
 	"comics": {
 		"continueReading": "Okumaya devam et",
@@ -148,39 +148,39 @@
 		"pages": {
 			"main": "Sayfalar",
 			"pageLayout": "Sayfa düzeni",
-			"pageLayoutShort": "",
+			"pageLayoutShort": "Sayfa",
 			"ebookLayout": "E-kitap düzeni",
-			"ebookLayoutShort": "",
+			"ebookLayoutShort": "E-kitap",
 			"colorFilters": "Renk filtreleri",
-			"colorFiltersShort": "",
-			"aiTools": "",
-			"aiToolsShort": "",
+			"colorFiltersShort": "Filtreler",
+			"aiTools": "AI araçları",
+			"aiToolsShort": "AI",
 			"slide": "Slayt Okuyucu",
 			"scroll": "Dikey Okuyucu",
-			"panels": "",
+			"panels": "Rehberli Görünüm",
 			"roughPageTurn": "Sayfa çevirme",
 			"smoothPageTurn": "Yumuşak sayfa çevirme",
 			"fade": "Solma",
 			"adjustToWidth": "Genişliğe ayarla",
 			"notEnlargeMoreThanOriginalSize": "Orijinal boyutundan daha fazla büyütme",
-			"rotate": "",
+			"rotate": "Döndür",
 			"rotateHorizontals": "Yatay sayfaları döndür",
-			"rotateLeft": "",
-			"rotateRight": "",
-			"rotateUpsideDown": "",
+			"rotateLeft": "Sola döndür",
+			"rotateRight": "Sağa döndür",
+			"rotateUpsideDown": "Ters çevir",
 			"forceSinglePage": "Her zaman sadece tek sayfa göster",
 			"margin": "Kenar boşluğu",
 			"marginHorizontal": "Yatay kenar boşluğu",
 			"marginVertical": "Dikey kenar boşluğu",
 			"differentMarginInHorizontals": "Yataylarda farklı değer",
-			"differentGapInDoublePages": "",
-			"doublePageGap": "",
-			"increaseHorizontalMargin": "",
-			"decreaseHorizontalMargin": "",
-			"limitImageSize": "",
+			"differentGapInDoublePages": "Çift sayfalarda farklı boşluk",
+			"doublePageGap": "Çift sayfa boşluğu",
+			"increaseHorizontalMargin": "Yatay kenar boşluğunu artır",
+			"decreaseHorizontalMargin": "Yatay kenar boşluğunu azalt",
+			"limitImageSize": "Görsel boyutunu sınırla",
 			"maxWidth": "Maksimum genişlik",
-			"maxHeight": "",
-			"differentSizeInHorizontals": "",
+			"maxHeight": "Maksimum yükseklik",
+			"differentSizeInHorizontals": "Yatay görsellerde farklı boyut",
 			"doublePage": "Çift sayfa",
 			"doNotApplyToHorizontals": "Yataylara uygulama",
 			"alignWithNextHorizontal": "Sonraki yatayla hizala",
@@ -188,7 +188,7 @@
 			"readingDelaySkip": "Çizgi roman değiştirme gecikmesi",
 			"animationSpeed": "Animasyon hızı",
 			"readingManga": "Manga modu (Ters)",
-			"readingMangaReverseNavigation": "",
+			"readingMangaReverseNavigation": "Çift sayfa manga modunda ters gezinme",
 			"readingWebtoon": "Webtoon modu",
 			"readingGlobal": "Genel ön ayar",
 			"readingPresetNew": "Yeni ön ayar",
@@ -210,7 +210,7 @@
 			"saveAsPreset": "Ön ayar olarak kaydet",
 			"addColor": "Renk ekle",
 			"fromImage": "Görüntüden renk",
-			"presets": "",
+			"presets": "Ön ayarlar",
 			"savedPresets": "Kaydedilmiş ön ayarlar",
 			"multipleTonePresets": "Çoklu ton ön ayarları",
 			"oneTonePresets": "Tek ton ön ayarları",
@@ -220,7 +220,7 @@
 			"increaseFontSize": "Yazı tipi boyutunu artır",
 			"decreaseFontSize": "Yazı tipi boyutunu azalt",
 			"fontFamily": "Yazı tipi ailesi",
-			"forceLeftToRight": "",
+			"forceLeftToRight": "Soldan sağa okuma yönünü zorla",
 			"useEbookFont": "E-kitap yazı tipini kullan",
 			"useEbookTheme": "E-kitap temasını kullan",
 			"useAppTheme": "Uygulama temasını kullan",
@@ -243,21 +243,21 @@
 			"background": "Arka plan",
 			"perspective": "Perspektif",
 			"angle": "Açı",
-			"aiArtifactRemoval": "",
-			"aiDescreen": "",
-			"aiUpscale": "",
-			"aiModel": "",
-			"aiKeepBigHalftone": "",
-			"downloadingAiModel": "",
-			"maxMegapixels": "",
-			"openComicModels": "",
-			"customModels": "",
-			"emptyCustomModels": "",
-			"otherModels": "",
-			"autoScale": "",
-			"scale": "",
-			"noiseReduction": "",
-			"extractDocumentImages": ""
+			"aiArtifactRemoval": "AI eser temizleme",
+			"aiDescreen": "AI descreen",
+			"aiUpscale": "AI büyütme",
+			"aiModel": "Model",
+			"aiKeepBigHalftone": "Büyük yarım tonları koru",
+			"downloadingAiModel": "AI modeli indiriliyor",
+			"maxMegapixels": "Maksimum giriş görseli çözünürlüğü (Megapiksel)",
+			"openComicModels": "OpenComic AI Modelleri",
+			"customModels": "Özel Modeller",
+			"emptyCustomModels": "Özel model yok",
+			"otherModels": "Diğer Modeller",
+			"autoScale": "Otomatik ölçekle",
+			"scale": "Ölçek",
+			"noiseReduction": "Gürültü azaltma",
+			"extractDocumentImages": "Belge görsellerini çıkar"
 		},
 		"magnifyingGlass": {
 			"main": "Büyüteç",
@@ -283,7 +283,7 @@
 		"music": {
 			"main": "Müzik",
 			"volume": "Ses seviyesi",
-			"sfx": "",
+			"sfx": "Ses efektleri",
 			"pageSoundEffect": "Sayfa çevirme ses efekti",
 			"adaptToAnimationSpeed": "Animasyon hızına uyum sağla",
 			"soundEffect": {
@@ -295,46 +295,46 @@
 		},
 		"doublePage": {
 			"shadow": {
-				"main": "",
-				"size": "",
-				"opacity": "",
-				"displacement": ""
+				"main": "Sayfalar arasındaki gölge efekti",
+				"size": "Boyut",
+				"opacity": "Opaklık",
+				"displacement": "Gölge kayması"
 			}
 		},
 		"panels": {
-			"focus": "",
-			"hide": "",
-			"immersive": "",
-			"maxZoom": "",
-			"panels": "",
+			"focus": "Odak",
+			"hide": "Gizle",
+			"immersive": "Sürükleyici",
+			"maxZoom": "Maksimum yakınlaştırma",
+			"panels": "Paneller",
 			"focusTo": {
-				"prevPanels": "",
-				"nextPanels": ""
+				"prevPanels": "Önceki panellere odaklan",
+				"nextPanels": "Sonraki panellere odaklan"
 			},
 			"showFullPage": {
-				"beforeFirstPanel": "",
-				"afterLastPanel": ""
+				"beforeFirstPanel": "İlk panelden önce tüm sayfayı göster",
+				"afterLastPanel": "Son panelden sonra tüm sayfayı göster"
 			},
-			"hideEffect": "",
-			"white": "",
-			"black": "",
-			"blur": "",
-			"expandPanel": "",
+			"hideEffect": "Gizleme efekti",
+			"white": "Beyaz",
+			"black": "Siyah",
+			"blur": "Bulandır",
+			"expandPanel": "Paneli genişlet",
 			"upscaleMask": {
-				"scale": "",
-				"scaleDescription": ""
+				"scale": "Maskeyi AI ile büyüt",
+				"scaleDescription": "Maske/panel kenarlarının kalitesini artırır ancak daha uzun sürer"
 			},
 			"visibility": {
-				"prevPanels": "",
-				"nextPanels": ""
+				"prevPanels": "Görünen önceki paneller",
+				"nextPanels": "Görünen sonraki paneller"
 			}
 		},
 		"moreOptions": {
 			"main": "Daha fazla seçenek",
 			"hideBarHeader": "Araç çubuğunu gizle",
-			"hideTabsBar": "",
+			"hideTabsBar": "Sekme çubuğunu gizle",
 			"hideContentLeft": "Yan çubuğu gizle",
-			"showPageNumber": ""
+			"showPageNumber": "Sayfa numarasını göster"
 		},
 		"viewBookmarks": "Yer imlerini görüntüle",
 		"addBookmark": "Yer imi ekle",
@@ -346,35 +346,35 @@
 		"general": "Genel",
 		"reading": {
 			"main": "Okuma tercihleri",
-			"usePercentageMargin": "",
-			"usePercentageSize": "",
-			"alignToPageBounds": "",
-			"alignToPageBoundsDescription": "",
+			"usePercentageMargin": "Yüzde tabanlı kenar boşluğu kullan",
+			"usePercentageSize": "Görsel boyutu için yüzdeleri kullan",
+			"alignToPageBounds": "Sayfa sınırlarına hizala",
+			"alignToPageBoundsDescription": "Dikey okumada ve yakınlaştırırken kenar boşlukları yerine sayfa sınırlarına hizala",
 			"maxMargin": "Maksimum yatay ve dikey kenar boşluğu",
-			"maxPercentageMargin": "",
+			"maxPercentageMargin": "Kenar boşluğunu görünümün bu yüzdesiyle sınırla",
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
 			"globalZoomSlide": "Global yakınlaştırma (Slayt okuma modu)",
-			"startWithPrevZoom": "",
-			"resetZoomButtonToPrevZoom": "",
+			"startWithPrevZoom": "Önceki yakınlaştırma düzeyiyle okumaya başla",
+			"resetZoomButtonToPrevZoom": "Sıfırlama yakınlaştırma düğmesini orijinal boyut yerine önceki yakınlaştırma düzeyini geri yükleyecek şekilde ayarla",
 			"moveZoomWithMouse": "Fareyi kullanarak yakınlaşmış görüntüyü hareket ettir (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",
 			"scrollWithMouse": "Ekranın kenarları boyunca fareyi hareket ettirerek kaydır (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",
 			"goNextPrevChapterWithScroll": "Fare kaydırması ile sonraki/önceki bölüme git (Dikey okuma modu)",
 			"turnPagesWithMouseWheel": "Fare tekerleği ile sayfaları çevir (Yalnızca Ctrl tuşu basılıyken yakınlaştırır)",
-			"autodetectWebtoon": "",
-			"disableThumbnails": "",
-			"sensitivityInZoom": "",
+			"autodetectWebtoon": "Webtoonı otomatik algıla",
+			"disableThumbnails": "Küçük görselleri devre dışı bırak (Dosya adlarını göster)",
+			"sensitivityInZoom": "Yakınlaştırma hassasiyeti",
 			"mouseWheelSensitivityInZoom": "Yakınlaştırma sırasında fare tekerleği hassasiyeti",
-			"zoomMoveStep": "",
-			"scrollMovePercent": "",
-			"scrollMovePercentInVerticalMode": "",
+			"zoomMoveStep": "Yakınlaştırma kaydırma mesafesi",
+			"scrollMovePercent": "Kaydırma hareket yüzdesi (Webtoon modu)",
+			"scrollMovePercentInVerticalMode": "Dikey okuma modunda yüzde tabanlı kaydırma kullan",
 			"rotateHorizontalsAnticlockwise": "Yatay resimleri döndürürken saat yönünün tersine çevir",
 			"startReadingInFullScreen": "Okumaya her zaman tam ekranda başla",
 			"trackingAtTheEnd": "Sadece bölüm/cilt sonlarını takip et",
-			"trackingAutoPrompt": "",
-			"trackingAutoPromptFavorites": "",
-			"discordRcp": "",
-			"showBarsOnClick": "",
-			"showBarsDelay": ""
+			"trackingAutoPrompt": "Takip için otomatik sor",
+			"trackingAutoPromptFavorites": "Takip için otomatik sor (Yalnızca favori siteler)",
+			"discordRcp": "Discord Rich Presence",
+			"showBarsOnClick": "Alana tıklandığında çubukları göster",
+			"showBarsDelay": "Çubukların gecikmeli gösterilmesi"
 		},
 		"imageInterpolation": {
 			"main": "Resim enterpolasyonu",
@@ -386,14 +386,14 @@
 			"upscalingDescription": "Bu yöntem yalnızca resim çözünürlüğünün büyütülmesi gerektiğinde kullanılacaktır, enterpolasyon yöntemi PDF, EPUB veya animasyonlu resimlere uygulanmaz. Uyarı: Keskinliği artıran algoritmalar yavaş olabilir"
 		},
 		"preload": {
-			"main": "",
-			"imagesToPreload": "",
-			"imagesToPreloadDescription": ""
+			"main": "Ön yükleme",
+			"imagesToPreload": "Ön yüklenecek görsel sayısı",
+			"imagesToPreloadDescription": "Görseller ileride hazırlanabilsin diye önceden işlenir (Enterpolasyon ve AI)"
 		},
 		"ai": {
-			"main": "",
-			"customModelsFolder": "",
-			"customModelsFolderDescription": ""
+			"main": "AI",
+			"customModelsFolder": "Özel modeller klasörü",
+			"customModelsFolderDescription": "Özel AI modellerinin saklandığı klasör. Bu klasördeki modeller OpenComic ile gelen modellerle birlikte kullanılabilir. {{{linkStart}}}belgelere{{{linkEnd}}} bakın"
 		},
 		"colorProfile": {
 			"main": "Renk profili",
@@ -433,16 +433,16 @@
 				"continueReadingOrFirstPage": "Okumaya devam et veya ilk sayfayı aç"
 			},
 			"useTheFirstImageAsPoster": "İlk resmi poster olarak kullan (Dosyanın posteri yoksa)",
-			"useTheFirstImageAsPosterInParentFolders": "",
+			"useTheFirstImageAsPosterInParentFolders": "Üst klasörler için ilk görseli poster olarak kullan (Yalnızca henüz ayarlanmamışsa)",
 			"showFullPathLibrary": "Kütüphane çizgi romanlarını açarken tam dizini göster",
 			"showFullPathOpened": "Bir dosya veya klasör açarken tam dizini göster",
 			"showLibraryPath": "Kütüphane, favoriler, etiketler vb.'yi başlık dizininde ek olarak göster",
-			"showFileExtension": "",
-			"switchToNewTab": "",
-			"openFilesInNewTab": "",
-			"openFilesInNewWindow": "",
+			"showFileExtension": "Dosya listesinde dosya uzantısını göster",
+			"switchToNewTab": "Yeni bir sekme açıldığında hemen ona geç",
+			"openFilesInNewTab": "Dosyaları yeni sekmede aç (Yalnızca OpenComic dışından açılan dosyalar için geçerlidir)",
+			"openFilesInNewWindow": "Dosyaları yeni pencerede aç (Yalnızca OpenComic dışından açılan dosyalar için geçerlidir)",
 			"recentlyOpenedItems": "Son açılanlarda kaydedilecek öğe sayısı",
-			"recentWindows": ""
+			"recentWindows": "Kaydedilecek son pencere sayısı"
 		},
 		"saveImages": {
 			"main": "Resimleri kaydet",
@@ -453,15 +453,15 @@
 		"startupBehavior": {
 			"main": "Başlangıç davranışı",
 			"startInFullScreen": "Tam ekranda başlat",
-			"restoreTabsFromLastSession": "",
-			"showAlwaysTabsBar": "",
+			"restoreTabsFromLastSession": "Son oturumdaki sekmeleri geri yükle",
+			"showAlwaysTabsBar": "Sekme çubuğunu her zaman göster",
 			"startInContinueReading": "Direkt son okunandan başlat",
 			"startOnlyFromLibrary": "Yalnızca son okuma kütüphaneden ise",
 			"startOnStartup": "Sistem başlangıçta başlat"
 		},
 		"theme": {
 			"systemNightMode": "İşletim sisteminin aydınlık/karanlık moduna uyum sağla",
-			"lightModeBlackBackgroundOnReading": "",
+			"lightModeBlackBackgroundOnReading": "Aydınlık modda okuma sırasında siyah arka plan göster",
 			"nightModeBlackBackground": "Gece modunda arka planı siyah göster",
 			"nightModeWhiteBlankPage": "Gece modunda boş sayfaları beyaz göster",
 			"colors": {
@@ -471,37 +471,37 @@
 				"yellow": "Sarı"
 			},
 			"customThemes": {
-				"main": "",
-				"description": "",
-				"noThemes": "",
-				"add": "",
-				"delete": "",
-				"confirmDelete": ""
+				"main": "Özel temalar",
+				"description": "Bir css dosyası seçerek özel tema ekleyin; dosya içe aktarma ifadeleri içerebilir, ayrıntılar {{{linkStart}}}belgelerde{{{linkEnd}}}",
+				"noThemes": "Özel tema yok",
+				"add": "Özel tema ekle",
+				"delete": "Özel temayı sil",
+				"confirmDelete": "Bu özel temayı silmek istediğinize emin misiniz?"
 			},
 			"communityThemes": {
-				"main": "",
-				"contribute": ""
+				"main": "Topluluk temaları",
+				"contribute": "Tema katkıda bulun"
 			}
 		},
 		"releases": {
 			"main": "Yeni sürümleri kontrol et",
 			"checkReleases": "OpenComic başlatılırken yeni bir sürüm olup olmadığını kontrol et",
 			"checkPreReleases": "Ön izlenim sürümlerini göster (beta/alpha sürümleri)",
-			"checkNightlyReleases": ""
+			"checkNightlyReleases": "Nightly sürümlerini göster"
 		},
 		"macros": {
-			"main": "",
-			"add": "",
-			"addAction": "",
-			"empty": "",
-			"emptyActions": "",
-			"name": "",
-			"toggleMode": "",
-			"targetState": "",
-			"delay": "",
-			"description": "",
-			"deleteMacro": "",
-			"confirmDelete": ""
+			"main": "Makrolar",
+			"add": "Makro ekle",
+			"addAction": "Eylem ekle",
+			"empty": "Makro yok",
+			"emptyActions": "Eylem yok",
+			"name": "Makro adı",
+			"toggleMode": "Değiştirici mod",
+			"targetState": "Hedef durum",
+			"delay": "Eylem gecikmesi",
+			"description": "Makrolarla, eylemler arasındaki gecikmeler dahil tek bir kısayolla birden fazla eylemi tetikleyebilirsiniz",
+			"deleteMacro": "Makroyu sil",
+			"confirmDelete": "Bu makroyu silmek istediğinize emin misiniz?"
 		},
 		"shortcuts": {
 			"main": "Kısayollar",
@@ -526,30 +526,30 @@
 			"gamepad1": "Düğme 1",
 			"gamepad2": "Düğme 2",
 			"tabs": {
-				"main": "",
-				"goNext": "",
-				"goPrev": "",
-				"goTo1": "",
-				"goTo2": "",
-				"goTo3": "",
-				"goTo4": "",
-				"goTo5": "",
-				"goTo6": "",
-				"goTo7": "",
-				"goTo8": "",
-				"goTo9": "",
-				"goToLast": "",
-				"new": "",
-				"close": "",
-				"reopenClosed": ""
+				"main": "Sekmeler",
+				"goNext": "Sonraki sekmeye git",
+				"goPrev": "Önceki sekmeye git",
+				"goTo1": "1. sekmeye git",
+				"goTo2": "2. sekmeye git",
+				"goTo3": "3. sekmeye git",
+				"goTo4": "4. sekmeye git",
+				"goTo5": "5. sekmeye git",
+				"goTo6": "6. sekmeye git",
+				"goTo7": "7. sekmeye git",
+				"goTo8": "8. sekmeye git",
+				"goTo9": "9. sekmeye git",
+				"goToLast": "Son sekmeye git",
+				"new": "Yeni sekme aç",
+				"close": "Geçerli sekmeyi kapat",
+				"reopenClosed": "Kapatılan sekmeyi yeniden aç"
 			}
 		},
 		"tapZones": {
 			"main": "Dokunma bölgeleri",
-			"disable": "",
-			"middleClickAutoScrollInAllTapZones": "",
-			"middleClickAutoScrollInCenterTapZone": "",
-			"invertInManga": "",
+			"disable": "Dokunma bölgelerini devre dışı bırak",
+			"middleClickAutoScrollInAllTapZones": "Tüm bölgelerde orta tıklamayla otomatik kaydır (Dikey okuma)",
+			"middleClickAutoScrollInCenterTapZone": "Orta bölgede orta tıklamayla otomatik kaydır (Dikey okuma)",
+			"invertInManga": "Manga okumasında dokunma bölgelerini ters çevir",
 			"leftClick": "Sol tıklama",
 			"rightClick": "Sağ tıklama",
 			"middleClick": "Orta tıklama"
@@ -579,7 +579,7 @@
 		},
 		"storage": {
 			"main": "Depolama",
-			"useCustomCacheAndTmpFolder": "",
+			"useCustomCacheAndTmpFolder": "Önbellek ve geçici dosyalar için özel klasör kullan (Mevcut dosyalar yeni konuma kopyalanır)",
 			"cache": "Önbellek",
 			"cacheDescription": "Küçük resimler ve sıkıştırılmış dosyaların dizini burada saklanır, çok yer kaplamadığı veya hata yaşanmadığı sürece temizlenmesi önerilmez",
 			"cacheMaxSize": "Maksimum önbellek boyutu",
@@ -603,14 +603,14 @@
 			"openFolder": "Klasör aç",
 			"addFile": "Dosya ekle",
 			"addFolder": "Klasör ekle",
-			"recentWindows": "",
-			"tabsNum": "",
+			"recentWindows": "Son pencereler",
+			"tabsNum": "{{num}} sekme",
 			"quit": "Çıkış"
 		},
 		"view": {
 			"main": "Görünüm",
 			"resetZoom": "Yakınlaştırmayı sıfırla",
-			"prevZoom": "",
+			"prevZoom": "Önceki yakınlaştırma",
 			"originalSize": "Orijinal boyut",
 			"zoomIn": "Yakınlaştır",
 			"zoomOut": "Uzaklaştır",
@@ -632,26 +632,26 @@
 			"toggleDevTools": "DevTools aç/kapat"
 		},
 		"window": {
-			"main": "",
-			"newTab": "",
-			"newWindow": ""
+			"main": "Pencere",
+			"newTab": "Yeni sekme",
+			"newWindow": "Yeni pencere"
 		},
 		"help": {
 			"main": "Yardım",
 			"about": "OpenComic Hakkında",
-			"guides": "",
+			"guides": "Kılavuzlar",
 			"funding": "Bağış!",
 			"bug": "Bir hata bildir"
 		}
 	},
 	"dialog": {
 		"auth": {
-			"loginTo": "",
-			"filePass": "",
-			"rememberPass": "",
-			"manualLogin": "",
-			"sessionExpired": "",
-			"loginAgain": ""
+			"loginTo": "{{siteName}} için oturum aç",
+			"filePass": "Dosya bir parola istiyor",
+			"rememberPass": "Parolayı hatırla",
+			"manualLogin": "Elle oturum aç",
+			"sessionExpired": "{{siteName}} oturumu sona erdi",
+			"loginAgain": "{{siteName}} oturumuna yeniden giriş yapmak istiyor musunuz?"
 		},
 		"tracking": {
 			"getTokenHeader": "{{siteName}}: token ile giriş yapın",
@@ -666,7 +666,7 @@
 			"setChapterNumber": "Bölüme kadar işaretle",
 			"setVolumeNumber": "Cilte kadar işaretle",
 			"activate": "Okuma takibini etkinleştir",
-			"wantToTrack": ""
+			"wantToTrack": "Takip etmek istiyor musunuz?"
 		},
 		"pages": {
 			"readingPresetNewHeader": "Yeni ön ayar oluştur",
@@ -692,7 +692,7 @@
 			"add": "Katalog ekle",
 			"delete": "Katalog sil",
 			"confirmDelete": "Bu kataloğu silmek istediğinizden emin misiniz?",
-			"downloadAuto": "",
+			"downloadAuto": "OPDS katalogundan dosyaları otomatik indir",
 			"showOnLeft": "Navigasyon çekmecesinde göster",
 			"downloadTitle": "OPDS klasörü",
 			"downloadDescription": "OPDS aracılığıyla indirilen dosyaların kaydedileceği klasör",
@@ -763,7 +763,7 @@
 				"creatorTool": "Oluşturucu araç",
 				"notes": "Notlar",
 				"GTIN": "GTIN",
-				"ISBN": ""
+				"ISBN": "ISBN"
 			}
 		},
 		"requestFileAccess": {
@@ -772,7 +772,7 @@
 		},
 		"release": {
 			"title": "Yeni sürüm mevcut: <b>{{releaseName}}</b>",
-			"titleNightly": "",
+			"titleNightly": "Yeni nightly sürüm mevcut <b>{{releaseName}}</b>",
 			"body": "Yeni değişiklikleri {{{linkStart}}}sürüm sayfasından{{{linkEnd}}} görebilirsiniz"
 		}
 	},
@@ -781,13 +781,13 @@
 		"ok": "Tamam",
 		"on": "Açık",
 		"off": "Kapalı",
-		"yes": "",
-		"no": "",
-		"edit": "",
+		"yes": "Evet",
+		"no": "Hayır",
+		"edit": "Düzenle",
 		"save": "Kaydet",
 		"undo": "Geri al",
 		"dismiss": "Kapat",
-		"delete": "",
+		"delete": "Sil",
 		"remove": "Kaldır",
 		"download": "İndir",
 		"buy": "Satın al",
@@ -798,7 +798,7 @@
 		"change": "Değiştir",
 		"apply": "Uygula",
 		"close": "Kapat",
-		"login": ""
+		"login": "Giriş yap"
 	},
 	"error": {
 		"uncompress": {
