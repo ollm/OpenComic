@@ -4986,6 +4986,13 @@ function pointermove(event)
 		}
 		else if(zoomMoveData.active && !(event instanceof TouchEvent))
 		{
+			if(typeof event.buttons === 'number' && (event.buttons & 1) === 0)
+			{
+				dragZoomEnd();
+				dom.query('body').removeClass('dragging');
+				return;
+			}
+
 			event.preventDefault();
 
 			let x = pageX - zoomMoveData.x;
@@ -5754,7 +5761,7 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 	app.event(window, 'pointermove touchmove', pointermove);
 	app.event(document, 'pointerleave', pointerleave);
 
-	$(window).on('mouseup touchend', function(e) {
+	$(window).on('mouseup pointerup pointercancel blur touchend', function(e) {
 
 		if(e.originalEvent instanceof TouchEvent)
 		{
