@@ -1348,6 +1348,16 @@ function applyScale(animation = true, scale = 1, center = false, zoomOut = false
 
 	settings.set('readingStartPrevZoom', scale);
 
+	if(config.readingStartWithPrevZoomPerFile && dom?.history?.mainPath)
+	{
+		const key = relative.path(dom.history.mainPath);
+
+		if(scale === 1 && !config.readingStartWithPrevZoom)
+			storage.deleteKey('readingPerFileZoom', key);
+		else
+			storage.setKey('readingPerFileZoom', key, scale);
+	}
+
 	let animationDurationS = ((animation) ? _config.readingViewSpeed : 0);
 	let applyScaleEnd = false;
 
@@ -1948,10 +1958,27 @@ function resetZoomOrButtonConfig(animation = true, apply = true, center = true)
 
 function startWithPrevZoom(animation = true, apply = true, center = true)
 {
-	if(!config.readingStartWithPrevZoom || restoringTabState || config.readingStartPrevZoom === 1)
+	if(restoringTabState)
 		return;
 
-	const scale = config.readingStartPrevZoom;
+	let scale = 1;
+
+	if(config.readingStartWithPrevZoomPerFile && dom?.history?.mainPath)
+	{
+		const savedFileScale = storage.getKey('readingPerFileZoom', relative.path(dom.history.mainPath));
+
+		if(typeof savedFileScale === 'number')
+			scale = savedFileScale;
+		else if(config.readingStartWithPrevZoom)
+			scale = config.readingStartPrevZoom;
+	}
+	else if(config.readingStartWithPrevZoom)
+	{
+		scale = config.readingStartPrevZoom;
+	}
+
+	if(!scale || scale === 1)
+		return;
 
 	applyScale(false, scale, true, (scale < 1) ? true : false);
 	currentScale = scale;
