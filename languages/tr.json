@@ -20,7 +20,7 @@
 			"lastAdd": "Son eklenen",
 			"lastReading": "Son okunan",
 			"lastOpened": "Son açılan",
-			"lastModified": "Son değiştirme",
+			"lastModified": "Son değiştirilen",
 			"shuffle": "Karıştır",
 			"foldersFirst": "Önce klasörler",
 			"compressedFirst": "Önce sıkıştırılmış dosyalar",
@@ -31,14 +31,14 @@
 			"module": "Izgara",
 			"list": "Liste",
 			"moduleSize": "Izgara boyutu",
-			"fadeCompleted": "Tamamlananları soldur",
+			"fadeCompleted": "Tamamlananları soluklaştır",
 			"progressBar": "İlerleme çubuğunu göster",
 			"progressPages": "Sayfaları göster",
 			"progressPercent": "Yüzdeyi göster"
 		},
 		"filter": {
 			"onlyRoot": "Yalnızca kök klasörlerden",
-			"requireAllLabels": "Tüm seçili etiketleri gerektir"
+			"requireAllLabels": "Seçilen tüm etiketleri zorunlu kıl"
 		},
 		"contextMenu": {
 			"undo": "Geri al",
@@ -76,7 +76,7 @@
 			"saveImagesMessage": "Görseller başarıyla kaydedildi",
 			"saveImageMessage": "Görsel başarıyla kaydedildi",
 			"saveImagesProgress": "Görseller kaydediliyor",
-			"preprocessImagesWithAI": "Görselleri AI ile ön işleme tabi tut",
+			"preprocessImagesWithAI": "Görselleri AI ile ön işle",
 			"preprocessImagesWithAINotConfigured": "Seçili dosyalar için AI yapılandırılmamış",
 			"preprocessImagesWithAIProgress": "Görseller AI ile ön işleniyor",
 			"copyImage": "Görseli panoya kopyala",
@@ -167,7 +167,7 @@
 			"rotateHorizontals": "Yatay sayfaları döndür",
 			"rotateLeft": "Sola döndür",
 			"rotateRight": "Sağa döndür",
-			"rotateUpsideDown": "Ters çevir",
+			"rotateUpsideDown": "Baş aşağı döndür",
 			"forceSinglePage": "Her zaman sadece tek sayfa göster",
 			"margin": "Kenar boşluğu",
 			"marginHorizontal": "Yatay kenar boşluğu",
@@ -243,18 +243,18 @@
 			"background": "Arka plan",
 			"perspective": "Perspektif",
 			"angle": "Açı",
-			"aiArtifactRemoval": "AI eser temizleme",
+			"aiArtifactRemoval": "AI artefakt temizleme",
 			"aiDescreen": "AI descreen",
 			"aiUpscale": "AI büyütme",
 			"aiModel": "Model",
-			"aiKeepBigHalftone": "Büyük yarım tonları koru",
+			"aiKeepBigHalftone": "Büyük yarı tonları koru",
 			"downloadingAiModel": "AI modeli indiriliyor",
 			"maxMegapixels": "Maksimum giriş görseli çözünürlüğü (Megapiksel)",
 			"openComicModels": "OpenComic AI Modelleri",
 			"customModels": "Özel Modeller",
 			"emptyCustomModels": "Özel model yok",
 			"otherModels": "Diğer Modeller",
-			"autoScale": "Otomatik ölçekle",
+			"autoScale": "Otomatik ölçeklendirme",
 			"scale": "Ölçek",
 			"noiseReduction": "Gürültü azaltma",
 			"extractDocumentImages": "Belge görsellerini çıkar"
@@ -355,13 +355,13 @@
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
 			"globalZoomSlide": "Global yakınlaştırma (Slayt okuma modu)",
 			"startWithPrevZoom": "Önceki yakınlaştırma düzeyiyle okumaya başla",
-			"resetZoomButtonToPrevZoom": "Sıfırlama yakınlaştırma düğmesini orijinal boyut yerine önceki yakınlaştırma düzeyini geri yükleyecek şekilde ayarla",
+			"resetZoomButtonToPrevZoom": "Yakınlaştırmayı sıfırla düğmesi, orijinal boyut yerine önceki yakınlaştırma düzeyini geri yüklesin",
 			"moveZoomWithMouse": "Fareyi kullanarak yakınlaşmış görüntüyü hareket ettir (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",
 			"scrollWithMouse": "Ekranın kenarları boyunca fareyi hareket ettirerek kaydır (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",
 			"goNextPrevChapterWithScroll": "Fare kaydırması ile sonraki/önceki bölüme git (Dikey okuma modu)",
 			"turnPagesWithMouseWheel": "Fare tekerleği ile sayfaları çevir (Yalnızca Ctrl tuşu basılıyken yakınlaştırır)",
-			"autodetectWebtoon": "Webtoonı otomatik algıla",
-			"disableThumbnails": "Küçük görselleri devre dışı bırak (Dosya adlarını göster)",
+			"autodetectWebtoon": "Webtoon'u otomatik algıla",
+			"disableThumbnails": "Küçük resimleri devre dışı bırak (Dosya adlarını göster)",
 			"sensitivityInZoom": "Yakınlaştırma hassasiyeti",
 			"mouseWheelSensitivityInZoom": "Yakınlaştırma sırasında fare tekerleği hassasiyeti",
 			"zoomMoveStep": "Yakınlaştırma kaydırma mesafesi",
@@ -374,7 +374,7 @@
 			"trackingAutoPromptFavorites": "Takip için otomatik sor (Yalnızca favori siteler)",
 			"discordRcp": "Discord Rich Presence",
 			"showBarsOnClick": "Alana tıklandığında çubukları göster",
-			"showBarsDelay": "Çubukların gecikmeli gösterilmesi"
+			"showBarsDelay": "Çubukları gösterme gecikmesi"
 		},
 		"imageInterpolation": {
 			"main": "Resim enterpolasyonu",
@@ -388,12 +388,12 @@
 		"preload": {
 			"main": "Ön yükleme",
 			"imagesToPreload": "Ön yüklenecek görsel sayısı",
-			"imagesToPreloadDescription": "Görseller ileride hazırlanabilsin diye önceden işlenir (Enterpolasyon ve AI)"
+			"imagesToPreloadDescription": "Görseller önceden işlenir, böylece ileri giderken hazır olur (Enterpolasyon ve AI)"
 		},
 		"ai": {
 			"main": "AI",
 			"customModelsFolder": "Özel modeller klasörü",
-			"customModelsFolderDescription": "Özel AI modellerinin saklandığı klasör. Bu klasördeki modeller OpenComic ile gelen modellerle birlikte kullanılabilir. {{{linkStart}}}belgelere{{{linkEnd}}} bakın"
+			"customModelsFolderDescription": "Özel AI modellerinin saklandığı klasör. Bu klasördeki modeller OpenComic ile gelen modellerle birlikte kullanılabilir. Ayrıntılar için {{{linkStart}}}belgelere{{{linkEnd}}} bakın"
 		},
 		"colorProfile": {
 			"main": "Renk profili",
@@ -480,7 +480,7 @@
 			},
 			"communityThemes": {
 				"main": "Topluluk temaları",
-				"contribute": "Tema katkıda bulun"
+				"contribute": "Bir tema ile katkıda bulun"
 			}
 		},
 		"releases": {
@@ -496,7 +496,7 @@
 			"empty": "Makro yok",
 			"emptyActions": "Eylem yok",
 			"name": "Makro adı",
-			"toggleMode": "Değiştirici mod",
+			"toggleMode": "Aç/kapat modu",
 			"targetState": "Hedef durum",
 			"delay": "Eylem gecikmesi",
 			"description": "Makrolarla, eylemler arasındaki gecikmeler dahil tek bir kısayolla birden fazla eylemi tetikleyebilirsiniz",
@@ -647,11 +647,11 @@
 	"dialog": {
 		"auth": {
 			"loginTo": "{{siteName}} için oturum aç",
-			"filePass": "Dosya bir parola istiyor",
+			"filePass": "Dosya parola gerektiriyor",
 			"rememberPass": "Parolayı hatırla",
 			"manualLogin": "Elle oturum aç",
 			"sessionExpired": "{{siteName}} oturumu sona erdi",
-			"loginAgain": "{{siteName}} oturumuna yeniden giriş yapmak istiyor musunuz?"
+			"loginAgain": "{{siteName}} oturumunu yeniden açmak istiyor musunuz?"
 		},
 		"tracking": {
 			"getTokenHeader": "{{siteName}}: token ile giriş yapın",
