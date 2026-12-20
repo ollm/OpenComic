@@ -33,7 +33,7 @@ OpenComic has translations into 23 languages.
 
 Translate by [محمد أبو عويمر](https://github.com/vic2pal)
 
-`70.5% | Remain 199 | Translated 476`
+`70.4% | Remain 200 | Translated 476`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/ar.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/ar.svg" /></a>
 
@@ -57,7 +57,7 @@ Translate by [Oleguer Llopart](https://github.com/ollm)
 
 Translate by [Matyáš Caras](https://github.com/hernikplays)
 
-`17.9% | Remain 554 | Translated 121`
+`17.9% | Remain 555 | Translated 121`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/cs.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/cs.svg" /></a>
 
@@ -69,7 +69,7 @@ Translate by [Matyáš Caras](https://github.com/hernikplays)
 
 Translate by [Hernesto Sanchez](https://github.com/herrsunchess), [Mett-mit-Zwiebel](https://github.com/Mett-mit-Zwiebel), and [Markus K.](https://github.com/mMuck)
 
-`90.8% | Remain 62 | Translated 613`
+`90.7% | Remain 63 | Translated 613`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/de.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/de.svg" /></a>
 
@@ -105,7 +105,7 @@ Translate by [Oleguer Llopart](https://github.com/ollm)
 
 Translate by [MjavadH](https://github.com/MjavadH)
 
-`82.2% | Remain 120 | Translated 555`
+`82.1% | Remain 121 | Translated 555`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/fa.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/fa.svg" /></a>
 
@@ -117,7 +117,7 @@ Translate by [MjavadH](https://github.com/MjavadH)
 
 Translate by [Nikwok](https://github.com/nikwok) and [Loocist23](https://github.com/Loocist23/)
 
-`81.6% | Remain 124 | Translated 551`
+`81.5% | Remain 125 | Translated 551`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/fr.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/fr.svg" /></a>
 
@@ -129,7 +129,7 @@ Translate by [Nikwok](https://github.com/nikwok) and [Loocist23](https://github.
 
 Translate by [Tóth Róbert](https://github.com/Nekomajin42)
 
-`16% | Remain 567 | Translated 108`
+`16% | Remain 568 | Translated 108`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/hu.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/hu.svg" /></a>
 
@@ -141,7 +141,7 @@ Translate by [Tóth Róbert](https://github.com/Nekomajin42)
 
 Translate by [Faturahman Alfareza](https://alfareza.my.id)
 
-`99.1% | Remain 6 | Translated 669`
+`99% | Remain 7 | Translated 669`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/id.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/id.svg" /></a>
 
@@ -153,7 +153,7 @@ Translate by [Faturahman Alfareza](https://alfareza.my.id)
 
 Translate by [Albano Battistella](https://www.zorinos.com), [Matteo Orlando](https://github.com/teor0), and [Simone Governatori](https://github.com/soggow)
 
-`62.5% | Remain 253 | Translated 422`
+`62.4% | Remain 254 | Translated 422`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/it.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/it.svg" /></a>
 
@@ -165,7 +165,7 @@ Translate by [Albano Battistella](https://www.zorinos.com), [Matteo Orlando](htt
 
 Translate by [Yasuyuki Takeo](https://github.com/yasuflatland-lf) and [wany-oh](https://github.com/wany-oh)
 
-`84.1% | Remain 107 | Translated 568`
+`84% | Remain 108 | Translated 568`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/ja.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/ja.svg" /></a>
 
@@ -177,7 +177,7 @@ Translate by [Yasuyuki Takeo](https://github.com/yasuflatland-lf) and [wany-oh](
 
 Translate by [Guaseon](https://github.com/guaseon) and [moroccansunset-ux](https://github.com/moroccansunset-ux)
 
-`71.9% | Remain 190 | Translated 485`
+`71.7% | Remain 191 | Translated 485`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/ko.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/ko.svg" /></a>
 
@@ -189,7 +189,7 @@ Translate by [Guaseon](https://github.com/guaseon) and [moroccansunset-ux](https
 
 Translate by [zafchiel](https://github.com/zafchiel)
 
-`73.9% | Remain 176 | Translated 499`
+`73.8% | Remain 177 | Translated 499`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/pl.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/pl.svg" /></a>
 
@@ -201,7 +201,7 @@ Translate by [zafchiel](https://github.com/zafchiel)
 
 Translate by [LoadSec](https://ggames.com.br) and [Lecca Linn](https://github.com/leccalinn)
 
-`69.6% | Remain 205 | Translated 470`
+`69.5% | Remain 206 | Translated 470`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/pt-br.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/pt-br.svg" /></a>
 
@@ -213,7 +213,7 @@ Translate by [LoadSec](https://ggames.com.br) and [Lecca Linn](https://github.co
 
 Translate by [vanja-san](https://github.com/vanja-san)
 
-`78.1% | Remain 148 | Translated 527`
+`78% | Remain 149 | Translated 527`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/ru.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/ru.svg" /></a>
 
@@ -225,7 +225,7 @@ Translate by [vanja-san](https://github.com/vanja-san)
 
 Translate by [Viktor Engkvist](https://github.com/PineappleSnackz)
 
-`45.3% | Remain 369 | Translated 306`
+`45.3% | Remain 370 | Translated 306`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/sv.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/sv.svg" /></a>
 
@@ -237,7 +237,7 @@ Translate by [Viktor Engkvist](https://github.com/PineappleSnackz)
 
 Translate by [Yutthaphon Inchaiya](https://github.com/SubMaRk)
 
-`100% | Remain 0 | Translated 675`
+`99.9% | Remain 1 | Translated 675`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/th.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/th.svg" /></a>
 
@@ -249,7 +249,7 @@ Translate by [Yutthaphon Inchaiya](https://github.com/SubMaRk)
 
 Translate by [seaque](https://github.com/seaque)
 
-`72.3% | Remain 187 | Translated 488`
+`72.2% | Remain 188 | Translated 488`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/tr.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/tr.svg" /></a>
 
@@ -261,7 +261,7 @@ Translate by [seaque](https://github.com/seaque)
 
 Translate by [Maksym Nedvyha (з використанням ШІ)](https://github.com/ImuS663)
 
-`99.4% | Remain 4 | Translated 671`
+`99.3% | Remain 5 | Translated 671`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/uk.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/uk.svg" /></a>
 
@@ -273,7 +273,7 @@ Translate by [Maksym Nedvyha (з використанням ШІ)](https://githu
 
 Translate by [Nguyen Do](https://github.com/catouberos)
 
-`44.7% | Remain 373 | Translated 302`
+`44.7% | Remain 374 | Translated 302`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/vi.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/vi.svg" /></a>
 
@@ -285,7 +285,7 @@ Translate by [Nguyen Do](https://github.com/catouberos)
 
 Translate by [無情天](https://github.com/kofzhanganguo)
 
-`100% | Remain 0 | Translated 675`
+`100% | Remain 0 | Translated 676`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/zh-hans.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/zh-hans.svg" /></a>
 
@@ -297,7 +297,7 @@ Translate by [無情天](https://github.com/kofzhanganguo)
 
 Translate by [珩](https://github.com/inkiron), [Sayoko123f](https://github.com/Sayoko123f), and [昇](https://github.com/love80312)
 
-`89.9% | Remain 68 | Translated 607`
+`89.8% | Remain 69 | Translated 607`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/zh-hant.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/zh-hant.svg" /></a>
 
