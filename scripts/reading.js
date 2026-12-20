@@ -1772,33 +1772,37 @@ function zoomOut(animation = true, center = false, delta = false)
 function zoomUp(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(0, delta, animation);
+	return zoomMove(0, delta, animation);
 }
 
 function zoomDown(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(0, -delta, animation);
+	return zoomMove(0, -delta, animation);
 }
 
 function zoomLeft(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(-delta, 0, animation);
+	return zoomMove(-delta, 0, animation);
 }
 
 function zoomRight(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	zoomMove(delta, 0, animation);
+	return zoomMove(delta, 0, animation);
 }
 
 function zoomMove(x = 0, y = 0, animation = false)
 {
-	if(!haveZoom) return;
+	if(!haveZoom) return false;
+
+	const prevY = scalePrevData.tranY;
 
 	dragZoom(x, y, animation);
 	dragZoomEnd(true);
+
+	return Math.abs(scalePrevData.tranY - prevY) > 0.5;
 }
 
 // If the image original size scale corresponds to the current scale, mark it as original size
