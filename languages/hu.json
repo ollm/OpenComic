@@ -355,6 +355,7 @@
 			"globalZoom": "",
 			"globalZoomSlide": "",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "",
 			"scrollWithMouse": "",

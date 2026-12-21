@@ -355,6 +355,7 @@
 			"globalZoom": "全局缩放而不是逐个图片（垂直阅读）",
 			"globalZoomSlide": "全局缩放而不是逐个图片（幻灯片阅读）",
 			"startWithPrevZoom": "从之前的缩放级别开始阅读",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "将“重置缩放”按钮设置为恢复至之前的缩放级别，而非还原为原始尺寸。",
 			"moveZoomWithMouse": "使用鼠标移动缩放（禁用通过拖放移动）",
 			"scrollWithMouse": "通过沿着屏幕边缘移动鼠标来滚动（禁用拖放滚动）",

@@ -355,6 +355,7 @@
 			"globalZoom": "Zoom global ao invés de imagem por imagem (Rolar)",
 			"globalZoomSlide": "Zoom global ao invés de imagem por imagem (Deslizar)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "Move o zoom usando o mouse (Desabilita mover por arrastar e soltar)",
 			"scrollWithMouse": "Rola movendo o cursor perto das bordas (Desabilita rolagem por arrastar e soltar)",

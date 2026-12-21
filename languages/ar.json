@@ -355,6 +355,7 @@
 			"globalZoom": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة العمودي)",
 			"globalZoomSlide": "التكبير العام بدل تكبير كل صورة على حدة (وضع القراءة الأفقي)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "تحريك التكبير عند تحريك الماوس (يتم تعطيل التصفح بالسحب والإفلات)",
 			"scrollWithMouse": "التصفح من خلال تحريك الماوس ناحية الحواف (يتم تعطيل التصفح بالسحب والإفلات)",

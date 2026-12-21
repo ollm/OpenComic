@@ -355,6 +355,7 @@
 			"globalZoom": "使用全域縮放，而非逐張圖片縮放（垂直閱覽）",
 			"globalZoomSlide": "使用全域縮放，而非逐張圖片縮放（滑動閱覽）",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "使用游標快速移動(停用拖放移動)",
 			"scrollWithMouse": "在螢幕中央垂直移動遊標時自動捲動（停用拖放捲動）",

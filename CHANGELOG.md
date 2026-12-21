@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ##### 🚀 New Features
 
 - Option to disable reversed navigation in manga mode [`67d9891`](https://github.com/ollm/OpenComic/commit/67d98912301c80ff71330be967c5ec13fe7b69a5)
+- Add opt-in per-file zoom persistence in storage [`c6b60f7`](https://github.com/ollm/OpenComic/commit/c6b60f74c609a3c1a54a6eec836bc1a1cc45d543)
 
 ##### 🐛 Bug Fixes
 
@@ -16,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Preserve opdsf/opdsfs scheme for OPDS acquisition links [`3867247`](https://github.com/ollm/OpenComic/commit/3867247631f412e548a0dee6f80e31495d93c7be)
 - Respect navigation and reading order when selecting folder posters [`abbc0a1`](https://github.com/ollm/OpenComic/commit/abbc0a1b47167be92874bb463e6f3fcb65abe53a)
 - Skip missing history entries without shadowing goBack and goForwards [`207b3ca`](https://github.com/ollm/OpenComic/commit/207b3ca456160a91e470d4c5065d47d77f81b394)
+- Cap sidebar thumbnail height at 180px for tall images [`6246d6d`](https://github.com/ollm/OpenComic/commit/6246d6df0606824a1ca255dc6fc7edc51b9cb26d)
+- Assign unique sequential filenames per image in multi-image EPUB chapters [`b6f90be`](https://github.com/ollm/OpenComic/commit/b6f90be8010d901a97c4d42d887cd02c7c3aba3f)
+- Prevent zoomed drag-to-pan from getting stuck on missed mouseup [`08b7489`](https://github.com/ollm/OpenComic/commit/08b74893c2f30c326455ab39b002e21755c0151f)
 
 ## [v2.0.1](https://github.com/ollm/OpenComic/releases/tag/v2.0.1) (07-12-2026)
 

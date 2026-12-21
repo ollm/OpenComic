@@ -355,6 +355,7 @@
 			"globalZoom": "画像ごとではなく全体的なズームを使用（縦スクロール）",
 			"globalZoomSlide": "画像ごとではなく全体的なズームを使用（スライド表示）",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "カーソル移動でズーム位置を移動（ドラッグ操作は無効化）",
 			"scrollWithMouse": "画面端でカーソルを移動してスクロール（ドラッグでのスクロールは無効化）",

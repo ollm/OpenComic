@@ -355,6 +355,7 @@
 			"globalZoom": "Perbesaran global alih-alih per gambar (Pembacaan vertikal)",
 			"globalZoomSlide": "Perbesaran global alih-alih per gambar (Pembacaan geser)",
 			"startWithPrevZoom": "Mulai membaca pada tingkat perbesaran sebelumnya",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "Atur tombol reset perbesaran untuk memulihkan tingkat perbesaran sebelumnya alih-alih ukuran asli",
 			"moveZoomWithMouse": "Geser perbesaran menggunakan kursor (Menonaktifkan penggeseran dengan seret dan lepas)",
 			"scrollWithMouse": "Gulir otomatis saat menggerakkan kursor secara vertikal di tengah layar (Menonaktifkan pengguliran seret dan lepas)",

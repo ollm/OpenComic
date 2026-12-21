@@ -355,6 +355,7 @@
 			"globalZoom": "Thu phóng chung thay cho từng ảnh một (Trình đọc dọc)",
 			"globalZoomSlide": "Thu phóng chung thay cho từng ảnh một (Trình đọc ngang)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "Thay đổi thu phóng với con trỏ (tắt di chuyển bằng đúp chuột)",
 			"scrollWithMouse": "Cuộn khi di chuyển con trỏ theo viền màn hình (tắt cuộn bằng đúp chuột)",

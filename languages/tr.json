@@ -355,6 +355,7 @@
 			"globalZoom": "Global yakınlaştırma ayarı (Dikey okuma modu)",
 			"globalZoomSlide": "Global yakınlaştırma (Slayt okuma modu)",
 			"startWithPrevZoom": "Önceki yakınlaştırma düzeyiyle okumaya başla",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "Yakınlaştırmayı sıfırla düğmesi, orijinal boyut yerine önceki yakınlaştırma düzeyini geri yüklesin",
 			"moveZoomWithMouse": "Fareyi kullanarak yakınlaşmış görüntüyü hareket ettir (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",
 			"scrollWithMouse": "Ekranın kenarları boyunca fareyi hareket ettirerek kaydır (Sürükle ve bırak ile sayfa çevirmeyi devre dışı bırakır)",

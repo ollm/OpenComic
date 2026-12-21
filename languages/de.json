@@ -355,6 +355,7 @@
 			"globalZoom": "Globaler Zoom statt Bild für Bild (Vertikales Lesen)",
 			"globalZoomSlide": "Globaler Zoom statt Bild für Bild (Slide-Lesen)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "Zoom mit dem Cursor bewegen (Deaktiviert das Verschieben per Drag & Drop)",
 			"scrollWithMouse": "Scrollen durch Bewegen des Cursors an den Bildschirmrändern (Deaktiviert das Scrollen per Drag & Drop)",

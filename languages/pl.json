@@ -355,6 +355,7 @@
 			"globalZoom": "Globalne powiększenie zamiast obrazu po obrazie (czytanie pionowe)",
 			"globalZoomSlide": "Globalne powiększenie zamiast obrazu po obrazie (czytnik slajdów)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "Przesuwaj powiększenie kursorem (wyłącza przesuwanie przez przeciągnij i upuść)",
 			"scrollWithMouse": "Przewijaj, przesuwając kursor wzdłuż krawędzi ekranu (wyłącza przewijanie przez przeciągnij i upuść)",

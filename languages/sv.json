@@ -355,6 +355,7 @@
 			"globalZoom": "Behåll zoomnivån vid sidbyte (vertikal bläddring)",
 			"globalZoomSlide": "Behåll zoomnivån vid sidbyte (horisontell bläddring)",
 			"startWithPrevZoom": "",
+			"startWithPrevZoomPerFile": "",
 			"resetZoomButtonToPrevZoom": "",
 			"moveZoomWithMouse": "Flytta zoom med hjälp av muspekare (inaktiverar flyttning med dra och släpp)",
 			"scrollWithMouse": "Bläddra genom att flytta muspekaren längs skärmens kanter (inaktiverar dra och släpp-rullning)",
