@@ -5449,6 +5449,7 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 					}],
 					endPromise,
 					endResolve,
+					endHandled: false,
 				};
 
 				content.stop(true);
@@ -5827,10 +5828,12 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 		if(haveZoom && zoomMoveData.active)
 			dragZoomEnd();
 		
-		if(readingDragScroll)
+		if(readingDragScroll && !readingDragScroll.endHandled)
 		{
 			if(readingDragScroll.start)
 			{
+				readingDragScroll.endHandled = true;
+
 				var first = readingDragScroll.speed[0];
 				var last = readingDragScroll.speed[readingDragScroll.speed.length-1];
 
