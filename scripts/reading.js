@@ -690,9 +690,19 @@ function goToChapterProgress(chapterIndex, chapterProgress, animation = true)
 	}
 }
 
+let zoomVerticalPageTurnST = false, zoomVerticalPageTurnDirection = null;
+
+function resetZoomVerticalPageTurn()
+{
+	if(zoomVerticalPageTurnST) clearTimeout(zoomVerticalPageTurnST);
+	zoomVerticalPageTurnST = false;
+	zoomVerticalPageTurnDirection = null;
+}
+
 //Go to the next comic page
 function goNext()
 {
+	resetZoomVerticalPageTurn();
 	progress.activeSave();
 
 	if(readingViewIs('panels'))
@@ -731,6 +741,7 @@ function goNext()
 //Go to the previous comic page
 function goPrevious()
 {
+	resetZoomVerticalPageTurn();
 	progress.activeSave();
 
 	if(readingViewIs('panels'))
@@ -1733,6 +1744,7 @@ function zoomIn(animation = true, center = false, delta = false)
 	if(zoomMoveData.active)
 		return;
 
+	resetZoomVerticalPageTurn();
 	panels.removeAllMasks(true);
 
 	if(delta) // From MouseWheel event
@@ -1754,6 +1766,7 @@ function zoomOut(animation = true, center = false, delta = false)
 	if(zoomMoveData.active)
 		return;
 
+	resetZoomVerticalPageTurn();
 	panels.removeAllMasks(true);
 
 	if(delta) // From MouseWheel event
@@ -1769,16 +1782,52 @@ function zoomOut(animation = true, center = false, delta = false)
 	applyScale(animation, currentScale, center, true);
 }
 
+function zoomMoveVertical(direction, delta, animation)
+{
+	const isUp = direction === 'up';
+	const moved = zoomMove(0, isUp ? delta : -delta, animation);
+
+	if(moved)
+	{
+		resetZoomVerticalPageTurn();
+		return true;
+	}
+
+	if(!haveZoom)
+	{
+		resetZoomVerticalPageTurn();
+		return false;
+	}
+
+	if(zoomVerticalPageTurnDirection === direction && !zoomVerticalPageTurnST)
+	{
+		resetZoomVerticalPageTurn();
+
+		if(isUp)
+			goPrevious();
+		else
+			goNext();
+	}
+	else if(zoomVerticalPageTurnDirection !== direction)
+	{
+		resetZoomVerticalPageTurn();
+		zoomVerticalPageTurnDirection = direction;
+		zoomVerticalPageTurnST = setTimeout(function(){zoomVerticalPageTurnST = false}, 500);
+	}
+
+	return false;
+}
+
 function zoomUp(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	return zoomMove(0, delta, animation);
+	return zoomMoveVertical('up', delta, animation);
 }
 
 function zoomDown(delta = config.zoomMoveStep, animation = false)
 {
 	panels.removeAllMasks(true);
-	return zoomMove(0, -delta, animation);
+	return zoomMoveVertical('down', delta, animation);
 }
 
 function zoomLeft(delta = config.zoomMoveStep, animation = false)

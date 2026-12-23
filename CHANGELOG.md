@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Option to disable reversed navigation in manga mode [`67d9891`](https://github.com/ollm/OpenComic/commit/67d98912301c80ff71330be967c5ec13fe7b69a5)
 - Add opt-in per-file zoom persistence in storage [`c6b60f7`](https://github.com/ollm/OpenComic/commit/c6b60f74c609a3c1a54a6eec836bc1a1cc45d543)
+- Add page turning at zoomed image edges
 
 ##### 🐛 Bug Fixes
 
