@@ -30,29 +30,6 @@ class MouseWheel
 		if(!alt && !cmd && !ctrl && !shift && reading.readingViewIs('scroll'))
 			keepScrollEvent = true;
 
-		if(!alt && !cmd && !ctrl && !shift && !keepScrollEvent && (up || down) && typeof reading !== 'undefined' && reading.isLoaded && reading.isLoaded() && reading.haveZoom && reading.haveZoom())
-		{
-			const onImage = !!(event.target && event.target.closest && event.target.closest('oc-img, img, canvas, picture'));
-
-			if(onImage)
-			{
-				const delta = Math.max(120, Math.abs(event.deltaY) * 1.5);
-				const moved = up ? reading.zoomUp(delta, true) : reading.zoomDown(delta, true);
-
-				if(!moved)
-				{
-					if(up)
-						reading.goPrev();
-					else
-						reading.goNext();
-				}
-
-				event.preventDefault();
-				event.stopImmediatePropagation();
-				return;
-			}
-		}
-
 		for(let i = 0, length = this.shortcuts.length; i < length; i++)
 		{
 			const shortcut = this.shortcuts[i];
