@@ -5883,9 +5883,17 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 								}
 							}
 						}
-						else if(touchevents.type == 'zoom' && touchevents.scale)
+						else if(touchevents.type == 'zoom')
 						{
-							currentScale = touchevents.scale;
+							if(touchevents.numTouches > 1)
+							{
+								if(touchevents.scale)
+									currentScale = touchevents.scale;
+							}
+							else if(haveZoom)
+							{
+								dragZoomEnd(true);
+							}
 						}
 					}
 					else if(touchevents.maxTouches > 1)
@@ -5902,6 +5910,7 @@ async function read(path, index = 1, end = false, isPdf = false, isEbook = false
 
 				touchevents.start = false;
 				touchevents.active = false;
+				touchevents.scale = 0;
 			}
 		}
 
