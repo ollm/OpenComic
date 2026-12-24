@@ -298,7 +298,7 @@ function updateData(id: number, tab: Partial<Tab>, retrieveData: boolean = true)
 	{
 		_tab.title = tab.title;
 		const titleElement = _tab.element.querySelector('.tab-title');
-		if(titleElement) titleElement.innerHTML = tab.title;
+		if(titleElement) titleElement.textContent = tab.title;
 		_tab.element.setAttribute('hover-text', tab.title);
 	}
 

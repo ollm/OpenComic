@@ -702,7 +702,7 @@ function showHoverText()
 
 	const parent = document.querySelector('.global-elements .hover');
 	const hover = document.querySelector('.global-elements .hover > div');
-	hover.innerHTML = This.getAttribute('hover-text');
+	hover.textContent = This.getAttribute('hover-text');
 
 	const rect = This.getBoundingClientRect();
 	const hoverRect = hover.getBoundingClientRect();
