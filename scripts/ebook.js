@@ -411,7 +411,7 @@ var ebook = function(book, config = {}) {
 
 							let span = document.createElement('span');
 							span.className = 'opencomic-separate-words'+(justify ? ' last-opencomic-separate-words-justify' : '');
-							span.innerHTML = text;
+							span.textContent = text;
 							this.setNodeInPage(page, span, _index + 1);
 
 							currentPage = page;
