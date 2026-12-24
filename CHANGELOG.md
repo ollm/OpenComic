@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Assign unique sequential filenames per image in multi-image EPUB chapters [`b6f90be`](https://github.com/ollm/OpenComic/commit/b6f90be8010d901a97c4d42d887cd02c7c3aba3f)
 - Prevent zoomed drag-to-pan from getting stuck on missed mouseup [`08b7489`](https://github.com/ollm/OpenComic/commit/08b74893c2f30c326455ab39b002e21755c0151f)
 - Commit zoomed touch pan position on touchend [`6a16590`](https://github.com/ollm/OpenComic/commit/6a16590765c55a75e35614726a324d0f2ad5b4f5)
+- Show titles, ebook text and hover text as plain text [`b480285`](https://github.com/ollm/OpenComic/commit/b48028547a1ca12e597bf139472704a7fda045ea)
 
 ## [v2.0.1](https://github.com/ollm/OpenComic/releases/tag/v2.0.1) (07-12-2026)
 
