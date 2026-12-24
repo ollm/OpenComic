@@ -13,16 +13,6 @@ function native7zip(arch: string)
 	exists(BASE, `${path}${engine}`, fs.constants.R_OK, fix.NATIVE_7ZIP);
 }
 
-function nativeKoffi(arch: 'x64' | 'arm64')
-{
-	const path = `@koromix/koffi-linux-${arch}/`;
-
-	exists(BASE, 'koffi/package.json', fs.constants.R_OK, fix.KOFFI);
-	exists(BASE, `${path}package.json`, fs.constants.R_OK, fix.KOFFI);
-	exists(BASE, `${path}linux_${arch}/koffi.node`, fs.constants.R_OK, fix.KOFFI);
-	exists(BASE, `${path}musl_${arch}/koffi.node`, fs.constants.R_OK, fix.KOFFI);
-}
-
 if(process.platform == 'darwin')
 {
 	// Node ZSTD All
@@ -51,10 +41,6 @@ else if(process.platform == 'linux')
 	// Node ZSTD All
 	exists(BASE, '@toondepauw/node-zstd-linux-x64-gnu/node-zstd.linux-x64-gnu.node', fs.constants.R_OK, fix.ZSTD);
 	exists(BASE, '@toondepauw/node-zstd-linux-arm64-gnu/node-zstd.linux-arm64-gnu.node', fs.constants.R_OK, fix.ZSTD);
-
-	// Koffi
-	nativeKoffi('x64');
-	nativeKoffi('arm64');
 
 	// Sharp x64
 	exists(BASE, `@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.${versions.libvips}`, fs.constants.R_OK, fix.sharp.LINUX_X64);
