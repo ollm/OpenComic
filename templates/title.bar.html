@@ -6,7 +6,7 @@
 	{{#if titleBarMenu}}
 	<div class="title-bar-menu label-medium"{{#unless useScreenPointTabs}} draggable="true"{{/unless}}>
 		{{#each titleBarMenu}}
-			<div class="title-bar-menu-{{@index}}" onclick="titleBar.clickMenu({{@index}})" onmouseenter="titleBar.enterMenu({{@index}});">{{label}}</div>
+			<div class="title-bar-menu-{{@index}}" onclick="titleBar.clickMenu({{@index}}, event)" onmouseenter="titleBar.enterMenu({{@index}}, event);">{{label}}</div>
 		{{/each}}
 	</div>
 

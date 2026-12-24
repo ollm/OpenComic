@@ -185,17 +185,20 @@ function hideMenuBar()
 	hideAllSubMenus();
 }
 
-function clickMenu(index)
+function clickMenu(index, event = false, fromEnter = false)
 {
-	let _menu = document.querySelector('.title-bar-menu-'+index);
-	let _menus = document.querySelector('.title-bar-menus-'+index);
+	const isTouchEvent = event && (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents === true);
+
+	const _menu = document.querySelector('.title-bar-menu-'+index);
+	const _menus = document.querySelector('.title-bar-menus-'+index);
 
 	const offset = controls.position === 'left' ? controls.width : 0;
 
 	if(_menu && _menus)
 	{
-		if(activeMenu !== index)
+		if(activeMenu !== index || fromEnter)
 		{
+			hideMenu(activeMenu, true);
 			activeMenu = index;
 
 			_menu.classList.add('active');
@@ -213,12 +216,14 @@ function clickMenu(index)
 	}
 }
 
-function enterMenu(index)
+function enterMenu(index, event = false)
 {
-	if(activeMenu !== false)
+	const isTouchEvent = event && (event.pointerType === 'touch' || event.sourceCapabilities?.firesTouchEvents === true);
+
+	if(activeMenu !== false && !isTouchEvent)
 	{
 		hideMenu(activeMenu, true);
-		clickMenu(index);
+		clickMenu(index, event, true);
 	}
 }
 
