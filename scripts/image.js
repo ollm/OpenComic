@@ -1,12 +1,13 @@
 let sharp = false, imageSize = false, imageSizeFromFile = false;
 
 inChildFork = typeof inChildFork !== 'undefined' ? inChildFork : false;
-let useChildFork = false; // Not needed with custom Sharp builds that dynamically link to the system GLib.
+let useChildFork = false; // Not needed with custom Sharp builds that dynamically link to the system GLib or have GLib with colliding GLib/GObject symbols hidden
 
 async function loadSharp()
 {
 	if(sharp !== false) return;
 
+	/*
 	if(process.platform === 'linux' && !inChildFork)
 	{
 		try
@@ -31,6 +32,7 @@ async function loadSharp()
 			console.error('Failed to get GLib version:', error);
 		}
 	}
+	*/
 
 	sharp = require('sharp');
 }
