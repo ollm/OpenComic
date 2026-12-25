@@ -1575,8 +1575,9 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 
 		const metronInfo = metadata.MetronInfo || {};
 
-		const storeDate = metronInfo.StoreDate;
-		const [_storeDate, year, month, day] = storeDate.match(/(\d{4})-(\d{2})-(\d{2})/) || ['', 0, 0, 0];
+		// Both dates are optional in the schema
+		const releaseDate = metronInfo.StoreDate || metronInfo.CoverDate || '';
+		const [_releaseDate, year, month, day] = releaseDate.match(/(\d{4})-(\d{2})-(\d{2})/) || ['', 0, 0, 0];
 
 		const GTIN = (metronInfo.GTIN?.ISBN || metronInfo.GTIN?.UPC) ? Object.values(metronInfo.GTIN).filter(Boolean).join(', ') : '';
 
@@ -1633,7 +1634,7 @@ var fileCompressed = function(path, _realPath = false, forceType = false, prefix
 			locations: getArray(metronInfo.Locations, 'Location'),
 			// mainCharacterOrTeam: '',
 
-			releaseDate: storeDate,
+			releaseDate: releaseDate,
 			year: +year || 0,
 			month: +month || 0,
 			day: +day || 0,
