@@ -283,9 +283,9 @@ Translate by [Nguyen Do](https://github.com/catouberos)
 
 [zh-hans.json](https://github.com/ollm/OpenComic/blob/master/languages/zh-hans.json)
 
-Translate by [無情天](https://github.com/kofzhanganguo)
+Translate by [無情天](https://github.com/kofzhanganguo) and [Zhy54](https://github.com/Zhy54)
 
-`99.9% | Remain 1 | Translated 676`
+`100% | Remain 0 | Translated 677`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/zh-hans.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/zh-hans.svg" /></a>
 
@@ -295,9 +295,9 @@ Translate by [無情天](https://github.com/kofzhanganguo)
 
 [zh-hant.json](https://github.com/ollm/OpenComic/blob/master/languages/zh-hant.json)
 
-Translate by [珩](https://github.com/inkiron), [Sayoko123f](https://github.com/Sayoko123f), and [昇](https://github.com/love80312)
+Translate by [珩](https://github.com/inkiron), [Sayoko123f](https://github.com/Sayoko123f), [昇](https://github.com/love80312), and [Zhy54](https://crowdin.com/profile/zhaohuaye54)
 
-`89.7% | Remain 70 | Translated 607`
+`100% | Remain 0 | Translated 677`
 
 <a href="https://github.com/ollm/OpenComic/blob/master/languages/zh-hant.json"><img src="https://raw.githubusercontent.com/ollm/OpenComic/master/images/translated/zh-hant.svg" /></a>
 

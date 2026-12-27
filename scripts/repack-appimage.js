@@ -5,6 +5,35 @@ const path = require('path');
 const packageJson = require('../package.json');
 const appImageOffset = require('./appimage-offset.js');
 
+function moveFileSync(source, destination)
+{
+	try
+	{
+		fs.renameSync(source, destination);
+	}
+	catch(error)
+	{
+		if(error.code !== 'EXDEV')
+		{
+			throw error;
+		}
+
+		const temporaryDirectory = fs.mkdtempSync(path.join(path.dirname(destination), '.opencomic-appimage-'));
+		const temporaryPath = path.join(temporaryDirectory, path.basename(destination));
+
+		try
+		{
+			fs.copyFileSync(source, temporaryPath);
+			fs.renameSync(temporaryPath, destination);
+			fs.unlinkSync(source);
+		}
+		finally
+		{
+			fs.rmSync(temporaryDirectory, {recursive: true, force: true});
+		}
+	}
+}
+
 const architecture = process.argv[2] || 'x64';
 const architectureSettings = {
 	x64: {
@@ -63,8 +92,8 @@ try
 		throw new Error('No .zsync file was generated; make sure zsyncmake is installed and available on PATH.');
 	}
 
-	fs.renameSync(temporaryAppImagePath, appImagePath);
-	fs.renameSync(temporaryZsyncPath, `${appImagePath}.zsync`);
+	moveFileSync(temporaryAppImagePath, appImagePath);
+	moveFileSync(temporaryZsyncPath, `${appImagePath}.zsync`);
 }
 catch(error)
 {
