@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "¿Realmente quieres eliminar este archivo de forma permanente? Esta acción no se puede deshacer",
 			"favorite": "Favorito",
 			"openInNewTab": "Abrir en una nueva pestaña",
+			"openInIncognitoTab": "Abrir en una pestaña de incógnito",
 			"openInNewWindow": "Abrir en una nueva ventana",
 			"markAsRead": "Marcar como leído",
 			"markAsUnread": "Marcar como no leído",

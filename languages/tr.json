@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Bu dosyayı kalıcı olarak silmek istediğinize emin misiniz? Bu işlem geri alınamaz",
 			"favorite": "Favorilere ekle",
 			"openInNewTab": "Yeni sekmede aç",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "Yeni pencerede aç",
 			"markAsRead": "Okundu olarak işaretle",
 			"markAsUnread": "Okunmadı olarak işaretle",

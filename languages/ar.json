@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "هل تريد الحذف نهائياً؟ لا يمكن التراجع عن هذه الخطوة",
 			"favorite": "المفضلة",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "",
 			"markAsRead": "",
 			"markAsUnread": "",

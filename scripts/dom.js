@@ -2656,6 +2656,11 @@ async function comicContextMenu(path, mainPath, fromIndex = true, fromIndexNotMa
 	let openInNewTab = document.querySelector('#index-context-menu .context-menu-open-in-new-tab');
 	openInNewTab.setAttribute('onclick', 'tabs.openPath(\''+escapeQuotes(escapeBackSlash(path), 'simples')+'\', \''+escapeQuotes(escapeBackSlash(mainPath), 'simples')+'\');');
 
+	// Open in an incognito tab
+	let openInIncognitoTab = document.querySelector('#index-context-menu .context-menu-open-in-incognito-tab');
+	openInIncognitoTab.style.display = 'block';
+	openInIncognitoTab.setAttribute('onclick', 'tabs.openPath(\''+escapeQuotes(escapeBackSlash(path), 'simples')+'\', \''+escapeQuotes(escapeBackSlash(mainPath), 'simples')+'\', true);');
+
 	// Open in new window
 	let openInNewWindow = document.querySelector('#index-context-menu .context-menu-open-in-new-window');
 	openInNewWindow.setAttribute('onclick', 'openPathInNewWindow(\''+escapeQuotes(escapeBackSlash(path), 'simples')+'\', \''+escapeQuotes(escapeBackSlash(mainPath), 'simples')+'\');');
@@ -3072,6 +3077,7 @@ async function openComic(animation = true, path = true, mainPath = true, end = f
 
 	handlebarsContext.barBack = 'active';
 	template.loadHeader('reading.header.html', animation);
+	reading.updateIncognitoIndicator();
 	template.loadContentLeft('reading.content.left.html', animation);
 	reading.sidebar.setScrollTop(0, false, false);
 	tabs.update();

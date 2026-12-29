@@ -7,7 +7,7 @@ function save(path = false, mainPath = false, hasKnownChildren = false)
 
 	// Incognito read: the book opens as usual, but Continue Reading stays
 	// where it was. Everything else about reading is unchanged.
-	if(config.readingIncognito)
+	if(reading.isIncognito())
 		return;
 
 	reading.hideMouseInFullscreen();

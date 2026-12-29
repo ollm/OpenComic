@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Apakah Anda benar-benar ingin menghapus file ini secara permanen? Tindakan ini tidak dapat dibatalkan",
 			"favorite": "Favorit",
 			"openInNewTab": "Buka di tab baru",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "Buka di jendela baru",
 			"markAsRead": "Tandai sebagai sudah dibaca",
 			"markAsUnread": "Tandai sebagai belum dibaca",

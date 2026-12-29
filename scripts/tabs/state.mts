@@ -1,4 +1,5 @@
 import {History} from '@types';
+import type {TabData} from '../tabs.mjs';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 declare const reading: any;
@@ -29,8 +30,9 @@ function get(history: History): any
 	return data;
 }
 
-function set(history: History, data: any): void
+function set(tabData: TabData): void
 {
+	const {history, data} = tabData;
 	const current = history.current;
 
 	if(current.isComic)
@@ -52,13 +54,16 @@ function set(history: History, data: any): void
 	}
 }
 
-function setFirst(history: History, data: any): void
+function setFirst(tabData: TabData): void
 {
+	const {history, data, incognito = false} = tabData;
 	const current = history.current;
+
+	reading.setTabStateFirst(current.isComic ? data : false, incognito);
 
 	if(current.isComic)
 	{
-		reading.setTabStateFirst(data);
+		return;
 	}
 	else
 	{

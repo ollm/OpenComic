@@ -17,6 +17,7 @@ const render = require(p.join(appDir, '.dist/reading/render.js')),
 var items = [], imagesData = {}, imagesDataClip = {}, imagesPath = {}, imagesNum = 0, contentNum = 0, imagesNumLoad = 0, currentIndex = 1, imagesDistribution = [], currentPageXY = {x: 0, y: 0}, currentMousePosition = {pageX: 0, pageY: 0}, currentPage = 0;
 
 let currentComics = [];
+let tabIncognito = false;
 
 function setCurrentComics(comics)
 {
@@ -2423,8 +2424,17 @@ async function setTabState(data)
 	restoringTabState = false;
 }
 
-async function setTabStateFirst(data)
+async function setTabStateFirst(data, incognito = false)
 {
+	tabIncognito = incognito;
+	updateIncognitoIndicator();
+
+	if(data === false)
+	{
+		restoringTabState = false;
+		return;
+	}
+
 	const {restoreScrollTop, hasScrollTop, scrollTop} = stateScrollTop(data);
 
 	restoringTabState = {
@@ -2935,6 +2945,30 @@ function hideContentLeft(value = null)
 		storage.setKey('config', 'readingHideContentLeft', value);
 
 	hideContent(isFullScreen);
+}
+
+function setIncognito(value)
+{
+	storage.setKey('config', 'readingIncognito', value);
+	updateIncognitoIndicator();
+}
+
+function isIncognito()
+{
+	return Boolean(config.readingIncognito || tabIncognito);
+}
+
+function updateIncognitoIndicator()
+{
+	const indicator = document.querySelector('.button-reading-incognito');
+	const separator = document.querySelector('.separator-incognito');
+	const display = isIncognito() ? '' : 'none';
+
+	if(indicator)
+		indicator.style.display = display;
+
+	if(separator)
+		separator.style.display = display;
 }
 
 function showPageNumber(value = null)
@@ -6289,6 +6323,8 @@ module.exports = {
 	getTabState: getTabState,
 	setTabState: setTabState,
 	setTabStateFirst: setTabStateFirst,
+	isIncognito: isIncognito,
+	updateIncognitoIndicator: updateIncognitoIndicator,
 	imagesPosition: function(){return view.imagesPosition},
 	imagesFullPosition: function(){return view.imagesFullPosition},
 	readingCurrentPath: function () {return readingCurrentPath},
@@ -6301,6 +6337,7 @@ module.exports = {
 	hideBarHeader: hideBarHeader,
 	hideTabsBar: hideTabsBar,
 	showPageNumber: showPageNumber,
+	setIncognito: setIncognito,
 	setShownContentLeft: function(value){shownContentLeft = value},
 	setShownBarHeader: function(value){shownBarHeader = value},
 	loadReadingMoreOptions: loadReadingMoreOptions,

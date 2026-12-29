@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "このファイルを完全に削除しますか? この操作は取り消せません。",
 			"favorite": "お気に入りに追加",
 			"openInNewTab": "新しいタブで開く",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "新しいウィンドウで開く",
 			"markAsRead": "既読にする",
 			"markAsUnread": "未読にする",

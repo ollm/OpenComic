@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Voulez-vous vraiment supprimer définitivement ce fichier ? Cette action ne peut pas être annulée",
 			"favorite": "Favori",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "Ouvrir dans une nouvelle fenêtre",
 			"markAsRead": "Marquer comme lu",
 			"markAsUnread": "Marquer comme non lu",

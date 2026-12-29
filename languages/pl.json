@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Czy na pewno chcesz trwale usunąć ten plik? Tej akcji nie można cofnąć",
 			"favorite": "Ulubione",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "",
 			"markAsRead": "",
 			"markAsUnread": "",

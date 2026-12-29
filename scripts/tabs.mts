@@ -27,6 +27,7 @@ export interface TabData {
 	scrollTop: number;
 	history: History;
 	data?: unknown;
+	incognito?: boolean;
 }
 
 export interface Tab {
@@ -87,8 +88,10 @@ function add(tab: Partial<Tab>, isComic: boolean = false, animation: boolean = t
 		position: tabs.length,
 		parents: newTab ? [] : parents,
 		data: {
-			scrollTop: 0,
+			scrollTop: tab?.data?.scrollTop ?? 0,
 			history: tab?.data?.history ?? dom.history.serialize(),
+			data: tab?.data?.data,
+			incognito: tab?.data?.incognito ?? false,
 			// firstLoad: ,
 		},
 		restored: !animation,
@@ -231,7 +234,7 @@ function lastChildTab(parent: number, consecutive: boolean = true): Tab | undefi
 	return lastTab;
 }
 
-function openPath(path: string, mainPath: string)
+function openPath(path: string, mainPath: string, incognito: boolean = false)
 {
 	if(tabs.length === 0)
 		addCurrentTab();
@@ -256,7 +259,7 @@ function openPath(path: string, mainPath: string)
 
 	const id = add({
 		title: dom.metadataPathName({path: path, name: file, compressed}),
-		data: {history, scrollTop: 0},
+		data: {history, scrollTop: 0, incognito},
 	});
 
 	if(config.switchToNewTab)
@@ -306,7 +309,7 @@ function updateData(id: number, tab: Partial<Tab>, retrieveData: boolean = true)
 	{
 		_tab.icon = tab.icon;
 		const iconElement = _tab.element.querySelector('i:first-of-type');
-		if(iconElement) iconElement.innerHTML = tab.icon;
+		if(iconElement) iconElement.innerHTML = _tab.data.incognito ? 'eyeglasses_3' : tab.icon;
 	}
 
 	if(tab.active !== undefined)
@@ -320,7 +323,7 @@ function updateData(id: number, tab: Partial<Tab>, retrieveData: boolean = true)
 	}
 
 	if(tab.type !== undefined) _tab.type = tab.type;
-	if(retrieveData) _tab.data = retrieveCurrentData();
+	if(retrieveData) _tab.data = retrieveCurrentData(_tab);
 	if(tab.data !== undefined) _tab.data = tab.data;
 }
 
@@ -420,13 +423,12 @@ async function goTab(tab: Tab): Promise<void>
 
 	dom.queryAll('.bar-header, .content-left, .content-right').addClass('disable-transitions-and-animations');
 
-	state.setFirst(tab.data.history, tab.data.data);
-
 	if(onReading) reading.progress.save();
+	state.setFirst(tab.data);
 	dom.history.load(tab.data.history);
 	await dom.history.goTo(tab.data.history.current, false);
 
-	state.set(tab.data.history, tab.data.data);
+	state.set(tab.data);
 
 	if(!tab.data.history.current.isComic)
 	{
@@ -560,7 +562,7 @@ function middleClickClose(event: MouseEvent, id: number): void
 	close(id);
 }
 
-function retrieveCurrentData(): TabData
+function retrieveCurrentData(tab: Tab): TabData
 {
 	const contentElement = template._contentRight().firstElementChild as HTMLElement;
 	const scrollTop = dom.getContentRightScrollTop(contentElement);
@@ -573,6 +575,7 @@ function retrieveCurrentData(): TabData
 		scrollTop,
 		history,
 		data,
+		incognito: tab.data.incognito ?? false,
 	};
 }
 

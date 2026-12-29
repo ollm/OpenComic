@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "คุณต้องการลบไฟล์นี้อย่างถาวรจริงหรือไม่? การกระทำนี้ไม่สามารถยกเลิกได้",
 			"favorite": "เรื่องที่ชอบ",
 			"openInNewTab": "เปิดในแท็บใหม่",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "เปิดในหน้าต่างใหม่",
 			"markAsRead": "ทำเครื่องหมายว่าอ่านแล้ว",
 			"markAsUnread": "ทำเครื่องหมายว่ายังไม่อ่าน",

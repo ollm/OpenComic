@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Você realmente deseja apagar permanentemente esse arquivo? Essa ação não pode ser desfeita",
 			"favorite": "Favoritar",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "",
 			"markAsRead": "",
 			"markAsUnread": "",

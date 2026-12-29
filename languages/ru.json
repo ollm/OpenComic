@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "Вы действительно хотите безвозвратно удалить этот файл? Это действие нельзя отменить",
 			"favorite": "В избранное",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "",
 			"markAsRead": "Отметить как прочитанное",
 			"markAsUnread": "Отметить как непрочитанное",

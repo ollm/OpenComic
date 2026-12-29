@@ -53,6 +53,7 @@
 			"deletePermanentlyConfirm": "정말로 영구 삭제 하겠습니까? 이 작업은 되돌릴 수 없습니다.",
 			"favorite": "즐겨찾기",
 			"openInNewTab": "",
+			"openInIncognitoTab": "",
 			"openInNewWindow": "",
 			"markAsRead": "읽음으로 표시",
 			"markAsUnread": "안 읽음으로 표시",
