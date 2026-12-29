@@ -266,6 +266,8 @@ const storageDefault = {
 		readingHideBarHeader: false,
 		readingHideTabsBar: false,
 		readingShowPageNumber: false,
+		// Off by default. While on, opening a book does not move Continue Reading.
+		readingIncognito: false,
 		readingHideContentLeftFullScreen: true,
 		readingHideBarHeaderFullScreen: true,
 		readingHideTabsBarFullScreen: true,

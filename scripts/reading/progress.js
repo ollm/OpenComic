@@ -5,6 +5,11 @@ function save(path = false, mainPath = false, hasKnownChildren = false)
 	if(!onReading || !reading.isLoaded())
 		return;
 
+	// Incognito read: the book opens as usual, but Continue Reading stays
+	// where it was. Everything else about reading is unchanged.
+	if(config.readingIncognito)
+		return;
+
 	reading.hideMouseInFullscreen();
 
 	if(!saveIsActive)
