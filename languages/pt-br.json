@@ -772,7 +772,7 @@
 			"description": "Você pode garantir acesso de novo a partir dessa mensagem para garantir que OpenComic funcione corretamente"
 		},
 		"release": {
-			"title": "Nova versão disponível <b>{{realeaseName}}</b>",
+			"title": "Nova versão disponível <b>{{releaseName}}</b>",
 			"titleNightly": "",
 			"body": "Você pode ver as mudanças implementadas em {{{linkStart}}}página de lançamento{{{linkEnd}}}"
 		}
