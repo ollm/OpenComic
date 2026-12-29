@@ -1,5 +1,5 @@
 {{> index.content.right.boxes.html}}
-{{> index.content.right.continue.reading.html}}
+{{#if page.continueReading}}{{> index.content.right.continue.reading.html}}{{/if}}
 <div class="content-view-list">
 	{{#each comics}}
 	<div class="medium-list body-medium sha-{{sha}} gamepad-item{{#if @first}} gamepad-to-highlight{{/if}} file-item" onclick="{{#if folder}}dom.loadIndexPage(true, '{{chain 'escapeBackSlash' 'escapeQuotesSimples' path}}', false, false, '{{chain 'escapeBackSlash' 'escapeQuotesSimples' mainPath}}');{{else}}dom.openComic(true, '{{chain 'escapeBackSlash' 'escapeQuotesSimples' path}}', '{{chain 'escapeBackSlash' 'escapeQuotesSimples' mainPath}}');{{/if}}{{onclick}}" oncontextmenu="dom.contextMenu.show.call(this, fromGamepad)" onmousedown="tabs.middleClickOpen(event, '{{chain 'escapeBackSlash' 'escapeQuotesSimples' path}}', '{{chain 'escapeBackSlash' 'escapeQuotesSimples' mainPath}}')" data-type="{{#if folder}}folder{{else}}image{{/if}}" data-path="{{path}}" data-main-path="{{chain 'escapeQuotesSimples' mainPath}}" data-from-index="{{#if @root.comicsIndex}}{{#unless fromRecentlyOpened}}1{{else}}0{{/unless}}{{else}}0{{/if}}" data-from-index-not-master-folders="{{#if @root.comicsIndex}}{{#unless fromMasterFolder}}1{{else}}0{{/unless}}{{else}}0{{/if}}">

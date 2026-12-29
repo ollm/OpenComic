@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ##### 🚀 New Features
 
 - Add an incognito reading mode [`3d3c9e8`](https://github.com/ollm/OpenComic/commit/3d3c9e83812be5cb3cbc5ebcc757cb7699e2e285)
+- Incognito tab functionality [`a5f05fa`](https://github.com/ollm/OpenComic/commit/a5f05fa53d4d209f9e50f94dc084acb6e165119d)
+- Add Continue Reading toggle for folders
 
 ## [v2.0.2](https://github.com/ollm/OpenComic/releases/tag/v2.0.2) (29-12-2026)
 

@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 191; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 192; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -214,6 +214,7 @@ const storageDefault = {
 		sortInvertIndex: false,
 		sortInvertRecentlyOpened: false,
 		sortInvertReading: false,
+		continueReading: true,
 		continueReadingIndex: true,
 		continueReadingRecentlyOpened: true,
 		recentlyAddedIndex: true,

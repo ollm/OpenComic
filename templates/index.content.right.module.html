@@ -1,5 +1,5 @@
 {{> index.content.right.boxes.html}}
-{{> index.content.right.continue.reading.html}}
+{{#if page.continueReading}}{{> index.content.right.continue.reading.html}}{{/if}}
 
 <div class="content-view-module content-view-module-{{page.viewModuleSize}}">
 	{{#each comics}}
