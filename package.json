@@ -2,7 +2,7 @@
 	"name": "opencomic",
 	"productName": "OpenComic",
 	"desktopName": "org.opencomic.app.desktop",
-	"version": "2.0.1",
+	"version": "2.0.2",
 	"main": ".dist/main.js",
 	"type": "commonjs",
 	"keywords": [
