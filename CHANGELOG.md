@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## v2.0.3 (dd-mm-yyyy)
 
+##### 🚀 New Features
+
+- Add an incognito reading mode [`3d3c9e8`](https://github.com/ollm/OpenComic/commit/3d3c9e83812be5cb3cbc5ebcc757cb7699e2e285)
+
 ## [v2.0.2](https://github.com/ollm/OpenComic/releases/tag/v2.0.2) (29-12-2026)
 
 ##### 🚀 New Features

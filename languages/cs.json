@@ -334,7 +334,8 @@
 			"hideBarHeader": "Skrýt vrchní panel",
 			"hideTabsBar": "",
 			"hideContentLeft": "Skrýt postranní panel",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Zobrazit záložky",
 		"addBookmark": "Přidat záložku",

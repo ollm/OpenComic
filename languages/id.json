@@ -334,7 +334,8 @@
 			"hideBarHeader": "Sembunyikan bilah tajuk",
 			"hideTabsBar": "Sembunyikan bilah tab",
 			"hideContentLeft": "Sembunyikan bilah sisi",
-			"showPageNumber": "Tampilkan nomor halaman"
+			"showPageNumber": "Tampilkan nomor halaman",
+			"incognito": ""
 		},
 		"viewBookmarks": "Lihat markah",
 		"addBookmark": "Tambah markah",

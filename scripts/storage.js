@@ -3,7 +3,7 @@ const safe = require(p.join(appDir, '.dist/storage/safe.js')),
 	backup = require(p.join(appDir, '.dist/storage/backup.mjs')).default,
 	syncWindows = require(p.join(appDir, '.dist/storage/sync-windows.mjs')).default;
 
-const changes = 190; // Update this if readingPagesConfig or storageDefault is updated
+const changes = 191; // Update this if readingPagesConfig or storageDefault is updated
 
 const readingPagesConfig = {
 	readingPresetName: '',
@@ -266,7 +266,6 @@ const storageDefault = {
 		readingHideBarHeader: false,
 		readingHideTabsBar: false,
 		readingShowPageNumber: false,
-		// Off by default. While on, opening a book does not move Continue Reading.
 		readingIncognito: false,
 		readingHideContentLeftFullScreen: true,
 		readingHideBarHeaderFullScreen: true,

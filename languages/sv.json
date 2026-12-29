@@ -334,7 +334,8 @@
 			"hideBarHeader": "Dölj titelrad",
 			"hideTabsBar": "",
 			"hideContentLeft": "Dölj vänster sidofält",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Visa bokmärken",
 		"addBookmark": "Lägg till bokmärke",

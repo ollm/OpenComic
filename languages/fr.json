@@ -334,7 +334,8 @@
 			"hideBarHeader": "Masquer la barre d’en-tête",
 			"hideTabsBar": "",
 			"hideContentLeft": "Masquer la barre latérale",
-			"showPageNumber": "Afficher le numéro de page"
+			"showPageNumber": "Afficher le numéro de page",
+			"incognito": ""
 		},
 		"viewBookmarks": "Voir les signets",
 		"addBookmark": "Ajouter un signet",

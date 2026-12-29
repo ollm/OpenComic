@@ -334,7 +334,8 @@
 			"hideBarHeader": "隐藏标题栏",
 			"hideTabsBar": "隐藏标签栏",
 			"hideContentLeft": "隐藏侧栏",
-			"showPageNumber": "显示页码"
+			"showPageNumber": "显示页码",
+			"incognito": ""
 		},
 		"viewBookmarks": "查看书签",
 		"addBookmark": "添加书签",

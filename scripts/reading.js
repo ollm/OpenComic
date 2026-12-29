@@ -2937,11 +2937,6 @@ function hideContentLeft(value = null)
 	hideContent(isFullScreen);
 }
 
-function setIncognito(value)
-{
-	storage.setKey('config', 'readingIncognito', value);
-}
-
 function showPageNumber(value = null)
 {
 	if(value === null) value = !(isFullScreen ? config.readingShowPageNumberFullScreen : config.readingShowPageNumber);
@@ -6306,7 +6301,6 @@ module.exports = {
 	hideBarHeader: hideBarHeader,
 	hideTabsBar: hideTabsBar,
 	showPageNumber: showPageNumber,
-	setIncognito: setIncognito,
 	setShownContentLeft: function(value){shownContentLeft = value},
 	setShownBarHeader: function(value){shownBarHeader = value},
 	loadReadingMoreOptions: loadReadingMoreOptions,

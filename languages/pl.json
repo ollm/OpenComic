@@ -334,7 +334,8 @@
 			"hideBarHeader": "Ukryj pasek nagłówka",
 			"hideTabsBar": "",
 			"hideContentLeft": "Ukryj pasek boczny",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Zobacz zakładki",
 		"addBookmark": "Dodaj zakładkę",

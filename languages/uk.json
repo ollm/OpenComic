@@ -334,7 +334,8 @@
 			"hideBarHeader": "Приховати верхню панель",
 			"hideTabsBar": "Приховати панель вкладок",
 			"hideContentLeft": "Приховати бічну панель",
-			"showPageNumber": "Показувати номер сторінки"
+			"showPageNumber": "Показувати номер сторінки",
+			"incognito": ""
 		},
 		"viewBookmarks": "Переглянути закладки",
 		"addBookmark": "Додати закладку",

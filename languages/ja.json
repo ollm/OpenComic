@@ -334,7 +334,8 @@
 			"hideBarHeader": "ヘッダーバーを隠す",
 			"hideTabsBar": "タブバーを隠す",
 			"hideContentLeft": "サイドバーを隠す",
-			"showPageNumber": "ページ番号を表示"
+			"showPageNumber": "ページ番号を表示",
+			"incognito": ""
 		},
 		"viewBookmarks": "ブックマークを表示",
 		"addBookmark": "ブックマークを追加",

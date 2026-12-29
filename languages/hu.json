@@ -334,7 +334,8 @@
 			"hideBarHeader": "",
 			"hideTabsBar": "",
 			"hideContentLeft": "",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Könyvjelzők megtekintése",
 		"addBookmark": "Könyvjelző hozzáadása",

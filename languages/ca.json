@@ -334,7 +334,8 @@
 			"hideBarHeader": "Amaga la barra superior",
 			"hideTabsBar": "Amaga la barra de pestanyes",
 			"hideContentLeft": "Amaga la barra lateral",
-			"showPageNumber": "Mostra el número de pàgina"
+			"showPageNumber": "Mostra el número de pàgina",
+			"incognito": "Mode incògnit"
 		},
 		"viewBookmarks": "Veure marcadors",
 		"addBookmark": "Afegeix marcador",

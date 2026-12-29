@@ -146,6 +146,9 @@ async function load(animation = true, content = false)
 
 function set(mainPath)
 {
+	if(config.readingIncognito)
+		return;
+
 	let recentlyOpened = storage.get('recentlyOpened');
 
 	recentlyOpened[mainPath] = {

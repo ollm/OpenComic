@@ -334,7 +334,8 @@
 			"hideBarHeader": "ซ่อนแถบส่วนบน",
 			"hideTabsBar": "ซ่อนแถบแท็บ",
 			"hideContentLeft": "ซ่อนแถบด้านข้าง",
-			"showPageNumber": "แสดงหมายเลขหน้า"
+			"showPageNumber": "แสดงหมายเลขหน้า",
+			"incognito": ""
 		},
 		"viewBookmarks": "ดูบุ๊คมาร์ก",
 		"addBookmark": "เพิ่มบุ๊คมาร์ก",

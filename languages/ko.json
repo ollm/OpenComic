@@ -334,7 +334,8 @@
 			"hideBarHeader": "상단 헤더바 숨기기",
 			"hideTabsBar": "",
 			"hideContentLeft": "좌측 사이드바 숨기기",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "북마크 보기",
 		"addBookmark": "북마크 추가",

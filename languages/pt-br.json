@@ -334,7 +334,8 @@
 			"hideBarHeader": "Esconder a barra do cabeçalho",
 			"hideTabsBar": "",
 			"hideContentLeft": "Esconder a barra lateral",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Visualizar favoritos",
 		"addBookmark": "Adicionar a favorito",

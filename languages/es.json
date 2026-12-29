@@ -334,7 +334,8 @@
 			"hideBarHeader": "Ocultar barra superior",
 			"hideTabsBar": "Ocultar barra de pestañas",
 			"hideContentLeft": "Ocultar barra lateral",
-			"showPageNumber": "Mostrar número de página"
+			"showPageNumber": "Mostrar número de página",
+			"incognito": "Modo incógnito"
 		},
 		"viewBookmarks": "Ver marcadores",
 		"addBookmark": "Añadir marcador",

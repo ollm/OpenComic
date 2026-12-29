@@ -334,7 +334,8 @@
 			"hideBarHeader": "Ẩn thanh công cụ",
 			"hideTabsBar": "",
 			"hideContentLeft": "Ẩn danh sách trang",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Xem dấu trang",
 		"addBookmark": "Thêm dấu trang",

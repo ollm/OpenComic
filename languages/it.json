@@ -334,7 +334,8 @@
 			"hideBarHeader": "Nascondi barra superiore",
 			"hideTabsBar": "",
 			"hideContentLeft": "Nascondi barra laterale",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "Visualizza i segnalibri",
 		"addBookmark": "Aggiungi segnalibro",

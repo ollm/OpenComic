@@ -334,7 +334,8 @@
 			"hideBarHeader": "مخفی کردن نوار بالا",
 			"hideTabsBar": "",
 			"hideContentLeft": "مخفی کردن نوار کناری",
-			"showPageNumber": "نمایش شماره صفحه"
+			"showPageNumber": "نمایش شماره صفحه",
+			"incognito": ""
 		},
 		"viewBookmarks": "نمایش نشانک‌ها",
 		"addBookmark": "افزودن نشانک",

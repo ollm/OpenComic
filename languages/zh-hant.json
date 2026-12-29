@@ -334,7 +334,8 @@
 			"hideBarHeader": "隱藏標題列",
 			"hideTabsBar": "隱藏分頁欄",
 			"hideContentLeft": "隱藏側邊欄",
-			"showPageNumber": "顯示頁碼"
+			"showPageNumber": "顯示頁碼",
+			"incognito": ""
 		},
 		"viewBookmarks": "查看書籤",
 		"addBookmark": "新增書籤",

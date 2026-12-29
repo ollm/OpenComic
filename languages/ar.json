@@ -334,7 +334,8 @@
 			"hideBarHeader": "إخفاء الشريط العلوي",
 			"hideTabsBar": "",
 			"hideContentLeft": "إخفاء الشريط الجانبي",
-			"showPageNumber": ""
+			"showPageNumber": "",
+			"incognito": ""
 		},
 		"viewBookmarks": "عرض العلامات",
 		"addBookmark": "إضافة علامة",

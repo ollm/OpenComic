@@ -334,7 +334,8 @@
 			"hideBarHeader": "Araç çubuğunu gizle",
 			"hideTabsBar": "Sekme çubuğunu gizle",
 			"hideContentLeft": "Yan çubuğu gizle",
-			"showPageNumber": "Sayfa numarasını göster"
+			"showPageNumber": "Sayfa numarasını göster",
+			"incognito": ""
 		},
 		"viewBookmarks": "Yer imlerini görüntüle",
 		"addBookmark": "Yer imi ekle",

@@ -334,7 +334,8 @@
 			"hideBarHeader": "Скрыть верхнюю панель",
 			"hideTabsBar": "",
 			"hideContentLeft": "Скрыть боковую панель",
-			"showPageNumber": "Показывать номер страницы"
+			"showPageNumber": "Показывать номер страницы",
+			"incognito": ""
 		},
 		"viewBookmarks": "Просмотр закладок",
 		"addBookmark": "Добавить закладку",

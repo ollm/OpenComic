@@ -334,7 +334,8 @@
 			"hideBarHeader": "Kopfleiste ausblenden",
 			"hideTabsBar": "Tableiste ausblenden",
 			"hideContentLeft": "Seitenleiste ausblenden",
-			"showPageNumber": "Seitenzahl anzeigen"
+			"showPageNumber": "Seitenzahl anzeigen",
+			"incognito": ""
 		},
 		"viewBookmarks": "Lesezeichen anzeigen",
 		"addBookmark": "Lesezeichen hinzufügen",
