@@ -334,7 +334,8 @@
 			"hideBarHeader": "Hide header bar",
 			"hideTabsBar": "Hide tab bar",
 			"hideContentLeft": "Hide lateral bar",
-			"showPageNumber": "Show page number"
+			"showPageNumber": "Show page number",
+			"incognito": "Incognito read"
 		},
 		"viewBookmarks": "View bookmarks",
 		"addBookmark": "Add bookmark",
