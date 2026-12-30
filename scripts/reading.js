@@ -2971,6 +2971,39 @@ function updateIncognitoIndicator()
 		separator.style.display = display;
 }
 
+let clockTimer = null;
+
+function clockText()
+{
+	return new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+}
+
+function updateClock()
+{
+	const clock = document.querySelector('.bar-header .bar-clock');
+	if(!clock) return;
+
+	const visible = Boolean(isFullScreen && config.readingShowClockFullScreen);
+	clock.classList.toggle('hidden', !visible);
+	clock.textContent = visible ? clockText() : '';
+
+	if(visible && !clockTimer)
+		clockTimer = setInterval(updateClock, 1000);
+	else if(!visible && clockTimer)
+	{
+		clearInterval(clockTimer);
+		clockTimer = null;
+	}
+}
+
+function showClock(value = null)
+{
+	if(value === null) value = !config.readingShowClockFullScreen;
+
+	storage.setKey('config', 'readingShowClockFullScreen', value);
+	updateClock();
+}
+
 function showPageNumber(value = null)
 {
 	if(value === null) value = !(isFullScreen ? config.readingShowPageNumberFullScreen : config.readingShowPageNumber);
@@ -2990,6 +3023,7 @@ function loadReadingMoreOptions()
 		tabsBar: isFullScreen ? config.readingHideTabsBarFullScreen : config.readingHideTabsBar,
 		contentLeft: isFullScreen ? config.readingHideContentLeftFullScreen : config.readingHideContentLeft,
 		showPageNumber: isFullScreen ? config.readingShowPageNumberFullScreen : config.readingShowPageNumber,
+		showClock: config.readingShowClockFullScreen,
 		incognito: config.readingIncognito,
 		isFullScreen: isFullScreen,
 	};
@@ -6337,6 +6371,8 @@ module.exports = {
 	hideBarHeader: hideBarHeader,
 	hideTabsBar: hideTabsBar,
 	showPageNumber: showPageNumber,
+	showClock: showClock,
+	updateClock: updateClock,
 	setIncognito: setIncognito,
 	setShownContentLeft: function(value){shownContentLeft = value},
 	setShownBarHeader: function(value){shownBarHeader = value},
