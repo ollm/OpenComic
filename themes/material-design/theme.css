@@ -825,6 +825,27 @@ a:hover
 	display: flex;
 }
 
+.bar-clock
+{
+	position: absolute;
+	top: 4px;
+	left: 50%;
+	z-index: 1;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	transform: translateX(-50%);
+	color: var(--md-sys-text-on-surface);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
+}
+
+.bar-clock.hidden
+{
+	display: none;
+}
+
 .bar-left
 {
 	transform: translate(-50px, 0px);
