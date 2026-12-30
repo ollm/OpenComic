@@ -459,6 +459,11 @@ const storageDefault = {
 			added: 0,
 		}
 	},
+	hiddenFolders: {
+		wildcard: {
+			added: 0,
+		}
+	},
 	labels: [
 		'',
 	],

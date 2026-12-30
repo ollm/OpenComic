@@ -52,6 +52,8 @@
 			"deletePermanently": "Delete permanently",
 			"deletePermanentlyConfirm": "Do you really want to permanently delete this file? This action cannot be undone",
 			"favorite": "Favorite",
+			"hideFolder": "Hide folder",
+			"unhideFolder": "Unhide folder",
 			"openInNewTab": "Open in new tab",
 			"openInIncognitoTab": "Open in an incognito tab",
 			"openInNewWindow": "Open in new window",
