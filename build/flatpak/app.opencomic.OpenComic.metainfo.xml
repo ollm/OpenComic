@@ -91,6 +91,28 @@
         <control>gamepad</control>
     </supports>
     <releases>
+        <release version="2.0.2" date="2026-12-29">
+            <description>
+                <p><em>🚀 New Features</em></p>
+                <ul>
+                    <li>Option to disable reversed navigation in manga mode</li>
+                    <li>Add opt-in per-file zoom persistence in storage</li>
+                    <li>Add page turning at zoomed image edges</li>
+                </ul>
+                <p><em>🐛 Bug Fixes</em></p>
+                <ul>
+                    <li>Parse Digest qop lists and case-insensitive parameters in opds/auth</li>
+                    <li>Preserve opdsf/opdsfs scheme for OPDS acquisition links</li>
+                    <li>Respect navigation and reading order when selecting folder posters</li>
+                    <li>Skip missing history entries without shadowing goBack and goForwards</li>
+                    <li>Cap sidebar thumbnail height at 180px for tall images [`6246d6d`](https://github.com/ollm/OpenComic/commit/6246d6df0606824a1ca255dc6fc7edc51b9cb26d)</li>
+                    <li>Assign unique sequential filenames per image in multi-image EPUB chapters</li>
+                    <li>Prevent zoomed drag-to-pan from getting stuck on missed mouseup</li>
+                    <li>Commit zoomed touch pan position on touchend</li>
+                    <li>Show titles, ebook text and hover text as plain text</li>
+                </ul>
+            </description>
+        </release>
         <release version="2.0.1" date="2026-12-07">
             <description>
                 <p><em>🚀 New Features</em></p>
