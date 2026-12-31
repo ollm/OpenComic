@@ -424,6 +424,28 @@ var epub = function(path, config = {}) {
 
 	}
 
+	// Image paths in chapters are URLs, usually percent-encoded. Returns false if the image is not in the epub
+	this.imagePath = function(src, chapterId) {
+
+		const base = p.relative(p.resolve(this.realPathZip), p.dirname(this.resourcePath(chapterId)));
+
+		for(const decode of [false, true])
+		{
+			try
+			{
+				const name = decode ? decodeURIComponent(src.split('#')[0].split('?')[0]) : src;
+				const path = this.resolvePath(p.join(base, name));
+
+				if(fs.statSync(path, {throwIfNoEntry: false})?.isFile()) return path;
+			}
+			catch {} // Malformed URL or outside the extraction directory
+		}
+
+		console.warn('Epub image not found', src.slice(0, 200));
+		return false;
+
+	}
+
 	this.readEpubImages = async function() {
 
 		if(this.epubImagesList) return this.epubImagesList;
@@ -442,8 +464,7 @@ var epub = function(path, config = {}) {
 
 			this.epubImages.push({
 				name: 'cover.tbn',
-				src: this.resourcePath(this.epub.resources.cover.href),
-				base: '/',
+				path: this.resourcePath(this.epub.resources.cover.href),
 				num: 0,
 			});
 		}
@@ -468,12 +489,7 @@ var epub = function(path, config = {}) {
 					const src = image.getAttribute('src') || image.getAttribute('xlink:href');
 
 					if(src)
-					{
-						list.push({
-							src,
-							base: p.dirname(self.resourcePath(item.id)),
-						});
-					}
+						list.push({path: self.imagePath(src, item.id)});
 				}
 
 				sectionImages[i] = list;
@@ -489,8 +505,10 @@ var epub = function(path, config = {}) {
 		{
 			for(const img of (sectionImages[i] || []))
 			{
-				img.num = imgNum++;
-				this.epubImages.push(img);
+				img.num = imgNum++; // Also count missing images, so the names of the others don't change
+
+				if(img.path)
+					this.epubImages.push(img);
 			}
 		}
 
@@ -501,7 +519,7 @@ var epub = function(path, config = {}) {
 			if(image.name)
 				continue;
 
-			const ext = app.extname(image.src) || 'jpg';
+			const ext = app.extname(image.path) || 'jpg';
 			image.name = `image-${String(image.num).padStart(leadingZeros, '0')}.${ext}`;
 
 			this.epubImagesList.push(image.name);
@@ -531,8 +549,7 @@ var epub = function(path, config = {}) {
 
 					const outputPath = p.join(dest, image.name);
 
-					const path = p.join(self.removeFileScheme(image.base), self.removeFileScheme(image.src));
-					await fsp.copyFile(path, outputPath);
+					await fsp.copyFile(image.path, outputPath);
 
 					if(progress)
 						progress(++extracted / extractLen, image.name);
@@ -966,17 +983,6 @@ var epub = function(path, config = {}) {
 		let chapter = +extract(/^([0-9]+)/, name, 1);
 
 		return chapter;
-
-	}
-
-	this.removeFileScheme = function(path) {
-
-		if(process.platform == 'win32' || process.platform == 'win64')
-			path = path.replace(/^file:\/*/, '');
-		else
-			path = path.replace(/^file:/, '');
-
-		return p.normalize(path);
 
 	}
 
