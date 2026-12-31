@@ -128,7 +128,7 @@
 		"recentlyAdded": "المضافة مؤخراً",
 		"emptyIndex": "لا يوجد ملفات في المكتبة",
 		"emptyFolder": "لا يوجد ملفات مدعومة في هذا المجلد",
-		"emptyRecentlyOpened": "لا توجد ملقات مفتوحة مؤخراً",
+		"emptyRecentlyOpened": "لا توجد ملفات مفتوحة مؤخراً",
 		"emptyFavorites": "لا توجد ملفات في المفضلة",
 		"emptyLabel": "لا توجد ملفات في هذا التصنيف"
 	},
@@ -182,7 +182,7 @@
 			"maxWidth": "العرض الأقصى",
 			"maxHeight": "",
 			"differentSizeInHorizontals": "",
-			"doublePage": "صحفات مزدوجة",
+			"doublePage": "صفحات مزدوجة",
 			"doNotApplyToHorizontals": "مراعاة عرض الصفحة (وضع القراءة الأفقي)",
 			"alignWithNextHorizontal": "ملائمة مع الحافة الأفقية التالية",
 			"blankPage": "صفحة فارغة في البداية",
@@ -291,7 +291,7 @@
 				"pageTurn": "أصوات تقليب الصفحات",
 				"pageTurnAndNumber": "تقليب الصفحة $1",
 				"otherSounds": "أصوات أخرى",
-				"otherSoundsAndNumber": "صوات آخر $1"
+				"otherSoundsAndNumber": "صوت آخر $1"
 			}
 		},
 		"doublePage": {
@@ -516,9 +516,9 @@
 			"useGamepad": "استخدم يد التحكم لتغيير الأوامر",
 			"restoreDefaults": "استعادة الإفتراضيات",
 			"gamepadSensitivity": "حساسية يد التحكم",
-			"gamepadDeadZone": "الحد الأقصى ليد التحكم",
+			"gamepadDeadZone": "المنطقة الميتة ليد التحكم",
 			"screen": "الشاشة",
-			"zoom": "التطبير",
+			"zoom": "التكبير",
 			"menus": "القوائم",
 			"action": "الأمر",
 			"key1": "المفتاح 1",
@@ -664,7 +664,7 @@
 			"serachIn": "البحث في {{siteName}}",
 			"emptySearch": "لم يتم العثور على نتائج",
 			"setHeader": "التحديد يدويا",
-			"setMessage": "إذا أردت يمكمك تحديد الفصول يدويا",
+			"setMessage": "إذا أردت يمكنك تحديد الفصول يدويا",
 			"setWaitMessage": "بإمكانك عمل ذلك الآن أو الانتظار لاكتشافها تلقائياً في فصل آخر",
 			"setChapterNumber": "حدد حتى الفصل",
 			"setVolumeNumber": "حدد حتى الجزء",
@@ -698,7 +698,7 @@
 			"downloadAuto": "",
 			"showOnLeft": "أظهر في درج الاستعراض",
 			"downloadTitle": "مجلد التوزيع العام",
-			"downloadDescription": "المجلد حيث الملفات المحملة من حلال التوزيع العام OPDS سيتم حفظها",
+			"downloadDescription": "المجلد حيث الملفات المحملة من خلال التوزيع العام OPDS سيتم حفظها",
 			"autoSave": "تحميل الملفات تلقائياً لهذا المجلد",
 			"downloadSuccess": "تم تحميل الملف بنجاح"
 		},
@@ -745,7 +745,7 @@
 				"inker": "المُحبّر",
 				"colorist": "المٌلوّن",
 				"letterer": "نقّاش الحروف",
-				"illustrator": "الموضع",
+				"illustrator": "رسام التوضيحات",
 				"photographer": "المصور",
 				"coverArtist": "مصمم الغلاف",
 				"editor": "المحرر",
