@@ -732,17 +732,19 @@ async function renderImage(index, _scale = false, magnifyingGlass = false, threa
 				if(!success) return;
 			}
 
+			let imageDecoded = true;
+
 			if((onRender && onRender.num > 0) || _scale)
-				await decodeImage(img, true);
+				imageDecoded = await decodeImage(img, true);
 			else
 				decodeImage(img, false);
 
 			if(!isCurrentRender()) return;
 
 			if(magnifyingGlass)
-				renderedMagnifyingGlass[index] = _scale;
+				renderedMagnifyingGlass[index] = imageDecoded ? _scale : false;
 			else
-				rendered[index] = _scale;
+				rendered[index] = imageDecoded ? _scale : false;
 		}
 
 		if(onRender)
@@ -831,22 +833,44 @@ async function decodeImage(img, sync = false)
 		try
 		{
 			await img.decode();
+			decodeRetries.delete(img);
 		}
-        catch(e)
-        {
-            console.error('Image decoding failed:', {
-                src,
-                currentSrc: img.src,
-                changed: src !== img.src,
-                complete: img.complete,
-                naturalWidth: img.naturalWidth,
-                naturalHeight: img.naturalHeight,
-                error: e
-            });
-        }
+		catch(error)
+		{
+			handleDecodeError(img, src, error);
+			return false;
+		}
 	}
 
 	observer.observe(img);
+	return true;
+}
+
+const decodeRetries = new WeakSet();
+
+function handleDecodeError(img, src, error)
+{
+	console.error('Image decoding failed:', {
+		src,
+		currentSrc: img.src,
+		changed: src !== img.src,
+		complete: img.complete,
+		naturalWidth: img.naturalWidth,
+		naturalHeight: img.naturalHeight,
+		error,
+	});
+
+	const index = +img.dataset.index;
+	if(!Number.isFinite(index)) return;
+
+	rendered[index] = false;
+	renderedMagnifyingGlass[index] = false;
+
+	if(img.isConnected && imagesData[index] && !decodeRetries.has(img))
+	{
+		decodeRetries.add(img);
+		reRenderImage(index, false);
+	}
 }
 
 function setSrc(img, src, isCurrentRender = function() {return true})
@@ -879,11 +903,16 @@ function createObserver()
 
 			if(entry.isIntersecting || entry.intersectionRatio > 0)
 			{				
-				try
-				{
-					entry.target.decode();
-				}
-				catch(e){}	
+				const src = entry.target.src;
+				entry.target.decode().then(function() {
+
+					decodeRetries.delete(entry.target);
+
+				}).catch(function(error) {
+
+					handleDecodeError(entry.target, src, error);
+
+				});
 			}
 		}
 
