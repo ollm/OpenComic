@@ -398,8 +398,9 @@ function goScrollPercent(screenPercent = 50, animation = true)
 		const now = Date.now();
 		const prevNow = +content.dataset.now;
 
+		const currentScrollTop = +(content.dataset.scrollTop ?? content.scrollTop)
 		const scrollHeight = content.scrollHeight - rect.height;
-		let scrollTop = (+content.dataset.scrollTop || content.scrollTop) + (screenPercent / 100 * rect.height);
+		let scrollTop = currentScrollTop + (screenPercent / 100 * rect.height);
 
 		if(scrollTop < 0)
 			scrollTop = 0;
@@ -412,10 +413,13 @@ function goScrollPercent(screenPercent = 50, animation = true)
 		clearTimeout(goScrollPercentST);
 		goScrollPercentST = setTimeout(function(){
 
-			content.dataset.scrollTop = '';
-			content.dataset.now = '';
+			delete content.dataset.scrollTop;
+			delete content.dataset.now;
 
 		}, animationDurationMS);
+
+		if(currentScrollTop === scrollTop)
+			return;
 
 		$(content).stop(true).animate({scrollTop: scrollTop+'px'}, animationDurationMS, ((now - prevNow) < animationDurationMS ? 'linear' : 'swing'));
 	}
