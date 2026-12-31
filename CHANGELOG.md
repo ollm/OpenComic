@@ -12,6 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Incognito tab functionality [`a5f05fa`](https://github.com/ollm/OpenComic/commit/a5f05fa53d4d209f9e50f94dc084acb6e165119d)
 - Add Continue Reading toggle for folders
 
+##### 🐛 Bug Fixes
+
+- Scroll position handling in goScrollPercent function [`5e748f4`](https://github.com/ollm/OpenComic/commit/5e748f4adae70108e2e13a2e349c5800fafa42ba)
+- Improve image decoding error handling in renderImage function [`b1181e8`](https://github.com/ollm/OpenComic/commit/b1181e842bed34631f1cc6ea205ff1402eee916e)
+- Enhance mouse position hidden behavior
+
 ## [v2.0.2](https://github.com/ollm/OpenComic/releases/tag/v2.0.2) (29-12-2026)
 
 ##### 🚀 New Features

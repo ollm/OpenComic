@@ -5270,11 +5270,13 @@ var hideMouseInFullscreenStatus = {
 	st: false,
 	hidden: false,
 	event: false,
+	position: false,
 };
 
 function hideMouseInFullscreen(event = false, hide = false)
 {
 	const status = hideMouseInFullscreenStatus;
+	const hasEvent = !!event;
 	event = event || status.event;
 	status.event = event;
 
@@ -5299,6 +5301,22 @@ function hideMouseInFullscreen(event = false, hide = false)
 	}
 	else
 	{
+		if(hasEvent && Number.isFinite(event.clientX) && Number.isFinite(event.clientY))
+		{
+			const position = status.position;
+
+			if(status.hidden && !position)
+			{
+				status.position = {x: event.clientX, y: event.clientY};
+				return;
+			}
+
+			if(status.hidden && Math.hypot(event.clientX - position.x, event.clientY - position.y) < 10)
+				return;
+
+			status.position = {x: event.clientX, y: event.clientY};
+		}
+
 		if(status.hidden)
 		{
 			const app = document.querySelector('.app');
