@@ -296,6 +296,12 @@ function fadeGoTo(index, animationDuration)
 	const prev = dom.this(contentRight).find('.image-position'+prevIndex, true);
 	const current = dom.this(contentRight).find('.image-position'+index, true);
 
+	dom.this(contentRight).find('.r-flex.active:not(.image-position'+prevIndex+'):not(.image-position'+index+')', true).removeClass('active').css({
+		transition: '',
+		opacity: '',
+		zIndex: '',
+	});
+
 	current.css({
 		transition: 'opacity '+animationDuration+'ms',
 		opacity: 1,
