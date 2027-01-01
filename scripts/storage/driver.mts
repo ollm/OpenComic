@@ -7,6 +7,14 @@ let path: string | null = null;
 
 function setPath(_path: string)
 {
+	if(path !== _path)
+	{
+		for(const state of Object.values(writeStates))
+		{
+			state.lastDataSha = null;
+		}
+	}
+
 	path = _path;
 
 	if(!fs.existsSync(path))
@@ -108,21 +116,27 @@ async function processWrite(key: string, state: WriteState): Promise<void>
 	{
 		const data = item.data;
 
-		const json = JSON.stringify(data);
-		const sha = crypto.hash('sha1', json, 'hex');
-
-		if(state.lastDataSha !== sha || item.forceWrite)
+		try
 		{
-			try
+			const json = JSON.stringify(data);
+			if(json === undefined)
+				throw new TypeError(`Cannot serialize value for "${key}"`);
+
+			const sha = crypto.hash('sha1', json, 'hex');
+
+			if(state.lastDataSha !== sha || item.forceWrite)
 			{
+				const targetPath = path;
 				const file = getFile(key);
 				await writeFile(file, json, 'utf8');
-				state.lastDataSha = sha;
+
+				if(path === targetPath)
+					state.lastDataSha = sha;
 			}
-			catch (err)
-			{
-				console.error('Error writing file:', err);
-			}
+		}
+		catch (err)
+		{
+			console.error('Error writing file:', err);
 		}
 
 		for(const resolve of item.waiters)
