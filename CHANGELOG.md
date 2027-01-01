@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ##### 🐛 Bug Fixes
 
+- Fix FTP and FTPS transfers failing when using browser timers
 - Scroll position handling in goScrollPercent function [`5e748f4`](https://github.com/ollm/OpenComic/commit/5e748f4adae70108e2e13a2e349c5800fafa42ba)
 - Improve image decoding error handling in renderImage function [`b1181e8`](https://github.com/ollm/OpenComic/commit/b1181e842bed34631f1cc6ea205ff1402eee916e)
 - Enhance mouse position hidden behavior
