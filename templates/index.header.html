@@ -41,6 +41,9 @@
 		{{#if page.labelOrFavorites}}
 		<div class="material-icon button button2 button-only-root hover-text{{#if page.filter.onlyRoot}} fill{{/if}}" hover-text="{{language.global.filter.onlyRoot}}" onclick="dom.labels.filterOnlyRoot();">drive_folder_upload</div>
 		{{/if}}
+		{{#if hasHiddenFolders}}
+		<div class="material-icon button button2 button-hidden-folders hover-text{{#if showHiddenFolders}} fill{{/if}}" hover-text="{{#if showHiddenFolders}}{{language.global.hideHiddenFolders}}{{else}}{{language.global.showHiddenFolders}}{{/if}}" onclick="dom.toggleShowHiddenFolders();">{{#if showHiddenFolders}}visibility{{else}}visibility_off{{/if}}</div>
+		{{/if}}
 		{{#unless comicsIndex}}
 		{{#if comicsDeep2}}
 		<div class="bar-buttons-separator"></div>

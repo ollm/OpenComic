@@ -109,6 +109,8 @@
 		"retry": "Retry",
 		"search": "Search",
 		"filterCurrentPage": "Filter current page",
+		"showHiddenFolders": "Show hidden folders",
+		"hideHiddenFolders": "Hide hidden folders",
 		"pickAtRandom": "Pick at random",
 		"language": "Language",
 		"settings": "Settings",
