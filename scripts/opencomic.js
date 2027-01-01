@@ -23,8 +23,6 @@ function setFullScreenState(state)
 	if(appElement) appElement.classList.toggle('full-screen', state);
 
 	handlebarsContext.isFullScreen = isFullScreen;
-	if(typeof reading !== 'undefined' && reading.updateClock)
-		reading.updateClock();
 }
 
 function fullScreen(force = null, win = false)

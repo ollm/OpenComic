@@ -274,7 +274,6 @@ const storageDefault = {
 		readingShowBarsDelay: 0.5,
 		readingShowBarsOnClick: false,
 		readingShowPageNumberFullScreen: false,
-		readingShowClockFullScreen: false,
 		readingAlignToPageBounds: false,
 		readingUsePercentageMargin: false,
 		readingUsePercentageSize: false,
