@@ -16,6 +16,8 @@ const diff = require(p.join(appDir, '.dist/diff.mjs')).default;
 
 /*Page - Index*/
 
+let showHiddenFolders = false;
+
 function orderBy(a, b, mode, key = false, key2 = false)
 {
 	let aValue = a;
@@ -572,7 +574,7 @@ function reload(fromSetOfflineMode = false, animation = true)
 		reloadIndex(fromSetOfflineMode, animation);
 }
 
-storage.onChangeFromOtherInstance(['comics', 'recentlySearched', 'masterFolders', 'favorites', 'labels', 'comicLabels', 'readingProgress', 'recentlyOpened', 'opdsCatalogs'], function(key) {
+storage.onChangeFromOtherInstance(['comics', 'recentlySearched', 'masterFolders', 'favorites', 'hiddenFolders', 'labels', 'comicLabels', 'readingProgress', 'recentlyOpened', 'opdsCatalogs'], function(key) {
 
 	if(key === 'opdsCatalogs')
 		opds.invalidateOpdsCatalogs();
@@ -703,6 +705,8 @@ async function loadIndexPage(animation = true, path = false, content = false, ke
 
 			handlebarsContext.headerTitle = false;
 			handlebarsContext.headerTitlePath = false;
+			handlebarsContext.hasHiddenFolders = false;
+			handlebarsContext.showHiddenFolders = false;
 
 			// OPDS
 			await opds.home();
@@ -717,6 +721,8 @@ async function loadIndexPage(animation = true, path = false, content = false, ke
 			dom.setCurrentPageVars('browsing', {filter: _indexLabel?.filter || {}});
 			dom.headerPath(path, mainPath);
 			dom.floatingActionButton(false);
+			handlebarsContext.hasHiddenFolders = false;
+			handlebarsContext.showHiddenFolders = false;
 
 			// OPDS
 			await opds.browse(path, mainPath, keepScroll);
@@ -1034,6 +1040,36 @@ async function loadIndexPage(animation = true, path = false, content = false, ke
 			len = comics.length;
 		}
 
+		// Hidden folders stay on disk. They are only left out of the library view unless temporarily shown.
+		const hiddenFolders = relative.get('hiddenFolders') || {};
+		let hasHiddenFolders = false;
+
+		if(!isEmpty(hiddenFolders))
+		{
+			hasHiddenFolders = comics.some(function(comic) {
+				return comic.folder && hiddenFolders[comic.path];
+			});
+
+			if(!hasHiddenFolders)
+			{
+				showHiddenFolders = false;
+			}
+			else if(!showHiddenFolders)
+			{
+				comics = comics.filter(function(comic) {
+					return !(comic.folder && hiddenFolders[comic.path]);
+				});
+				len = comics.length;
+			}
+		}
+		else
+		{
+			showHiddenFolders = false;
+		}
+
+		handlebarsContext.hasHiddenFolders = hasHiddenFolders;
+		handlebarsContext.showHiddenFolders = hasHiddenFolders && showHiddenFolders;
+
 		const view = (sortAndView ? sortAndView.view : config.viewIndex);
 
 		if(len)
@@ -1125,6 +1161,8 @@ async function loadIndexPage(animation = true, path = false, content = false, ke
 		handlebarsContext.comicsIndex = false;
 		handlebarsContext.sortAndView = false;
 		handlebarsContext.comicsDeep2 = path.replace(new RegExp('^\s*'+pregQuote(mainPathR)), '').split(p.sep).length >= 2 ? true : false;
+		handlebarsContext.hasHiddenFolders = false;
+		handlebarsContext.showHiddenFolders = false;
 		dom.setCurrentPageVars('browsing', {filter: _indexLabel?.filter || {}});
 
 		if(handlebarsContext.comicsDeep2)
@@ -2711,6 +2749,23 @@ async function comicContextMenu(path, mainPath, fromIndex = true, fromIndexNotMa
 		separatorMark.style.display = 'none';
 	}
 
+	// Hide folder (library view only; the folder is not deleted)
+	let hideFolder = document.querySelector('#index-context-menu .context-menu-hide-folder');
+
+	if(folder && !isServer)
+	{
+		const hiddenFolders = relative.get('hiddenFolders') || {};
+		const hidden = hiddenFolders[path] ? true : false;
+
+		hideFolder.style.display = 'block';
+		hideFolder.setAttribute('onclick', 'dom.setFolderHidden(\''+escapeQuotes(escapeBackSlash(path), 'simples')+'\');');
+		hideFolder.querySelector('span').textContent = hidden ? language.global.contextMenu.unhideFolder : language.global.contextMenu.hideFolder;
+	}
+	else
+	{
+		hideFolder.style.display = 'none';
+	}
+
 	// Favorite
 	let favorite = document.querySelector('#index-context-menu .context-menu-favorite');
 
@@ -2896,6 +2951,27 @@ async function comicContextMenu(path, mainPath, fromIndex = true, fromIndexNotMa
 }
 
 // Remove the comic from OpenComic
+// Toggle a folder in the library view. The files on disk are left alone.
+function setFolderHidden(path)
+{
+	const key = relative.path(path);
+	const hiddenFolders = storage.get('hiddenFolders') || {};
+
+	if(hiddenFolders[key])
+		delete hiddenFolders[key];
+	else
+		hiddenFolders[key] = {added: time()};
+
+	storage.set('hiddenFolders', hiddenFolders);
+	reload();
+}
+
+function toggleShowHiddenFolders()
+{
+	showHiddenFolders = !showHiddenFolders;
+	reload();
+}
+
 function removeComic(paths, confirm = false, reload = true)
 {
 	if(typeof paths === 'string')
@@ -3330,6 +3406,8 @@ module.exports = {
 	addComicButtons: addComicButtons,
 	comicContextMenu: comicContextMenu,
 	removeComic: removeComic,
+	setFolderHidden: setFolderHidden,
+	toggleShowHiddenFolders: toggleShowHiddenFolders,
 	moveToTrash: moveToTrash,
 	deletePermanently: deletePermanently,
 	compressedError: compressedError,

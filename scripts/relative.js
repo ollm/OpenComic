@@ -119,6 +119,7 @@ function get(key)
 			break;
 
 		case 'favorites':
+		case 'hiddenFolders':
 		case 'comicLabels':
 		case 'bookmarks':
 
