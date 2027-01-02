@@ -815,7 +815,69 @@ var client = function(path) {
 
 		if(this.ftp) return this.ftp;
 
-		if(basicFtp === false) basicFtp = require('basic-ftp');
+		if(basicFtp === false)
+		{
+			basicFtp = require('basic-ftp');
+
+			// Electron's renderer returns numeric ids for timers. basic-ftp expects
+			// Node timers and calls unref() on the timer that watches a transfer.
+			const watchdogPath = p.join(p.dirname(require.resolve('basic-ftp')), 'TransferWatchdog.js');
+
+			if(fs.existsSync(watchdogPath))
+			{
+				const watchdog = require(watchdogPath).TransferWatchdog.prototype;
+				const start = watchdog.start;
+				const stop = watchdog.stop;
+				const browserTimers = new WeakSet();
+
+				watchdog.start = function(...args)
+				{
+					const originalSetInterval = globalThis.setInterval;
+
+					globalThis.setInterval = function(callback, delay)
+					{
+						const timer = originalSetInterval.call(globalThis, callback, delay);
+
+						if(timer && typeof timer.unref === 'function')
+							return timer;
+
+						const wrapped = {
+							timer: timer,
+							unref: function()
+							{
+								return this;
+							},
+						};
+
+						browserTimers.add(wrapped);
+
+						return wrapped;
+					};
+
+					try
+					{
+						return start.apply(this, args);
+					}
+					finally
+					{
+						globalThis.setInterval = originalSetInterval;
+					}
+				};
+
+				watchdog.stop = function()
+				{
+					if(this.timer && browserTimers.has(this.timer))
+					{
+						clearInterval(this.timer.timer);
+						this.timer = undefined;
+
+						return;
+					}
+
+					return stop.call(this);
+				};
+			}
+		}
 
 		this.ftp = new basicFtp.Client(5000 * config.serverTimeoutMultiplier);
 		// this.ftp.ftp.verbose = true
